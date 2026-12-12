@@ -212,13 +212,14 @@ function Home() {
           </h2>
           <div>
             <p className="rim-large-copy">
-              An investment company with a practical understanding of the
-              businesses that keep an economy moving.
+              A Danhassan &amp; Co. company with a practical understanding of
+              the businesses that keep an economy moving.
             </p>
             <p>
               From the arrival of a vessel to the goods on a neighbourhood
               shelf, our portfolio follows the connections behind everyday life.
-              We bring capital, commercial judgement, and a long-term
+              Backed by Danhassan &amp; Co. as our largest shareholder, we bring
+              permanent capital, commercial judgement, and a long-term
               perspective to those connections.
             </p>
             <Action page="about">Get to know RIM</Action>
@@ -319,7 +320,7 @@ function About() {
     <>
       <PageIntro
         title="Commercial roots. A wider horizon."
-        copy="RIM Holdings is a Lagos-based investment company connecting capital with the businesses behind African trade and everyday commerce."
+        copy="RIM Holdings is a Danhassan & Co. company based in Lagos, connecting permanent capital with the businesses behind African trade and everyday commerce."
       />
       <div className="rim-wrap rim-wide-photo">
         <img src={portImage} alt="A cargo vessel and container terminal" />
@@ -347,9 +348,10 @@ function About() {
             interests in RIMCO and RIM Plc, alongside Overland and RIM Capital.
           </p>
           <p>
-            Danhassan & Co. is part of RIM’s shareholder base. The relationship
-            brings together RIM’s commercial perspective and Danhassan’s
-            experience in infrastructure and long-term investment.
+            As a Danhassan &amp; Co. company—with Danhassan &amp; Co. as its
+            largest shareholder—RIM pairs its own commercial heritage with the
+            permanence, discipline, and infrastructure reach of the wider
+            Danhassan group.
           </p>
         </div>
       </section>
@@ -592,15 +594,16 @@ function Governance() {
             <em>structure.</em>
           </h2>
           <p className="rim-ownership-note">
-            RIM Holdings Limited and RIMCO Limited are privately held. RIM Plc
-            is listed on the Nigerian Exchange.
+            RIM Holdings Limited is a Danhassan &amp; Co. company. RIM Holdings
+            and RIMCO Limited are privately held; RIM Plc is listed on the
+            Nigerian Exchange.
           </p>
         </div>
         <div>
           <p>
-            Our shareholder base brings together long-term investment experience
-            and a shared commercial outlook. Danhassan & Co. is an investment
-            partner in the holding company.
+            Danhassan &amp; Co. is RIM Holdings’ largest shareholder, anchoring
+            the holding company with permanent capital, long-term stewardship,
+            and a shared industrial outlook.
           </p>
           <p>
             We participate in shipping and retail through established businesses
@@ -654,15 +657,11 @@ function Governance() {
           <div>
             <dt>
               <CountUpText
-                end={
-                  rimExecutives.filter((member) =>
-                    member.role.startsWith("EVP"),
-                  ).length
-                }
+                end={rimExecutives.length}
                 minimumIntegerDigits={2}
               />
             </dt>
-            <dd>Executive vice presidents</dd>
+            <dd>Executive leaders</dd>
           </div>
         </dl>
       </section>
@@ -907,7 +906,7 @@ export default function RimSite() {
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      "RIM Holdings is a Lagos-based investment company with interests across shipping, logistics, retail, property, and capital.",
+      "RIM Holdings is a Danhassan & Co. company based in Lagos, with interests across shipping, logistics, retail, property, and capital.",
     );
     document
       .querySelector('meta[name="theme-color"]')
@@ -1080,7 +1079,7 @@ export default function RimSite() {
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited.</p>
+            <p>© {new Date().getFullYear()} RIM Holdings Limited. A Danhassan &amp; Co. company.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />

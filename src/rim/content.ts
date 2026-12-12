@@ -113,8 +113,8 @@ export const rimHistory = [
   ],
   [
     "2018",
-    "A shared commercial ambition.",
-    "Danhassan & Co. joins the shareholder base, bringing investment experience across infrastructure and the essential economy.",
+    "A Danhassan & Co. company.",
+    "Danhassan & Co. becomes RIM Holdings’ largest shareholder, anchoring the platform with permanent capital and experience across infrastructure and the essential economy.",
   ],
   [
     "2026",
@@ -177,7 +177,7 @@ export const rimBoard = [
   {
     name: "Anwar Alhassan",
     role: "Non-Executive Director",
-    bio: "Brings investment and infrastructure experience to board deliberations on strategy, capital allocation, and governance.",
+    bio: "Brings Danhassan & Co.’s investment and infrastructure perspective to board deliberations on strategy, capital allocation, and governance.",
   },
   {
     name: "Ovie Ejere",
@@ -223,38 +223,38 @@ export const rimExecutives = [
     bio: "Sets the commercial direction of the holding company and leads the executive team.",
   },
   {
+    name: "Sadiq Abubakar",
+    role: "Chief Executive Officer, RIMCO Limited",
+    bio: "Leads maritime services, terminal operations, and inland freight across RIMCO’s coastal and logistics network.",
+  },
+  {
+    name: "Funke Adeyemi",
+    role: "Chief Executive Officer, RIM Plc",
+    bio: "Oversees RIM Plc’s supermarket, cash-and-carry wholesale, digital retail, and local supplier network.",
+  },
+  {
+    name: "Hauwa Musa",
+    role: "Chief Executive Officer, Overland Limited",
+    bio: "Leads warehousing, distribution facilities, and commercial property development across key trade corridors.",
+  },
+  {
+    name: "Damilola Ogunleye",
+    role: "Chief Executive Officer, RIM Capital Limited",
+    bio: "Heads investment evaluation, portfolio development, and capital allocation across retail, distribution, and commerce.",
+  },
+  {
     name: "Nneka Eze",
-    role: "EVP, Finance & Treasury",
-    bio: "Oversees financial planning, portfolio reporting, treasury, and capital discipline.",
+    role: "Chief Financial Officer",
+    bio: "Oversees financial planning, portfolio reporting, treasury, and capital discipline across the holding company.",
   },
   {
     name: "Ibrahim Sulaiman",
-    role: "EVP, Operations",
-    bio: "Works with company leadership on operating performance, resilience, and delivery.",
-  },
-  {
-    name: "Amara Nwosu",
-    role: "EVP, Strategy & Corporate Development",
-    bio: "Leads strategic planning, commercial partnerships, and portfolio development.",
-  },
-  {
-    name: "Adana Okemini",
-    role: "EVP, Investments",
-    bio: "Directs investment evaluation, transaction execution, and the monitoring of investment performance.",
+    role: "Chief Operating Officer",
+    bio: "Works with portfolio company leadership on operating performance, resilience, and execution.",
   },
   {
     name: "Yewande Balogun",
-    role: "EVP, Legal & Risk",
+    role: "Chief Legal & Risk Officer",
     bio: "Oversees legal affairs, enterprise risk, compliance, and governance standards.",
-  },
-  {
-    name: "Bolanle Adebayo",
-    role: "EVP, People & Culture",
-    bio: "Leads talent development, succession planning, and the organisation’s people strategy.",
-  },
-  {
-    name: "Daniel Asiedu",
-    role: "EVP, Technology & Transformation",
-    bio: "Supports digital capability, information security, and business transformation across the investment platform.",
   },
 ];
