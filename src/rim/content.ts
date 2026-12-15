@@ -113,8 +113,8 @@ export const rimHistory = [
   ],
   [
     "2018",
-    "A Danhassan & Co. company.",
-    "Danhassan & Co. becomes RIM Holdings’ largest shareholder, anchoring the platform with permanent capital and experience across infrastructure and the essential economy.",
+    "A new long-term shareholder.",
+    "A long-term investor joins the shareholder base, supporting the next stage of RIM Holdings’ development across trade and everyday commerce.",
   ],
   [
     "2026",
@@ -177,7 +177,7 @@ export const rimBoard = [
   {
     name: "Anwar Alhassan",
     role: "Non-Executive Director",
-    bio: "Brings Danhassan & Co.’s investment and infrastructure perspective to board deliberations on strategy, capital allocation, and governance.",
+    bio: "Brings experience in investment and infrastructure to board deliberations on strategy, capital allocation, and governance.",
   },
   {
     name: "Ovie Ejere",

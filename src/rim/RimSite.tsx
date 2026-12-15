@@ -212,14 +212,13 @@ function Home() {
           </h2>
           <div>
             <p className="rim-large-copy">
-              A Danhassan &amp; Co. company with a practical understanding of
-              the businesses that keep an economy moving.
+              A practical understanding of the businesses that keep an economy
+              moving.
             </p>
             <p>
               From the arrival of a vessel to the goods on a neighbourhood
               shelf, our portfolio follows the connections behind everyday life.
-              Backed by Danhassan &amp; Co. as our largest shareholder, we bring
-              permanent capital, commercial judgement, and a long-term
+              We bring permanent capital, commercial judgement, and a long-term
               perspective to those connections.
             </p>
             <Action page="about">Get to know RIM</Action>
@@ -320,7 +319,7 @@ function About() {
     <>
       <PageIntro
         title="Commercial roots. A wider horizon."
-        copy="RIM Holdings is a Danhassan & Co. company based in Lagos, connecting permanent capital with the businesses behind African trade and everyday commerce."
+        copy="Based in Lagos, RIM connects permanent capital with the businesses behind African trade and everyday commerce."
       />
       <div className="rim-wrap rim-wide-photo">
         <img src={portImage} alt="A cargo vessel and container terminal" />
@@ -348,10 +347,8 @@ function About() {
             interests in RIMCO and RIM Plc, alongside Overland and RIM Capital.
           </p>
           <p>
-            As a Danhassan &amp; Co. company—with Danhassan &amp; Co. as its
-            largest shareholder—RIM pairs its own commercial heritage with the
-            permanence, discipline, and infrastructure reach of the wider
-            Danhassan group.
+            RIM pairs its commercial heritage with a long-term investment
+            perspective, building connections across the markets it serves.
           </p>
         </div>
       </section>
@@ -495,6 +492,15 @@ function Portfolio({ businessId }: { businessId?: string }) {
 function Leadership() {
   const [tab, setTab] = useState("board");
   const members = tab === "board" ? rimBoard : rimExecutives;
+  const initials = (name: string) =>
+    name
+      .replace(/^Dr\.\s*/, "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((part) => part[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
   return (
     <>
       <PageIntro
@@ -520,10 +526,18 @@ function Leadership() {
         </article>
       </section>
       <section className="rim-wrap rim-section" id="board">
-        <div className="rim-section-heading">
-          <h2>Our leadership.</h2>
+        <div className="rim-people-heading">
+          <div>
+            <p className="rim-people-kicker">RIM HOLDINGS / LEADERSHIP</p>
+            <h2>{tab === "board" ? <>Experience around<br /><em>the table.</em></> : <>Leadership across<br /><em>the portfolio.</em></>}</h2>
+            <p className="rim-people-deck">
+              {tab === "board"
+                ? "Independent judgement and commercial experience guide the board’s work."
+                : "The executive team works with each business to turn long-term priorities into daily progress."}
+            </p>
+          </div>
           <div
-            className="rim-tabs"
+            className="rim-tabs rim-people-tabs"
             role="group"
             aria-label="Choose leadership team"
           >
@@ -531,27 +545,30 @@ function Leadership() {
               aria-pressed={tab === "board"}
               onClick={() => setTab("board")}
             >
-              Board of directors
+              <span>Board of directors</span><b>{String(rimBoard.length).padStart(2, "0")}</b>
             </button>
             <button
               aria-pressed={tab === "management"}
               onClick={() => setTab("management")}
             >
-              Executive leadership
+              <span>Executive leadership</span><b>{String(rimExecutives.length).padStart(2, "0")}</b>
             </button>
           </div>
         </div>
-        <div className="rim-leaders" aria-live="polite">
+        <div className="rim-people-grid" aria-live="polite" aria-label={tab === "board" ? "Board of directors" : "Executive leadership"}>
           {members.map((member, index) => (
-            <article key={member.name}>
-              <span className="rim-person-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
+            <article className="rim-person-card" key={member.name}>
+              <div className="rim-person-art" aria-hidden="true">
+                <span className="rim-person-monogram">{initials(member.name)}</span>
+                <span className="rim-person-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="rim-person-artline" />
+              </div>
+              <div className="rim-person-copy">
+                <p className="rim-person-category">{tab === "board" ? "BOARD OF DIRECTORS" : "EXECUTIVE LEADERSHIP"}</p>
                 <h3>{member.name}</h3>
                 <p className="rim-leader-role">{member.role}</p>
+                <p className="rim-person-bio">{member.bio}</p>
               </div>
-              <p>{member.bio}</p>
             </article>
           ))}
         </div>
@@ -594,16 +611,15 @@ function Governance() {
             <em>structure.</em>
           </h2>
           <p className="rim-ownership-note">
-            RIM Holdings Limited is a Danhassan &amp; Co. company. RIM Holdings
-            and RIMCO Limited are privately held; RIM Plc is listed on the
-            Nigerian Exchange.
+            RIM Holdings Limited and RIMCO Limited are privately held; RIM Plc
+            is listed on the Nigerian Exchange.
           </p>
         </div>
         <div>
           <p>
-            Danhassan &amp; Co. is RIM Holdings’ largest shareholder, anchoring
-            the holding company with permanent capital, long-term stewardship,
-            and a shared industrial outlook.
+            Danhassan &amp; Co. holds 36% of RIM Holdings and is its largest
+            shareholder. RIM Holdings also has its own board and operating
+            leadership.
           </p>
           <p>
             We participate in shipping and retail through established businesses
@@ -615,7 +631,7 @@ function Governance() {
             and reporting appropriate to its business.
           </p>
           <a className="rim-action" href="/portfolio#rim">
-            Explore Danhassan & Co.
+            Explore the portfolio
             <ArrowUpRight size={20} />
           </a>
         </div>
@@ -906,7 +922,7 @@ export default function RimSite() {
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      "RIM Holdings is a Danhassan & Co. company based in Lagos, with interests across shipping, logistics, retail, property, and capital.",
+      "RIM Holdings is based in Lagos, with interests across shipping, logistics, retail, property, and capital.",
     );
     document
       .querySelector('meta[name="theme-color"]')
@@ -1079,7 +1095,7 @@ export default function RimSite() {
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited. A Danhassan &amp; Co. company.</p>
+            <p>© {new Date().getFullYear()} RIM Holdings Limited. A Danhassan company.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />

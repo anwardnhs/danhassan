@@ -1898,3 +1898,165 @@
 }
 .rim-site [id] { scroll-margin-top: 130px; }
 @media (max-width: 760px) { .rim-site [id] { scroll-margin-top: 112px; } }
+
+/* Leadership without headshots: a typographic, editorial people directory. */
+.rim-people-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 42px;
+  margin-bottom: 46px;
+}
+.rim-people-heading > div:first-child {
+  max-width: 660px;
+}
+.rim-people-kicker,
+.rim-person-category {
+  color: var(--rim-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  line-height: 1.4;
+}
+.rim-people-kicker {
+  margin-bottom: 18px !important;
+}
+.rim-people-heading h2 {
+  font-size: clamp(38px, 5vw, 68px);
+}
+.rim-people-deck {
+  max-width: 500px;
+  margin: 18px 0 0 !important;
+  color: #45606a;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.rim-people-tabs {
+  flex: 0 0 auto;
+  padding: 5px;
+  gap: 4px;
+  border-radius: 18px;
+}
+.rim-people-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  white-space: nowrap;
+}
+.rim-people-tabs button b {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  opacity: .68;
+}
+.rim-people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.rim-person-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #00171f16;
+  border-radius: 20px;
+  background: #fff;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.rim-person-card:hover {
+  transform: translateY(-5px);
+  border-color: #007ea74a;
+  box-shadow: 0 18px 42px #00171f12;
+}
+.rim-person-art {
+  position: relative;
+  display: flex;
+  min-height: 155px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 18%, #00a8e82b 0, transparent 35%),
+    linear-gradient(135deg, #003459 0%, #00171f 100%);
+  color: #fff;
+}
+.rim-person-art::before,
+.rim-person-art::after {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  content: "";
+}
+.rim-person-art::before { transform: translate(-37%, 35%); }
+.rim-person-art::after { transform: translate(37%, 35%); }
+.rim-person-monogram {
+  z-index: 1;
+  font-size: clamp(54px, 6vw, 82px);
+  font-weight: 500;
+  letter-spacing: -.09em;
+  line-height: 1;
+}
+.rim-person-index {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  right: 18px;
+  color: #ffffffb8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+.rim-person-artline {
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  width: 44px;
+  height: 3px;
+  background: var(--rim-sky);
+}
+.rim-person-copy {
+  padding: 23px 23px 25px;
+}
+.rim-person-category {
+  margin-bottom: 12px !important;
+  font-size: 9px;
+}
+.rim-person-copy h3 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -.04em;
+}
+.rim-person-copy .rim-leader-role {
+  min-height: 42px;
+  margin: 7px 0 14px !important;
+  color: #007ea7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.rim-person-bio {
+  margin: 0 !important;
+  color: #526971;
+  font-size: 13px;
+  line-height: 1.65;
+}
+@media (max-width: 1080px) {
+  .rim-people-heading { align-items: start; flex-direction: column; }
+  .rim-people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .rim-people-heading { gap: 25px; margin-bottom: 30px; }
+  .rim-people-tabs { display: grid; width: 100%; border-radius: 16px; }
+  .rim-people-tabs button { justify-content: space-between; }
+  .rim-people-grid { grid-template-columns: 1fr; gap: 13px; }
+  .rim-person-card { display: grid; grid-template-columns: 112px 1fr; border-radius: 15px; }
+  .rim-person-art { min-height: 100%; }
+  .rim-person-art::before, .rim-person-art::after { width: 115px; height: 115px; }
+  .rim-person-monogram { font-size: 43px; }
+  .rim-person-index { top: 11px; right: 11px; font-size: 9px; }
+  .rim-person-artline { left: 12px; width: 30px; }
+  .rim-person-copy { padding: 17px 16px 19px; }
+  .rim-person-copy h3 { font-size: 20px; }
+  .rim-person-copy .rim-leader-role { min-height: auto; margin-bottom: 10px !important; }
+  .rim-person-bio { font-size: 12px; }
+}
