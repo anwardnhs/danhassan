@@ -1,6 +1,16 @@
 {
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rimholdco.vercel.app"
+        }
+      ],
+      "destination": "/rim"
+    },
+    {
       "source": "/about",
       "destination": "/index.html"
     },
