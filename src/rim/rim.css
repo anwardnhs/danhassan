@@ -1975,22 +1975,9 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 78% 18%, #00a8e82b 0, transparent 35%),
-    linear-gradient(135deg, #003459 0%, #00171f 100%);
+  background: var(--rim-deep);
   color: #fff;
 }
-.rim-person-art::before,
-.rim-person-art::after {
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  border: 1px solid #ffffff24;
-  border-radius: 50%;
-  content: "";
-}
-.rim-person-art::before { transform: translate(-37%, 35%); }
-.rim-person-art::after { transform: translate(37%, 35%); }
 .rim-person-monogram {
   z-index: 1;
   font-size: clamp(54px, 6vw, 82px);
@@ -2051,7 +2038,6 @@
   .rim-people-grid { grid-template-columns: 1fr; gap: 13px; }
   .rim-person-card { display: grid; grid-template-columns: 112px 1fr; border-radius: 15px; }
   .rim-person-art { min-height: 100%; }
-  .rim-person-art::before, .rim-person-art::after { width: 115px; height: 115px; }
   .rim-person-monogram { font-size: 43px; }
   .rim-person-index { top: 11px; right: 11px; font-size: 9px; }
   .rim-person-artline { left: 12px; width: 30px; }
