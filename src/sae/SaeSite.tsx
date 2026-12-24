@@ -43,25 +43,29 @@ const companyProfiles = [
     overview: "Atlantic Generation operates the generation fleet that supplies power to grid and industrial customers.",
     history: "Established in 2005 as SAE’s generation arm, Atlantic Generation began with the acquisition of an operating thermal station. A later hydro acquisition broadened its fleet and brought water management expertise into the business.",
     operations: "Today its teams oversee plant operations, planned maintenance and commercial supply. The fleet serves grid demand and industrial customers through a mix of thermal and hydroelectric assets.",
-    leader: "Engr. Tunde Balogun, Managing Director",
+    leader: "Tunde Balogun",
+    leaderRole: "Managing Director & CEO",
   },
   {
     overview: "SATCo connects generation facilities with the wider electricity system through its transmission network.",
     history: "Formed in 2008 to consolidate SAE’s transmission interests, SATCo grew through the acquisition of regional interconnection assets and the expansion of its substation network.",
     operations: "Its teams manage high voltage lines, substations and connections between generation and distribution. Network planning guides investment in reinforcement and new connections.",
-    leader: "Engr. Chinedu Okafor, Managing Director",
+    leader: "Chinedu Okafor",
+    leaderRole: "Managing Director & CEO",
   },
   {
     overview: "Kano Electric brings electricity to homes, businesses and industrial customers across its regional distribution network.",
     history: "Kano Electric joined SAE in 2013 through the acquisition of a regional distribution business. Its integration brought customer service, metering and network operations under one management team.",
     operations: "The company serves communities and industrial customers across its network. Current priorities include improving metering coverage, maintaining feeders and making service enquiries easier to resolve.",
-    leader: "Hauwa Ibrahim, Managing Director",
+    leader: "Hauwa Ibrahim",
+    leaderRole: "CEO",
   },
   {
     overview: "SAE Renewables develops renewable generation and storage projects to broaden the group’s energy portfolio.",
     history: "Launched in 2018, SAE Renewables grew from the group’s solar development programme. The acquisition of a local project developer in 2021 added project teams and a pipeline of solar opportunities.",
     operations: "Its portfolio covers solar, wind and storage development. The team works with network operators and customers to bring projects into service where they can meet demand.",
-    leader: "Engr. Zainab Idris, Managing Director",
+    leader: "Zainab Idris",
+    leaderRole: "CEO",
   },
 ];
 
@@ -398,7 +402,7 @@ function Operations() {
       <PageIntro
         kicker="Operations & assets"
         title="Our operating companies."
-        copy="Four businesses carry electricity from generation to the customers who depend on it."
+        copy="Our businesses carry electricity from generation to the customers who depend on it."
       />
       <section className="sae-wrap" style={{ paddingBottom: 40 }}>
         {operatingCompanies.map((op, index) => (
@@ -416,13 +420,12 @@ function Operations() {
                 <span className="sae-company-role">{op.role}</span>
               </div>
               <h2>{op.name}</h2>
-              {op.short !== op.name && <p className="sae-company-short">{op.short}</p>}
               <details className="sae-company-bio">
                 <summary><span className="sae-company-more">Read more about {op.short}</span><span className="sae-company-less">Read less</span><Plus size={17} className="sae-company-plus" aria-hidden="true"/><Minus size={17} className="sae-company-minus" aria-hidden="true"/></summary>
                 <p>{companyProfiles[index].overview}</p>
                 <p>{companyProfiles[index].history}</p>
                 <p>{companyProfiles[index].operations}</p>
-                <p><strong>Managing Director</strong><br />{companyProfiles[index].leader}</p>
+                <p><strong>{companyProfiles[index].leaderRole}</strong><br />{companyProfiles[index].leader}</p>
               </details>
             </div>
           </article>
@@ -532,20 +535,15 @@ function Leadership() {
           />
         </div>
         <div className="sae-ceo-copy">
+          <div className="sae-ceo-meta">
+            <strong>Engr. Dr. Obi Maduka</strong>
+            <span>Group Managing Director &amp; Chief Executive Officer</span>
+          </div>
           <p className="sae-kicker">Message from the CEO</p>
           <blockquote>
             “Reliable electricity is not an abstract target. It is the quiet
             foundation behind every hospital ward, cold chain, and factory floor.”
           </blockquote>
-          <p>
-            Our mandate is straightforward: keep today’s grid steady while
-            building the cleaner, more resilient generation mix West Africa will
-            rely on twenty years from now.
-          </p>
-          <div className="sae-ceo-meta">
-            <strong>Engr. Dr. Obi Maduka</strong>
-            <span>Group Managing Director &amp; Chief Executive Officer</span>
-          </div>
         </div>
       </section>
 
@@ -583,6 +581,7 @@ function Leadership() {
                 <details className="sae-bio">
                   <summary><span className="sae-bio-more">Read more</span><span className="sae-bio-less">Read less</span></summary>
                   <p>{member.bio}</p>
+                  {"appointments" in member && <p>{String(member.appointments)}</p>}
                 </details>
               </div>
             </article>
@@ -889,15 +888,9 @@ export default function SaeSite() {
 
       <footer className="sae-footer">
         <div className="sae-wrap">
-          <div className="sae-footer-top">
-            <Brand />
-            <p className="sae-footer-tagline">
-              Reliable power today. A cleaner, stronger grid for tomorrow.
-            </p>
-          </div>
           <div className="sae-footer-grid">
             <div className="sae-footer-col">
-              <p className="sae-footer-col-title">Headquarters</p>
+              <Brand />
               <p>
                 Energy House, Victoria Island
                 <br />
@@ -925,13 +918,8 @@ export default function SaeSite() {
             <nav aria-label="Investor links">
               <p className="sae-footer-col-title">Investors</p>
               <a href={href("investors")}>Investor relations</a>
+              <a href="/portfolio#power">Danhassan &amp; Co. <ArrowUpRight size={14} /></a>
             </nav>
-            <div className="sae-footer-col">
-              <p className="sae-footer-col-title">Parent group</p>
-              <a href="/portfolio#power">
-                Danhassan &amp; Co. <ArrowUpRight size={14} style={{ display: "inline" }} />
-              </a>
-            </div>
           </div>
           <div className="sae-footer-bottom">
             <p>
