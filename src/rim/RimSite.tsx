@@ -156,6 +156,25 @@ function BusinessCards() {
     </div>
   );
 }
+
+const capabilityNotes: Record<string, string> = {
+  "RIM Lines · Coastal and container shipping": "Coordinates coastal and container services around reliable sailing schedules and cargo handovers.",
+  "RM Services · Terminals and ship agency": "Supports vessel calls, terminal coordination and the practical requirements of port operations.",
+  "RM Logistics · Freight and inland distribution": "Connects freight forwarding with inland transport and distribution to customer locations.",
+  "RIM Express · Parcel and last-mile services": "Handles smaller consignments and deliveries through the final stage of the journey.",
+  "RIM Supermarkets · Everyday essentials": "Neighbourhood stores offer food, household goods and everyday essentials.",
+  "RIM Cash & Carry · Business and wholesale": "Wholesale formats serve independent retailers and business customers buying in volume.",
+  "RIM.com · Digital retail": "Digital ordering gives customers another way to access the retail network.",
+  "Supplier development · Local sourcing": "Works with local suppliers on availability, quality and dependable delivery.",
+  "Warehousing and distribution space": "Provides practical storage and distribution facilities close to trade networks.",
+  "Commercial property management": "Oversees tenant relationships, maintenance and ongoing property operations.",
+  "Facility planning and development": "Plans adaptable facilities around access, utilities and operating requirements.",
+  "Long-term tenant partnerships": "Works with tenants to understand changing space requirements over time.",
+  "Investment evaluation": "Reviews commercial fundamentals, cash generation and operating risks.",
+  "Retail and distribution opportunities": "Assesses businesses that connect suppliers, retailers and customers.",
+  "Capital allocation support": "Supports decisions on where capital can best serve long-term priorities.",
+  "Portfolio development": "Works with portfolio businesses on opportunities for sustainable growth.",
+};
 function Home() {
   const reducedMotion = useReducedMotion();
   return (
@@ -422,14 +441,14 @@ function Portfolio({ businessId }: { businessId?: string }) {
           <div>
             <p className="rim-large-copy">{business.description}</p>
             <p>{business.approach}</p>
-            <ul className="rim-capabilities">
+            <div className="rim-capability-list">
               {business.capabilities.map((item) => (
-                <li key={item}>
-                  {item}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </li>
+                <details key={item}>
+                  <summary><span>{item}</span><span className="rim-capability-icon"><Plus size={17} className="rim-plus" /><Minus size={17} className="rim-minus" /></span></summary>
+                  <p>{capabilityNotes[item]}</p>
+                </details>
               ))}
-            </ul>
+            </div>
             <Action page={`contact?business=${business.id}`}>
               Talk to us about {business.name}
             </Action>

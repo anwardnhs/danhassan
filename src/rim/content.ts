@@ -1,7 +1,9 @@
-import portImage from "../images/rim-containers.jpg";
 import retailImage from "../images/rim-retail.jpg";
 import logisticsImage from "../images/rim-logistics.jpg";
-import capitalImage from "../images/rim-capital-planning.jpg";
+import rimcoBrand from "../images/rimco-brand.svg";
+import retailBrand from "../images/rim-plc-brand.svg";
+import overlandBrand from "../images/overland-brand.svg";
+import capitalBrand from "../images/rim-capital-brand.svg";
 
 export const rimBusinesses = [
   {
@@ -10,8 +12,8 @@ export const rimBusinesses = [
     legalName: "RIMCO Limited",
     category: "Shipping & logistics",
     line: "A clearer route to market.",
-    image: portImage,
-    alt: "Container terminal with cranes and a cargo vessel",
+    image: rimcoBrand,
+    alt: "RIMCO wordmark on pale blue",
     summary:
       "Maritime services, port operations, and inland freight connecting African businesses to the world.",
     description:
@@ -31,8 +33,8 @@ export const rimBusinesses = [
     legalName: "RIM Plc",
     category: "Retail & distribution",
     line: "Closer to everyday life.",
-    image: retailImage,
-    alt: "Fresh produce displayed in a grocery market",
+    image: retailBrand,
+    alt: "RIM Plc wordmark on pale green",
     summary:
       "Supermarkets, cash-and-carry wholesale, and digital retail built around the needs of everyday customers.",
     description:
@@ -52,8 +54,8 @@ export const rimBusinesses = [
     legalName: "Overland Limited",
     category: "Warehousing & property",
     line: "Space for businesses to grow.",
-    image: logisticsImage,
-    alt: "Warehouse distribution space with organised freight storage",
+    image: overlandBrand,
+    alt: "Overland wordmark on warm ivory",
     summary:
       "Warehousing and commercial assets that support the movement, storage, and distribution of goods.",
     description:
@@ -73,8 +75,8 @@ export const rimBusinesses = [
     legalName: "RIM Capital Limited",
     category: "Investment & growth",
     line: "Capital with a commercial perspective.",
-    image: capitalImage,
-    alt: "Financial planning documents and a calculator on a desk",
+    image: capitalBrand,
+    alt: "RIM Capital wordmark on pale slate",
     summary:
       "Investment expertise for businesses across retail, distribution, and the wider commerce economy.",
     description:

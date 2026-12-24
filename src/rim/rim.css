@@ -1299,6 +1299,33 @@
 .rim-row-image:hover > img {
   transform: scale(1.035);
 }
+
+/* Portfolio brand panels and company cards */
+.rim-business-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.rim-business-card:nth-child(2), .rim-business-card:nth-child(4) { padding-top: 0; }
+.rim-business-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #d9e3e6; transition: border-color .2s; }
+.rim-business-card:hover, .rim-business-card:focus-visible { border-color: #4e8396; }
+.rim-business-card .rim-card-image, .rim-business-card:nth-child(2) .rim-card-image, .rim-business-card:nth-child(3) .rim-card-image { aspect-ratio: 2.15; border-radius: 0; }
+.rim-card-image img, .rim-row-image > img, .rim-wide-photo img { object-fit: cover; }
+.rim-card-arrow { display: none; }
+.rim-card-label { display: flex; flex: 1; flex-direction: column; padding: 22px 26px; }
+.rim-card-label h3 { font-size: clamp(24px, 2.5vw, 34px); margin: 0 0 8px; }
+.rim-card-label p { margin: 0; line-height: 1.55; }
+.rim-card-label::after { content: "Explore company  ↗"; display: block; margin-top: auto; padding-top: 18px; color: #176184; font-size: 14px; }
+.rim-row-image { height: auto; aspect-ratio: 1.8; border-radius: 0; }
+.rim-wide-photo { overflow: hidden; }
+.rim-wide-photo img { display: block; width: 100%; max-height: 480px; }
+.rim-capability-list { margin: 24px 0; }
+.rim-capability-list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; min-height: 48px; }
+.rim-capability-list summary::-webkit-details-marker { display: none; }
+.rim-capability-icon { width: 28px; height: 28px; border: 1px solid #cad9de; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.rim-capability-icon .rim-minus, .rim-capability-list details[open] .rim-plus { display: none; }
+.rim-capability-list details[open] .rim-minus { display: block; }
+.rim-capability-list details > p { margin: 0 34px 14px 0; font-size: 15px; color: #45606a; line-height: 1.6; }
+@media (max-width: 700px) {
+  .rim-business-grid { grid-template-columns: 1fr; gap: 16px; }
+  .rim-card-label { padding: 18px; }
+}
 .rim-history .rim-wrap {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
