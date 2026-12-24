@@ -372,6 +372,12 @@
   background: var(--sae-white);
   border-color: var(--sae-white);
 }
+.sae-site a.sae-button { color: var(--sae-navy-deep); }
+.sae-site a.sae-button:hover, .sae-site a.sae-button:focus-visible {
+  color: var(--sae-navy-deep);
+  background: var(--sae-white);
+  border-color: var(--sae-white);
+}
 
 .sae-index {
   font-size: 11.5px;
@@ -1217,6 +1223,41 @@
 .sae-bio-less, .sae-bio[open] .sae-bio-more { display: none; }
 .sae-bio[open] .sae-bio-less { display: inline; }
 .sae-bio p { margin-top: 12px; }
+.sae-bio-content { margin-top: 16px; padding: 18px 20px; background: var(--sae-paper); border-left: 2px solid var(--sae-sage); }
+.sae-bio-content h4 { font: 700 12px/1.5 Manrope, system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--sae-granite); margin: 0; }
+.sae-bio-content p { margin: 6px 0 0; color: var(--sae-navy-deep); font-size: 15px; line-height: 1.7; }
+.sae-bio-content p + h4 { margin-top: 18px; }
+.sae-bio summary:hover, .sae-bio summary:focus-visible { color: var(--sae-granite); }
+
+.sae-network { padding: 64px 0; background: var(--sae-paper); }
+.sae-leadership-roster { padding-top: 40px; }
+.sae-leadership-roster .sae-roster-card { border-top: 0; }
+.sae-site .sae-ceo-meta { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.sae-network-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 26px; }
+.sae-network-heading h2 { margin-top: 10px; }
+.sae-network-heading > p { max-width: 340px; color: var(--sae-muted); }
+.sae-network-diagram { background: var(--sae-navy-deep); padding: 20px; }
+.sae-network-diagram svg { display: block; width: 100%; max-height: 240px; }
+.sae-network-lines { stroke: #708a8a; stroke-width: 2; }
+.sae-network-flow { stroke: var(--sae-tea); stroke-dasharray: 6 20; animation: sae-power-flow 2s linear infinite; }
+.sae-network-diagram g:not(.sae-network-lines) { fill: var(--sae-navy); stroke: #a0b6ab; stroke-width: 2; stroke-linejoin: round; }
+.sae-network-diagram g:not(.sae-network-lines) path { fill: none; }
+.sae-network-diagram g.sae-node-active { stroke: var(--sae-tea); }
+.sae-network-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.sae-network-tabs button { padding: 10px 16px; border: 1px solid var(--sae-line); color: var(--sae-navy); background: white; }
+.sae-network-tabs button[aria-pressed="true"] { background: var(--sae-navy); border-color: var(--sae-navy); color: white; }
+.sae-network-detail { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--sae-line); padding-top: 20px; }
+.sae-network-detail h3 { margin: 4px 0; }
+.sae-network-detail a { font-weight: 700; border-bottom: 1px solid currentColor; white-space: nowrap; }
+@keyframes sae-power-flow { to { stroke-dashoffset: -52; } }
+.sae-hero-grid-motion { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .25; }
+.sae-hero-grid-motion path { fill: none; stroke: var(--sae-tea); stroke-width: 1.5; stroke-dasharray: 4 80; animation: sae-hero-current 9s linear infinite; }
+@keyframes sae-hero-current { to { stroke-dashoffset: -168; } }
+@media (max-width: 640px) {
+  .sae-network-heading, .sae-network-detail { align-items: start; flex-direction: column; }
+  .sae-network-diagram { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .sae-network-flow, .sae-hero-grid-motion path { animation: none; } }
 .sae-company-role, .sae-company-short { color: var(--sae-granite); font-weight: 700; }
 .sae-company-bio { margin-top: 18px; }
 .sae-company-bio summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--sae-navy); font-size: 14px; font-weight: 700; border-bottom: 1px solid currentColor; padding: 6px 0; list-style: none; }

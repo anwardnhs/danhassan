@@ -20,13 +20,13 @@ import {
   saeExecutives,
 } from "./content";
 import "./sae.css";
+import PowerNetwork from "./PowerNetwork";
 
 const base = "/sae";
 const href = (page = "") => (page ? `${base}/${page}` : base);
 
 const navigation = [
-  ["about", "Our business"],
-  ["operations", "Operations"],
+  ["network", "Our network"],
   ["responsibility", "Responsibility"],
   ["leadership", "Leadership"],
 ];
@@ -72,7 +72,8 @@ const companyProfiles = [
 const pageTitles: Record<string, string> = {
   "": "Reliable power for what comes next",
   about: "Our business",
-  operations: "Operations & assets",
+  network: "Our network",
+  operations: "Our network",
   responsibility: "Responsibility & safety",
   leadership: "Leadership",
   investors: "Investor relations",
@@ -148,10 +149,6 @@ function ConnectBand() {
             <br />
             and <em>long-term growth.</em>
           </h2>
-          <p>
-            Speak with our commercial and engineering teams about industrial power
-            purchase agreements, substation interconnections, or project development.
-          </p>
         </div>
         <a className="sae-button" href={href("contact")}>
           Start a conversation <ArrowUpRight size={18} />
@@ -174,6 +171,9 @@ function Home() {
           fetchPriority="high"
         />
         <div className="sae-hero-scrim" />
+        <svg className="sae-hero-grid-motion" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-30 230 Q250 80 500 180 T1230 90" />
+        </svg>
         <div className="sae-wrap sae-hero-body">
           <div>
             <h1>
@@ -189,12 +189,9 @@ function Home() {
               West Africa.
             </p>
             <div className="sae-hero-links">
-              <a className="sae-button" href={href("operations")}>
-                Explore operations <ArrowUpRight size={17} />
+              <a className="sae-button" href={href("network")}>
+                Explore our network <ArrowUpRight size={17} />
               </a>
-              <Action page="about" light>
-                Our business
-              </Action>
             </div>
           </div>
         </div>
@@ -231,12 +228,12 @@ function Home() {
                 <em>energy portfolio.</em>
               </h2>
             </div>
-            <Action page="operations">All assets &amp; operations</Action>
+            <Action page="network">Explore our network</Action>
           </div>
 
           <div className="sae-company-links">
             {operatingCompanies.map(company => (
-              <a key={company.id} href={`${href("operations")}#${company.id}`}>
+              <a key={company.id} href={`${href("network")}#${company.id}`}>
                 <span>{company.role}</span><strong>{company.name}</strong><ArrowUpRight size={18}/>
               </a>
             ))}
@@ -400,10 +397,11 @@ function Operations() {
   return (
     <>
       <PageIntro
-        kicker="Operations & assets"
+        kicker="Our network"
         title="Our operating companies."
         copy="Our businesses carry electricity from generation to the customers who depend on it."
       />
+      <PowerNetwork />
       <section className="sae-wrap" style={{ paddingBottom: 40 }}>
         {operatingCompanies.map((op, index) => (
           <article
@@ -447,7 +445,7 @@ function Investors() {
           <p>For information about company reporting, shareholder matters or investor enquiries, contact the company team.</p>
           <a className="sae-action" href="mailto:enquiries@southatlanticenergy.co?subject=Investor%20enquiry">Contact investor relations <ArrowUpRight size={18}/></a>
           <Action page="leadership">Board and leadership</Action>
-          <Action page="operations">Operating companies</Action>
+          <Action page="network">Our network</Action>
         </div>
       </section>
     </>
@@ -527,27 +525,7 @@ function Leadership() {
         title="Engineers, operators, and long-term stewards."
         copy="South Atlantic Energy is led by experienced power-sector executives and overseen by an independent board committed to safety, reliability, and disciplined capital allocation."
       />
-      <section className="sae-wrap sae-ceo-feature">
-        <div className="sae-ceo-photo">
-          <img
-            src={saeMedia.obiPortrait}
-            alt="Engr. Dr. Obi Maduka, Group Managing Director and CEO of South Atlantic Energy Plc"
-          />
-        </div>
-        <div className="sae-ceo-copy">
-          <div className="sae-ceo-meta">
-            <strong>Engr. Dr. Obi Maduka</strong>
-            <span>Group Managing Director &amp; Chief Executive Officer</span>
-          </div>
-          <p className="sae-kicker">Message from the CEO</p>
-          <blockquote>
-            “Reliable electricity is not an abstract target. It is the quiet
-            foundation behind every hospital ward, cold chain, and factory floor.”
-          </blockquote>
-        </div>
-      </section>
-
-      <section className="sae-wrap sae-section">
+      <section className="sae-wrap sae-section sae-leadership-roster">
         <div className="sae-heading-row">
           <h2>{team === "executives" ? "Executive leadership." : "Board of directors."}</h2>
           <div className="sae-explorer-tabs" style={{ marginBottom: 0, border: 0, padding: 0 }}>
@@ -580,8 +558,14 @@ function Leadership() {
                 <p className="sae-roster-role">{member.role}</p>
                 <details className="sae-bio">
                   <summary><span className="sae-bio-more">Read more</span><span className="sae-bio-less">Read less</span></summary>
-                  <p>{member.bio}</p>
-                  {"appointments" in member && <p>{String(member.appointments)}</p>}
+                  <div className="sae-bio-content">
+                    <h4>Career background</h4>
+                    <p>{member.bio}</p>
+                    {"appointments" in member && <>
+                      <h4>Board responsibilities</h4>
+                      <p>{String(member.appointments)}</p>
+                    </>}
+                  </div>
                 </details>
               </div>
             </article>
@@ -834,6 +818,7 @@ export default function SaeSite() {
       {
         "": <Home />,
         about: <About />,
+        network: <Operations />,
         operations: <Operations />,
         responsibility: <Responsibility />,
         leadership: <Leadership />,
@@ -907,10 +892,10 @@ export default function SaeSite() {
               <a href={href("leadership")}>Leadership</a>
               <a href={href("contact")}>Contact</a>
             </nav>
-            <nav aria-label="Operations links">
-              <p className="sae-footer-col-title">Operations</p>
+            <nav aria-label="Network links">
+              <p className="sae-footer-col-title">Our network</p>
               {operatingCompanies.map((op) => (
-                <a key={op.id} href={`${href("operations")}#${op.id}`}>
+                <a key={op.id} href={`${href("network")}#${op.id}`}>
                   {op.name}
                 </a>
               ))}

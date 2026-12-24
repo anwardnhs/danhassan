@@ -328,41 +328,41 @@ export const saeExecutives = [
   {
     name: "Engr. Dr. Obi Maduka",
     role: "Group Managing Director & CEO",
-    bio: "Sets corporate direction, oversees asset performance, and leads South Atlantic Energy’s long-term transition roadmap.",
+    bio: "Maduka began in power station engineering before moving into plant management and generation expansion. He now leads SAE’s strategy and operating portfolio, working with the leadership teams of its generation, transmission, distribution and renewables businesses.",
   },
   {
     name: "Adaeze Okonkwo",
     role: "Chief Financial Officer",
-    bio: "Leads financial reporting, capital markets activity, project finance, and balance-sheet discipline.",
+    bio: "Okonkwo built her career in infrastructure lending and power project finance. Before joining SAE she led treasury and financing for an independent producer. She now oversees financial reporting, capital planning and funding for the group’s operating companies.",
   },
   {
     name: "Engr. Tunde Balogun",
     role: "Chief Operating Officer",
-    bio: "Accountable for fleet availability, preventive maintenance, dispatch performance, and engineering reliability.",
+    bio: "Balogun trained as a mechanical engineer and worked in station maintenance and commissioning before managing a multi-plant generation portfolio. He oversees fleet performance and operating standards and serves as Managing Director & CEO of Atlantic Generation Company Limited.",
   },
   {
     name: "David Osei",
     role: "Chief Commercial Officer",
-    bio: "Directs power purchase agreements, industrial off-taker relationships, fuel contracting, and market development.",
+    bio: "Osei worked in utility commercial operations and industrial energy sales before joining SAE. He leads commercial relationships with grid and industrial customers, including power purchase agreements and fuel supply arrangements.",
   },
   {
     name: "Engr. Zainab Idris",
     role: "Head of Renewables & Storage",
-    bio: "Leads utility-scale solar development, wind resource assessment, and hybrid battery-storage deployment.",
+    bio: "Idris began in electrical engineering and moved into renewable project development. She now leads SAE Renewables, overseeing its solar, wind and storage pipeline from early feasibility through delivery.",
   },
   {
     name: "Amara Eke",
     role: "Chief Sustainability & HSE Officer",
-    bio: "Oversees zero-harm safety standards, environmental monitoring, emissions reporting, and host-community programmes.",
+    bio: "Eke has worked in environmental management and safety across power and infrastructure projects. She oversees site safety, environmental monitoring and engagement with communities around SAE’s operating assets.",
   },
   {
     name: "Fatima Bello",
     role: "Chief People Officer",
-    bio: "Leads technical talent pipelines, plant-operator apprenticeships, and leadership development across all sites.",
+    bio: "Bello developed her career in workforce planning and organisational development for industrial businesses. At SAE she leads people strategy, technical apprenticeships and succession planning across the operating companies.",
   },
   {
     name: "Rotimi Adebayo",
     role: "General Counsel & Company Secretary",
-    bio: "Manages regulatory licensing, grid codes, commercial contracts, and board governance standards.",
+    bio: "Adebayo previously advised infrastructure businesses on commercial contracts and regulatory matters. He now leads SAE’s legal and company secretarial functions, supporting the Board on governance and the operating companies on licensing and agreements.",
   },
 ];

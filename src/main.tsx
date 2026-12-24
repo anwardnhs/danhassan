@@ -1,9 +1,14 @@
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import SaeLoader from "./sae/SaeLoader";
+import "./sae/loader.css";
 
 const RimSite = lazy(() => import("./rim/RimSite"));
-const SaeSite = lazy(() => import("./sae/SaeSite"));
+const SaeSite = lazy(() => Promise.all([
+  import("./sae/SaeSite"),
+  new Promise<void>(resolve => window.setTimeout(resolve, 1400)),
+]).then(([site]) => site));
 const isRimSite = /^\/rim(?:\/|$)/.test(window.location.pathname);
 const isSaeSite = /^\/sae(?:\/|$)/.test(window.location.pathname);
 
@@ -13,7 +18,7 @@ Promise.all([import("./index.css"), import("./corporate.css")]).then(() => {
     root.render(
       <StrictMode>
         {isSaeSite ? (
-          <Suspense fallback={<div role="status">Loading South Atlantic Energy…</div>}>
+          <Suspense fallback={<SaeLoader />}>
             <SaeSite />
           </Suspense>
         ) : isRimSite ? (
