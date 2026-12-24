@@ -260,3 +260,4 @@ export const rimExecutives = [
     bio: "Oversees legal affairs, enterprise risk, compliance, and governance standards.",
   },
 ];
+import portImage from "../images/rim-containers.jpg";

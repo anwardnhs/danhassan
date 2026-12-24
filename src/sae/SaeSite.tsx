@@ -394,6 +394,16 @@ function About() {
 }
 
 function Operations() {
+  const [selected, setSelected] = useState(0);
+  useEffect(() => {
+    const selectFromHash = () => {
+      const index = operatingCompanies.findIndex(company => company.id === window.location.hash.slice(1));
+      if (index >= 0) setSelected(index);
+    };
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
   return (
     <>
       <PageIntro
@@ -402,32 +412,30 @@ function Operations() {
         copy="Our businesses carry electricity from generation to the customers who depend on it."
       />
       <PowerNetwork />
-      <section className="sae-wrap" style={{ paddingBottom: 40 }}>
-        {operatingCompanies.map((op, index) => (
-          <article
-            className={`sae-ops-row ${index % 2 === 1 ? "reverse" : ""}`}
-            key={op.id}
-            id={op.id}
-          >
-            <div className="sae-ops-image">
-              <img src={op.image} alt="" loading="lazy" />
+      <section className="sae-wrap sae-company-directory" aria-label="Operating company profiles">
+        <div className="sae-directory-list">
+          {operatingCompanies.map((op, index) => (
+            <button type="button" key={op.id} id={op.id} aria-pressed={selected === index}
+              aria-controls="sae-company-profile" onClick={() => setSelected(index)}>
+              <span className="sae-directory-index">0{index + 1}</span>
+              <span><small>{op.role}</small><strong>{op.short}</strong></span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <article className="sae-directory-profile" id="sae-company-profile" aria-live="polite">
+          <div className="sae-directory-photo"><img src={operatingCompanies[selected].image} alt="" loading="lazy" /></div>
+          <div className="sae-directory-content">
+            <p className="sae-directory-kicker">Company profile · 0{selected + 1}</p>
+            <h2>{operatingCompanies[selected].name}</h2>
+            <p className="sae-directory-lead">{companyProfiles[selected].overview}</p>
+            <div className="sae-directory-sections">
+              <div><h3>Company history</h3><p>{companyProfiles[selected].history}</p></div>
+              <div><h3>Operations</h3><p>{companyProfiles[selected].operations}</p></div>
             </div>
-            <div className="sae-ops-copy">
-              <div className="sae-ops-head">
-                <span className="sae-index">0{index + 1}</span>
-                <span className="sae-company-role">{op.role}</span>
-              </div>
-              <h2>{op.name}</h2>
-              <details className="sae-company-bio">
-                <summary><span className="sae-company-more">Read more about {op.short}</span><span className="sae-company-less">Read less</span><Plus size={17} className="sae-company-plus" aria-hidden="true"/><Minus size={17} className="sae-company-minus" aria-hidden="true"/></summary>
-                <p>{companyProfiles[index].overview}</p>
-                <p>{companyProfiles[index].history}</p>
-                <p>{companyProfiles[index].operations}</p>
-                <p><strong>{companyProfiles[index].leaderRole}</strong><br />{companyProfiles[index].leader}</p>
-              </details>
-            </div>
-          </article>
-        ))}
+            <div className="sae-directory-leader"><span>Current leadership</span><strong>{companyProfiles[selected].leader}</strong><small>{companyProfiles[selected].leaderRole}</small></div>
+          </div>
+        </article>
       </section>
       <ConnectBand />
     </>

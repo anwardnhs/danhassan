@@ -1267,6 +1267,30 @@
 .sae-company-less, .sae-company-minus, .sae-company-bio[open] .sae-company-more, .sae-company-bio[open] .sae-company-plus { display: none; }
 .sae-company-bio[open] .sae-company-less, .sae-company-bio[open] .sae-company-minus { display: inline; }
 .sae-company-bio p { margin-top: 14px; }
+.sae-company-directory { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); align-items: start; padding-bottom: 80px; }
+.sae-directory-list { display: grid; gap: 6px; }
+.sae-directory-list button { display: grid; grid-template-columns: 26px 1fr 20px; gap: 12px; align-items: center; text-align: left; padding: 17px 12px; border: 1px solid transparent; color: var(--sae-navy); cursor: pointer; }
+.sae-directory-list button[aria-pressed="true"] { background: #e7eee5; border-color: #a8bba6; }
+.sae-directory-list button:hover { background: #edf1eb; }
+.sae-directory-list small, .sae-directory-list strong { display: block; }
+.sae-directory-list small, .sae-directory-index, .sae-directory-kicker, .sae-directory-leader span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #526b62; }
+.sae-directory-list strong { font-size: 17px; font-weight: 600; margin-top: 4px; }
+.sae-directory-profile { border: 1px solid #d0dad2; background: #fff; min-width: 0; }
+.sae-directory-photo { height: clamp(180px, 23vw, 340px); overflow: hidden; }
+.sae-directory-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sae-directory-content { padding: clamp(22px, 3vw, 44px); }
+.sae-directory-content h2 { margin: 10px 0 16px; font-size: clamp(26px, 3vw, 42px); }
+.sae-directory-lead { font-size: 19px; line-height: 1.5; max-width: 65ch; }
+.sae-directory-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.sae-directory-sections h3 { font-size: 15px; margin-bottom: 8px; }
+.sae-directory-sections p { font-size: 15px; line-height: 1.65; }
+.sae-directory-leader { display: grid; gap: 4px; margin-top: 26px; padding: 16px 20px; background: #edf2eb; }
+@media (max-width: 760px) {
+  .sae-company-directory, .sae-directory-sections { grid-template-columns: 1fr; }
+  .sae-directory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sae-directory-list button { grid-template-columns: 1fr; gap: 4px; }
+  .sae-directory-list button > svg { display: none; }
+}
 .sae-company-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .sae-company-links a { display: grid; gap: 10px; align-content: start; padding: 22px; background: white; border-top: 2px solid var(--sae-granite); }
 .sae-company-links a:hover { color: var(--sae-granite); }
