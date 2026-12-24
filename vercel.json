@@ -2,6 +2,12 @@
   "redirects": [
     {
       "source": "/",
+      "has": [{ "type": "host", "value": "saenergy.vercel.app" }],
+      "destination": "/sae",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "has": [
         {
           "type": "host",
@@ -13,6 +19,11 @@
     }
   ],
   "rewrites": [
+    { "source": "/sae", "destination": "/index.html" },
+    { "source": "/sae/:path*", "destination": "/index.html" },
+    { "source": "/company", "destination": "/index.html" },
+    { "source": "/company/:path*", "destination": "/index.html" },
+    { "source": "/investors/:path*", "destination": "/index.html" },
     {
       "source": "/about",
       "destination": "/index.html"

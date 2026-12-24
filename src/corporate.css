@@ -8,8 +8,7 @@
 .hero-bottom p { font-size: 19px; line-height: 1.75; }
 .hero-content { padding-top: clamp(62px, 8vh, 100px); }
 .home-hero h1 { margin-top: 0; }
-.intro-grid { grid-template-columns: 1fr; }
-.intro-grid > div { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8%; }
+.intro-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8%; }
 .intro-copy { margin-top: 0; }
 .intro-copy > p, .leadership-copy > p:not(.eyebrow) { font-size: 18px; line-height: 1.85; }
 .group-figures p { font-size: 16px; }
@@ -184,7 +183,7 @@
   .portfolio-performance { flex-wrap: wrap; }
 }
 @media (max-width: 850px) {
-  .intro-grid > div { grid-template-columns: 1fr; gap: 26px; }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .group-opening-title, .group-purpose, .group-history, .group-people-inner, .portfolio-opening, .business-feature-grid, .approach-heading, .investor-opening-grid, .market-grid { grid-template-columns: 1fr; gap: 35px; }
   .group-opening-title > p { max-width: 650px; }
   .group-opening-image { height: 420px; }
@@ -462,9 +461,9 @@
 
 /* Let the homepage photograph extend behind the navigation. */
 .site { --header-height: 88px; }
-.site-header { transition: background-color .2s, border-color .2s, color .2s; }
+.site-header { background: var(--paper); color: var(--ink); }
 .page-home .site-header { position: fixed; inset: 0 0 auto; width: 100%; }
-.site-header--over-hero { background: transparent; border-color: #ffffff30; color: white; }
+.site-header--over-hero { background: #172b3d; border-color: #ffffff30; color: white; }
 .site-header--over-hero .desktop-nav a { color: #f1f5f9; }
 .site-header--over-hero .desktop-nav a:hover,
 .site-header--over-hero .desktop-nav a[aria-current] { color: white; }

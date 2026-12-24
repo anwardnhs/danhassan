@@ -4,12 +4,15 @@ import App from "./App.tsx";
 import "./index.css";
 import "./corporate.css";
 
+const SaeSite = lazy(() => import("./sae/SaeSite"));
 const RimSite = lazy(() => import("./rim/RimSite"));
 const isRimSite = /^\/rim(?:\/|$)/.test(window.location.pathname);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {isRimSite ? (
+    {(window.location.pathname === "/sae" || window.location.pathname.startsWith("/sae/")) ? (
+      <Suspense fallback={<div role="status">Loading South Atlantic Energy…</div>}><SaeSite /></Suspense>
+    ) : isRimSite ? (
       <Suspense
         fallback={
           <div role="status" style={{ padding: 40 }}>

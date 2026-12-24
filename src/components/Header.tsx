@@ -17,7 +17,7 @@ const SEARCH_INDEX: SearchItem[] = [
   { id: 'p-contact', title: 'Contact Us', category: 'Page', description: 'Headquarters directory in Abuja, regional office contacts, and press inquiries.', route: 'contact', keywords: ['contact', 'abuja', 'lagos', 'office', 'email', 'phone', 'address'] },
 
   // Subsidiaries
-  { id: 'sub-sae', title: 'South Atlantic Energy (SAE)', category: 'Subsidiary', description: 'Thermal & renewable power generation across Nigeria, Ghana, and Kenya (www.sae.com).', route: 'portfolio#power', keywords: ['south atlantic energy', 'sae', 'power', 'energy', 'thermal', 'solar', 'mw', 'electricity'] },
+  { id: 'sub-sae', title: 'South Atlantic Energy (SAE)', category: 'Subsidiary', description: 'Thermal & renewable power generation across Nigeria, Ghana, and Kenya.', route: 'portfolio#power', keywords: ['south atlantic energy', 'sae', 'power', 'energy', 'thermal', 'solar', 'mw', 'electricity'] },
   { id: 'sub-ironwood', title: 'Ironwood Engineering', category: 'Subsidiary', description: 'EPC contractor for high-voltage transmission grids and civil works (www.ironwoodeng.com).', route: 'portfolio#engineering', keywords: ['ironwood engineering', 'ironwood', 'epc', 'construction', 'transmission', 'grid', 'infrastructure'] },
   { id: 'sub-harbor', title: 'Harbor & Hedge Property', category: 'Subsidiary', description: 'Commercial offices, logistics hubs, and residential estates (www.harborhedge.com).', route: 'portfolio#property', keywords: ['harbor', 'hedge', 'real estate', 'property', 'logistics', 'commercial', 'housing'] },
 

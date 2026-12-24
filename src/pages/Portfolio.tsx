@@ -9,7 +9,7 @@ import propertyImage from '../images/harbor-architecture.jpg';
 import { rimHolding } from '../data/rim';
 
 const businesses = [
-  { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'Hydroelectric generation infrastructure', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: 'sae.com' },
+  { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'Hydroelectric generation infrastructure', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: null },
   { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Transport infrastructure connecting urban communities', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', capabilities: ['Engineering & construction', 'Transmission networks', 'Industrial projects'], domain: 'ironwoodeng.com' },
   { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Modern residential facade with glass balconies, white walls, and teal glazing', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', capabilities: ['Commercial & residential', 'Logistics & industrial', 'Property management'], domain: 'harborhedge.com' },
   { ...rimHolding, domain: null },
@@ -34,7 +34,9 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
               <h3>{business.headline}</h3>
               <p>{business.copy}</p>
               <ul>{business.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
-              {business.domain ? (
+              {business.id === 'power' ? (
+                <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
+              ) : business.domain ? (
                 <a className="action-link" href={`https://www.${business.domain}`} target="_blank" rel="noopener noreferrer">
                   Visit {business.domain}<ExternalLink size={19} />
                 </a>
