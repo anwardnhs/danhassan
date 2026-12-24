@@ -27,6 +27,7 @@ import CountUpText from "../components/CountUpText";
 import heroImage from "../images/rim-ocean-hero.jpg";
 import containerImage from "../images/rim-container-sky.jpg";
 import { rimLeader } from "../data/leadership";
+import { rimPeopleBackgrounds } from "./peopleBackgrounds";
 import portImage from "../images/rim-port-cranes.jpg";
 import peopleImage from "../images/people.jpg";
 import "./rim.css";
@@ -567,7 +568,15 @@ function Leadership() {
                 <p className="rim-person-category">{tab === "board" ? "BOARD OF DIRECTORS" : "EXECUTIVE LEADERSHIP"}</p>
                 <h3>{member.name}</h3>
                 <p className="rim-leader-role">{member.role}</p>
-                <p className="rim-person-bio">{member.bio}</p>
+                <details className="rim-person-details">
+                  <summary><span className="rim-read-more">Read more</span><span className="rim-read-less">Read less</span></summary>
+                  <div className="rim-person-bio">
+                    <h4>Career background</h4>
+                    <p>{rimPeopleBackgrounds[member.name] || member.bio}</p>
+                    <h4>{tab === "board" ? "Board contribution" : "Current responsibilities"}</h4>
+                    <p>{member.bio}</p>
+                  </div>
+                </details>
               </div>
             </article>
           ))}

@@ -1,0 +1,18 @@
+export const rimPeopleBackgrounds: Record<string, string> = {
+  "Fatai Imrani": "Imrani built his career in maritime commerce and retail distribution, leading the development of RIM’s shipping and consumer businesses. He serves as a Non-Executive Director of Danhassan & Co.",
+  "Anwar Alhassan": "Alhassan is Group Chief Executive Officer of Danhassan & Co. His career spans infrastructure investment, project development and acquisitions. He also chairs Ironwood Engineering and serves on the board of South Atlantic Energy.",
+  "Ovie Ejere": "Ejere previously managed port and freight operations, with responsibility for terminal development and inland cargo connections. His experience informs the board’s review of maritime investments.",
+  "Tope Majeakunmi": "Majeakunmi’s career began in wholesale distribution before moving into retail operations and supplier development. He advises the board on customer markets and retail expansion.",
+  "Dr. Teni Akinwale": "Akinwale has held senior financial oversight roles in infrastructure and commercial enterprises. She chairs RIM’s Audit & Risk Committee.",
+  "Kelechi Okafor": "Okafor previously led people and organisational development programmes across multi-site businesses. He chairs the People & Remuneration Committee.",
+  "Aisha Bello": "Bello’s legal practice covers commercial agreements, corporate governance and regulatory matters. She brings this experience to the board’s oversight of business conduct.",
+  "Julius Danquah": "Danquah has managed regional terminal operations and cross-border freight networks. His work has included port capacity planning and commercial partnerships.",
+  "Prof. Sani Mohammed": "Mohammed has worked in economic research and capital-market advisory. He chairs the Investment Committee, reviewing portfolio opportunities and capital allocation.",
+  "Sadiq Abubakar": "Abubakar began in maritime operations and later managed terminal and inland freight teams. He now leads RIMCO’s shipping and logistics businesses.",
+  "Funke Adeyemi": "Adeyemi developed her career in retail merchandising and distribution. At RIM Plc she oversees supermarket operations, wholesale and digital retail.",
+  "Hauwa Musa": "Musa worked in commercial property development and warehouse operations before leading Overland. Her responsibilities include logistics facilities and distribution corridors.",
+  "Damilola Ogunleye": "Ogunleye began in investment analysis and moved into portfolio development. He leads RIM Capital’s investment evaluation and allocation work.",
+  "Nneka Eze": "Eze’s background includes treasury, financial planning and reporting across operating businesses. She oversees holding-company finance and capital discipline.",
+  "Ibrahim Sulaiman": "Sulaiman has led operational improvement programmes in logistics and distribution. He works with portfolio leadership on performance and continuity.",
+  "Yewande Balogun": "Balogun previously advised commercial businesses on contracts and regulatory obligations. She now leads legal, risk and governance work for RIM.",
+};
