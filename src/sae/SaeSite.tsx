@@ -21,6 +21,10 @@ import {
 } from "./content";
 import "./sae.css";
 import PowerNetwork from "./PowerNetwork";
+import atlanticBrand from "../images/atlantic-generation-sae-brand.svg";
+import satcoBrand from "../images/satco-sae-brand.svg";
+import kanoBrand from "../images/kano-electric-sae-brand.svg";
+import renewablesBrand from "../images/sae-renewables-sae-brand.svg";
 
 const base = "/sae";
 const href = (page = "") => (page ? `${base}/${page}` : base);
@@ -32,10 +36,10 @@ const navigation = [
 ];
 
 const operatingCompanies = [
-  { id: "atlantic-generation", name: "Atlantic Generation Company Limited", short: "Atlantic Generation", role: "Power generation", image: saeMedia.thermalPlant, copy: "Operates thermal and hydroelectric generation facilities, supplying electricity to the grid and industrial customers." },
-  { id: "satco", name: "South Atlantic Transmission Co. Ltd", short: "SATCo", role: "Transmission", image: saeMedia.gridHero, copy: "Connects generation to demand through high voltage transmission infrastructure and interconnection services." },
-  { id: "kano-electric", name: "Kano Electric", short: "Kano Electric", role: "Distribution", image: saeMedia.substation, copy: "Manages electricity distribution and customer service across its regional network." },
-  { id: "sae-renewables", name: "SAE Renewables", short: "SAE Renewables", role: "Renewable energy", image: saeMedia.solarArray, copy: "Develops solar, wind and storage projects to expand the portfolio of renewable power." },
+  { id: "atlantic-generation", name: "Atlantic Generation Company Limited", short: "Atlantic Generation", role: "Power generation", image: atlanticBrand, copy: "Operates thermal and hydroelectric generation facilities, supplying electricity to the grid and industrial customers." },
+  { id: "satco", name: "South Atlantic Transmission Co. Ltd", short: "SATCo", role: "Transmission", image: satcoBrand, copy: "Connects generation to demand through high voltage transmission infrastructure and interconnection services." },
+  { id: "kano-electric", name: "Kano Electric", short: "Kano Electric", role: "Distribution", image: kanoBrand, copy: "Manages electricity distribution and customer service across its regional network." },
+  { id: "sae-renewables", name: "SAE Renewables", short: "SAE Renewables", role: "Renewable energy", image: renewablesBrand, copy: "Develops solar, wind and storage projects to expand the portfolio of renewable power." },
 ];
 
 const companyProfiles = [
@@ -80,6 +84,28 @@ const pageTitles: Record<string, string> = {
   perspectives: "Perspectives",
   contact: "Contact",
 };
+
+function CompanyCarousel() {
+  const [selected, setSelected] = useState(0);
+  const company = operatingCompanies[selected];
+  const move = (direction: number) => setSelected(current => (current + direction + operatingCompanies.length) % operatingCompanies.length);
+  return <div className="sae-company-carousel" aria-label="Explore operating companies">
+    <div className="sae-carousel-art" key={company.id}><img src={company.image} alt="" /></div>
+    <div className="sae-carousel-info" aria-live="polite">
+      <p className="sae-kicker">{company.role}</p>
+      <h3>{company.name}</h3>
+      <p>{company.copy}</p>
+      <a className="sae-carousel-link" href={`${href("network")}#${company.id}`}>View company <ArrowUpRight size={18} /></a>
+    </div>
+    <div className="sae-carousel-controls">
+      <span>0{selected + 1} / 0{operatingCompanies.length}</span>
+      <div>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous company">←</button>
+        <button type="button" onClick={() => move(1)} aria-label="Next company">→</button>
+      </div>
+    </div>
+  </div>;
+}
 
 function Brand() {
   return (
@@ -231,13 +257,7 @@ function Home() {
             <Action page="network">Explore our network</Action>
           </div>
 
-          <div className="sae-company-links">
-            {operatingCompanies.map(company => (
-              <a key={company.id} href={`${href("network")}#${company.id}`}>
-                <span>{company.role}</span><strong>{company.name}</strong><ArrowUpRight size={18}/>
-              </a>
-            ))}
-          </div>
+          <CompanyCarousel />
 
         </div>
       </section>
