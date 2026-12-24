@@ -6,6 +6,7 @@ import {
   danhassanRimEarningsTrillions,
 } from "../data/financials";
 import CountUpText from "../components/CountUpText";
+import PortfolioExplorer from "../components/PortfolioExplorer";
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, FileText, Mail, Phone } from "lucide-react";
 import {
@@ -173,6 +174,7 @@ export default function Investors({ onNavigate }: CorporatePageProps) {
         </div>
       </section>
 
+      <PortfolioExplorer onNavigate={onNavigate} />
       <section
         className="results-section site-container"
         id="financial-results"
