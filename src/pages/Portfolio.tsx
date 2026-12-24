@@ -1,4 +1,4 @@
-import { groupEstimates, estimateBasis } from '../data/financials';
+import { groupEstimates } from '../data/financials';
 import CountUpText from '../components/CountUpText';
 import { ArrowDown, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { NextChapter, type CorporatePageProps } from '../components/CorporateLayout';
@@ -17,7 +17,7 @@ const businesses = [
 
 export default function Portfolio({ onNavigate }: CorporatePageProps) {
   return <div className="redesign portfolio-redesign">
-    <section className="portfolio-opening site-container"><div><h1>Different businesses.<br /><em>One shared ambition.</em></h1><p>We invest in essential sectors, building a portfolio that supports the way Africa lives, works, and grows.</p></div><div className="portfolio-total"><strong><CountUpText end={groupEstimates.marketCapTrillions} prefix="₦" suffix="T" decimals={1} /></strong><span>Estimated market capitalisation</span><p className="figure-note">{estimateBasis}</p><a href="#businesses">Explore our businesses <ArrowDown size={19} /></a></div></section>
+    <section className="portfolio-opening site-container"><div><h1>Different businesses.<br /><em>One shared ambition.</em></h1><p>We invest in essential sectors, building a portfolio that supports the way Africa lives, works, and grows.</p><a className="portfolio-explore" href="#businesses">Explore our businesses <ArrowDown size={19} /></a></div></section>
     <div id="businesses" className="businesses-list site-container">
       {businesses.map((business, index) => (
         <section className="business-feature" id={business.id} key={business.id} aria-labelledby={`${business.id}-heading`}>
