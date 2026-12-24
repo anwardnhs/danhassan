@@ -7,7 +7,6 @@ import engineeringImage from '../images/pacifc.jpg';
 // Photograph by Achyut on Unsplash, photo lC2Atn-fmow.
 import propertyImage from '../images/harbor-architecture.jpg';
 import { rimHolding } from '../data/rim';
-import PortfolioExplorer from '../components/PortfolioExplorer';
 
 const businesses = [
   { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'Hydroelectric generation infrastructure', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: null },
@@ -19,7 +18,6 @@ const businesses = [
 export default function Portfolio({ onNavigate }: CorporatePageProps) {
   return <div className="redesign portfolio-redesign">
     <section className="portfolio-opening site-container"><div><h1>Different businesses.<br /><em>One shared ambition.</em></h1><p>We invest in essential sectors, building a portfolio that supports the way Africa lives, works, and grows.</p><a className="portfolio-explore" href="#businesses">Explore our businesses <ArrowDown size={19} /></a></div></section>
-    <PortfolioExplorer onNavigate={onNavigate} />
     <div id="businesses" className="businesses-list site-container">
       {businesses.map((business, index) => (
         <section className="business-feature" id={business.id} key={business.id} aria-labelledby={`${business.id}-heading`}>
