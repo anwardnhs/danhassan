@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#eee6db"/>
+  <g transform="translate(288 400) scale(1)" fill="#895c40">
+    <path d="m46 19 29-8 20 17v7L74 18 46 26z"/>
+    <path d="m5 32 22-6 22 15 26-8 20 17v7L74 40l-26 8-22-15-21 6z"/>
+    <path d="m5 48 22-6 22 16 26-7 20 16v7L74 58l-26 7-22-16-21 6z"/>
+    <path d="m5 64 22-5 22 17 26-4 20 4v7l-20-4-27 4-22-17-21 5z"/>
+    <path d="M5 81h22v7H5z"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#49392f"><text x="412" y="469" font-size="48" font-weight="400" letter-spacing="-1">Ironwood Engineering</text></g>
+</svg>

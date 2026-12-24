@@ -100,6 +100,14 @@
 .business-feature-copy ul { margin: 24px 0; list-style: none; padding: 0; }
 .business-feature-copy li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
 .business-feature-copy .action-link { overflow-wrap: anywhere; }
+.business-capabilities { margin: 24px 0; }
+.business-capabilities summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 0; cursor: pointer; list-style: none; font-size: 16px; color: var(--ink); }
+.business-capabilities summary::-webkit-details-marker { display: none; }
+.capability-toggle { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; flex-shrink: 0; }
+.capability-minus, .business-capabilities details[open] .capability-plus { display: none; }
+.business-capabilities details[open] .capability-minus { display: block; }
+.business-capabilities details[open] summary, .business-capabilities summary:hover { color: var(--green); }
+.business-capabilities details > p { margin: 0 36px 16px 0; font-size: 15px; line-height: 1.6; color: var(--body); }
 .portfolio-approach { background: #eef0eb; padding: 85px 0 65px; }
 .approach-heading { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10%; align-items: end; }
 .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin-top: 50px; }
@@ -515,6 +523,29 @@
 .news-card .news-read { margin-top: auto; }
 .news-category > span { color: var(--body); }
 .news-card:hover h3, .sector-card:hover .sector-title { color: var(--green); }
+
+/* Homepage business cards */
+.home-page .sector-grid { gap: 24px; align-items: stretch; }
+.home-page .sector-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #d4dcd5; background: #fafaf7; transition: border-color .2s, box-shadow .2s; }
+.home-page .sector-card:hover, .home-page .sector-card:focus-visible { border-color: #7c9887; box-shadow: 0 8px 24px #172b2410; }
+.home-page .sector-card .sector-brand-art { aspect-ratio: 2.15; }
+.home-page .sector-art-power { background: #1c3144; }
+.home-page .sector-art-engineering { background: #eee6db; }
+.home-page .sector-art-property { background: #d9eee5; }
+.home-page .sector-art-rim { background: #e1eef3; }
+.home-page .sector-brand-art img { display: block; object-fit: cover; transform: none; }
+.home-page .sector-card .sector-copy { display: flex; flex: 1; flex-direction: column; padding: 24px 28px 20px; }
+.home-page .sector-card-heading { display: flex; align-items: baseline; gap: 14px; }
+.home-page .sector-index { color: #667b70; font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.home-page .sector-copy .sector-title { margin: 0; font-size: clamp(22px, 2.1vw, 29px); line-height: 1.3; }
+.home-page .sector-copy .sector-detail { margin: 12px 0 22px 30px; max-width: 58ch; font-size: 16px; line-height: 1.6; color: var(--body); }
+.home-page .sector-card-action { margin-top: auto; padding-top: 14px; border-top: 1px solid #dce2dc; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: 14px; }
+.home-page .sector-card:hover .sector-card-action { color: var(--green); }
+@media (max-width: 640px) {
+  .home-page .sector-grid { gap: 16px; }
+  .home-page .sector-card .sector-copy { padding: 18px 18px 16px; }
+  .home-page .sector-copy .sector-detail { margin-left: 0; }
+}
 .footer-back-top { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .footer-back-top:hover { color: var(--green); }
 

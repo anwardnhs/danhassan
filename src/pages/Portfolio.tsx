@@ -1,19 +1,35 @@
 import { groupEstimates } from '../data/financials';
 import CountUpText from '../components/CountUpText';
-import { ArrowDown, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ExternalLink, Plus, Minus } from 'lucide-react';
 import { NextChapter, type CorporatePageProps } from '../components/CorporateLayout';
-import damImage from '../images/dam.jpg';
-import engineeringImage from '../images/pacifc.jpg';
-// Photograph by Achyut on Unsplash, photo lC2Atn-fmow.
-import propertyImage from '../images/harbor-architecture.jpg';
+import damImage from '../images/sae-sector.svg';
+import engineeringImage from '../images/ironwood-sector.svg';
+import propertyImage from '../images/harbor-sector.svg';
+import rimImage from '../images/rim-sector.svg';
 import { rimHolding } from '../data/rim';
 
 const businesses = [
-  { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'Hydroelectric generation infrastructure', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: null },
-  { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Transport infrastructure connecting urban communities', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', capabilities: ['Engineering & construction', 'Transmission networks', 'Industrial projects'], domain: 'ironwoodeng.com' },
-  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Modern residential facade with glass balconies, white walls, and teal glazing', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', capabilities: ['Commercial & residential', 'Logistics & industrial', 'Property management'], domain: 'harborhedge.com' },
-  { ...rimHolding, domain: null },
+  { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'South Atlantic Energy logo on navy', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: null },
+  { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', capabilities: ['Engineering & construction', 'Transmission networks', 'Industrial projects'], domain: 'ironwoodeng.com' },
+  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', capabilities: ['Commercial & residential', 'Logistics & industrial', 'Property management'], domain: 'harborhedge.com' },
+  { ...rimHolding, image: rimImage, alt: 'RIM Holdings logo on pale blue', domain: null },
 ];
+
+const capabilityDetails: Record<string, string> = {
+  'Power generation': 'Thermal and hydroelectric facilities supply the grid and industrial customers, with an emphasis on reliable dispatch and plant availability.',
+  'Renewable energy': 'Solar and other renewable projects expand the range of generation sources available to communities and businesses.',
+  'Energy infrastructure': 'Transmission assets and grid connections link generation facilities to the networks that deliver electricity.',
+  'Engineering & construction': 'Integrated engineering and construction teams deliver infrastructure projects from design through commissioning.',
+  'Transmission networks': 'High-voltage networks and associated facilities connect power assets and support regional connectivity.',
+  'Industrial projects': 'Industrial facilities are developed with a focus on practical delivery, durability, and long-term operation.',
+  'Commercial & residential': 'Commercial and residential developments provide places to work and live, with property management supporting their ongoing use.',
+  'Logistics & industrial': 'Industrial and logistics properties support storage, distribution, and the movement of goods.',
+  'Property management': 'Property teams oversee maintenance, occupancy, and the day-to-day needs of tenants.',
+  'Shipping & port services': 'Coastal shipping and port services connect cargo owners with terminals and regional trade routes.',
+  'Freight & inland logistics': 'Inland freight services move goods between ports, distribution centres, and customers.',
+  'Warehousing & distribution': 'Storage and distribution operations help businesses keep goods available across their networks.',
+  'Retail & wholesale networks': 'Trading networks connect suppliers with retailers and wholesale customers across key markets.',
+};
 
 export default function Portfolio({ onNavigate }: CorporatePageProps) {
   return <div className="redesign portfolio-redesign">
@@ -28,12 +44,16 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
           <div className="business-feature-grid">
             <div className="business-feature-image">
               <img src={business.image} alt={business.alt} loading="lazy" />
-              <span>{business.name}</span>
             </div>
             <div className="business-feature-copy">
               <h3>{business.headline}</h3>
               <p>{business.copy}</p>
-              <ul>{business.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
+              <div className="business-capabilities" aria-label="Business capabilities">
+                {business.capabilities.map(capability => <details key={capability}>
+                  <summary><span>{capability}</span><span className="capability-toggle"><Plus size={16} className="capability-plus" /><Minus size={16} className="capability-minus" /></span></summary>
+                  <p>{capabilityDetails[capability]}</p>
+                </details>)}
+              </div>
               {business.id === 'power' ? (
                 <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
               ) : business.domain ? (

@@ -3,9 +3,10 @@ import { allUpdates, featuredStory } from '../data/news';
 import { rimHolding } from '../data/rim';
 import { ArrowUpRight } from 'lucide-react';
 import heroImage from '../images/home-city-sunrise.jpg';
-import energyImage from '../images/saep.jpg';
-import engineeringImage from '../images/ironwood2.jpg';
-import propertyImage from '../images/harbor-residences.jpg';
+import energyImage from '../images/sae-sector.svg';
+import rimImage from '../images/rim-sector.svg';
+import engineeringImage from '../images/ironwood-sector.svg';
+import propertyImage from '../images/harbor-sector.svg';
 import boardImage from '../images/people.jpg';
 import portImage from '../images/port.jpg';
 import tradingImage from '../images/trading.jpg';
@@ -15,7 +16,7 @@ const sectors = [
   { id: 'power', title: 'Power & energy', image: energyImage, description: 'Reliable power. Lasting progress.', detail: 'Thermal and renewable generation supporting homes, industry, and opportunity across West Africa.' },
   { id: 'engineering', title: 'Infrastructure & engineering', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Engineering, procurement, and construction for the systems that move our economies forward.' },
   { id: 'property', title: 'Real estate & property', image: propertyImage, description: 'Places built for what comes next.', detail: 'Commercial, residential, and logistics developments designed to create enduring value.' },
-  { id: rimHolding.id, title: rimHolding.sector, image: rimHolding.image, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
+  { id: rimHolding.id, title: rimHolding.sector, image: rimImage, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
 ];
 const stories = [
   { ...featuredStory, id: 'featured-announcement', image: portImage },
@@ -41,7 +42,14 @@ export default function Home({ onNavigate }: CorporatePageProps) {
       <div className="intro-grid"><h2>Progress is built on<br /><em>strong foundations.</em></h2><div className="intro-copy"><p>From the power that lights a city to the infrastructure that connects it, we invest in what Africa needs to grow. We bring patient capital and operational expertise to businesses that make a lasting difference.</p><SiteLink className="text-link" page="about" onNavigate={onNavigate}>Get to know Danhassan & Co. <ArrowUpRight size={18} /></SiteLink></div></div>
     </section>
     <section className="sectors-section"><div className="site-container"><div className="section-heading"><div><h2>Essential sectors.<br /><em>Extraordinary possibility.</em></h2></div><SiteLink className="text-link" page="portfolio" onNavigate={onNavigate}>The full portfolio <ArrowUpRight size={18} /></SiteLink></div>
-      <div className="sector-grid">{sectors.map((sector, index) => <SiteLink page={`portfolio#${sector.id}`} onNavigate={onNavigate} className="sector-card" key={sector.id}><div className="sector-image"><img src={sector.image} alt="" loading="lazy" /><span className="sector-number">0{index + 1}</span><span className="circle-arrow"><ArrowUpRight size={21} /></span></div><div className="sector-copy"><h3 className="sector-title">{sector.title}</h3><p className="sector-description">{sector.description}</p><p>{sector.detail}</p></div></SiteLink>)}</div>
+      <div className="sector-grid">{sectors.map((sector, index) => <SiteLink page={`portfolio#${sector.id}`} onNavigate={onNavigate} className="sector-card" key={sector.id}>
+        <div className={`sector-image sector-brand-art sector-art-${sector.id}`}><img src={sector.image} alt="" loading="lazy" /></div>
+        <div className="sector-copy">
+          <div className="sector-card-heading"><span className="sector-index">0{index + 1}</span><h3 className="sector-title">{sector.title}</h3></div>
+          <p className="sector-detail">{sector.detail}</p>
+          <div className="sector-card-action"><span>Explore business</span><ArrowUpRight size={18} aria-hidden="true" /></div>
+        </div>
+      </SiteLink>)}</div>
     </div></section>
     <section className="leadership-feature site-container"><div className="leadership-photo"><img src={boardImage} alt="The people guiding Danhassan & Co." loading="lazy" /><span>Perspective. Experience. Conviction.</span></div><div className="leadership-copy"><h2>Lasting value starts<br />with <em>our people.</em></h2><p>Deep local understanding. A shared ambition for the continent. Meet the leaders bringing decades of experience to our next chapter.</p><SiteLink className="text-link" page="leadership" onNavigate={onNavigate}>Meet our leadership <ArrowUpRight size={18} /></SiteLink></div></section>
     <section className="news-section site-container"><div className="section-heading"><div><h2>The latest <em>perspectives.</em></h2></div><SiteLink className="text-link" page="newsroom" onNavigate={onNavigate}>Visit the newsroom <ArrowUpRight size={18} /></SiteLink></div><div className="news-grid">{stories.map(story => <SiteLink page={`newsroom#${story.id}`} onNavigate={onNavigate} key={story.id} className="news-card"><div className="news-image"><img src={story.image} alt="" loading="lazy" /></div><p className="news-category">{story.category} <span>· {story.date}</span></p><h3>{story.title}</h3><span className="news-read">View announcement <ArrowUpRight size={16} /></span></SiteLink>)}</div></section>
