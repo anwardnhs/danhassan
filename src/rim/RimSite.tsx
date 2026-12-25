@@ -251,29 +251,6 @@ function Home() {
             <Action page="about">Get to know RIM</Action>
           </div>
         </div>
-        <div className="rim-home-facts">
-          <div>
-            <strong>
-              <CountUpText
-                end={rimBusinesses.length}
-                minimumIntegerDigits={2}
-              />
-            </strong>
-            <span>Portfolio companies</span>
-          </div>
-          <div>
-            <strong>
-              <CountUpText end={new Date().getFullYear() - 1974} suffix="+" />
-            </strong>
-            <span>Years of commercial experience</span>
-          </div>
-          <div>
-            <strong>
-              <CountUpText end={rimBoard.length} minimumIntegerDigits={2} />
-            </strong>
-            <span>Board directors</span>
-          </div>
-        </div>
       </section>
       <section className="rim-portfolio-section">
         <div className="rim-wrap">

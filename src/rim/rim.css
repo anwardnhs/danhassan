@@ -2121,6 +2121,18 @@
 .rim-showcase-controls > div { display: flex; gap: 8px; }
 .rim-showcase-controls button { width: 38px; height: 38px; border: 1px solid #c4d5dc; color: #07344a; cursor: pointer; font-size: 20px; }
 .rim-showcase-controls button:hover, .rim-showcase-picker button:hover { background: #edf4f6; }
+
+.rim-site .rim-connect-shell { min-height: 260px; border-radius: 20px; grid-template-columns: 1.6fr .7fr; }
+.rim-site .rim-connect-copy { padding: clamp(24px, 3vw, 42px); }
+.rim-site .rim-connect-copy h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.12; }
+.rim-site .rim-connect-copy h2 br { display: none; }
+.rim-site .rim-connect .rim-connect-copy > p { margin-top: 12px; font-size: 15px; line-height: 1.55; }
+.rim-site .rim-connect-visual > img { min-height: 260px; }
+.rim-site .rim-connect-symbol { width: 48px; height: 48px; padding: 9px; top: 16px; right: 16px; }
+@media (max-width: 700px) {
+  .rim-site .rim-connect-shell { grid-template-columns: 1fr; }
+  .rim-site .rim-connect-visual > img { height: 150px; min-height: 0; }
+}
 @media (max-width: 700px) {
   .rim-showcase-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rim-showcase-panel { grid-template-columns: 1fr; }
