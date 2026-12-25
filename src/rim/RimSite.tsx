@@ -133,26 +133,33 @@ function Connect() {
   );
 }
 function BusinessCards() {
+  const [selected, setSelected] = useState(0);
+  const business = rimBusinesses[selected];
   return (
-    <div className="rim-business-grid">
-      {rimBusinesses.map((business) => (
-        <Link
-          key={business.id}
-          page={`portfolio/${business.id}`}
-          className="rim-business-card"
-        >
-          <div className="rim-card-image">
-            <img src={business.image} alt={business.alt} loading="lazy" />
-            <span className="rim-card-arrow">
-              <ArrowUpRight size={26} aria-hidden="true" />
-            </span>
-          </div>
-          <div className="rim-card-label">
-            <h3>{business.name}</h3>
-            <p>{business.summary}</p>
-          </div>
-        </Link>
-      ))}
+    <div className="rim-company-showcase">
+      <div className="rim-showcase-picker" role="group" aria-label="Select a company">
+        {rimBusinesses.map((item, index) => (
+          <button key={item.id} type="button" aria-pressed={selected === index} aria-controls="rim-showcase-panel" onClick={() => setSelected(index)}>
+            <span>{String(index + 1).padStart(2, "0")}</span>{item.name}
+          </button>
+        ))}
+      </div>
+      <div className="rim-showcase-panel" id="rim-showcase-panel">
+        <div className="rim-showcase-art"><img src={business.image} alt="" loading="lazy" /></div>
+        <div className="rim-showcase-copy" aria-live="polite">
+          <p className="rim-showcase-category">{business.category}</p>
+          <h3>{business.name}</h3>
+          <p>{business.summary}</p>
+          <Link page={`portfolio/${business.id}`} className="rim-showcase-link">Explore company <ArrowUpRight size={18} /></Link>
+        </div>
+      </div>
+      <div className="rim-showcase-controls">
+        <span>{String(selected + 1).padStart(2, "0")} / 04</span>
+        <div>
+          <button type="button" aria-label="Previous company" onClick={() => setSelected((selected + rimBusinesses.length - 1) % rimBusinesses.length)}>←</button>
+          <button type="button" aria-label="Next company" onClick={() => setSelected((selected + 1) % rimBusinesses.length)}>→</button>
+        </div>
+      </div>
     </div>
   );
 }

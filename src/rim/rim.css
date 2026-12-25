@@ -2104,3 +2104,26 @@
   .rim-person-copy .rim-leader-role { min-height: auto; margin-bottom: 10px !important; }
   .rim-person-bio { font-size: 12px; }
 }
+
+.rim-company-showcase { border: 1px solid #d1dde1; background: #fff; }
+.rim-showcase-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rim-showcase-picker button { display: flex; gap: 10px; align-items: center; padding: 17px 18px; text-align: left; border: 0; border-bottom: 2px solid transparent; color: #45606a; cursor: pointer; font-size: 15px; }
+.rim-showcase-picker button span { font-size: 11px; color: #637c85; }
+.rim-showcase-picker button[aria-pressed="true"] { border-color: #087d9d; color: #07344a; background: #edf4f6; }
+.rim-showcase-panel { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 280px; }
+.rim-showcase-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.rim-showcase-copy { padding: clamp(24px, 4vw, 55px); align-self: center; }
+.rim-showcase-category { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #45606a; }
+.rim-showcase-copy h3 { font-size: clamp(28px, 3vw, 44px); margin: 10px 0; font-weight: 500; }
+.rim-showcase-copy > p:not(.rim-showcase-category) { color: #45606a; line-height: 1.6; }
+.rim-showcase-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; color: #07344a; }
+.rim-showcase-controls { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid #d1dde1; font-size: 13px; color: #45606a; }
+.rim-showcase-controls > div { display: flex; gap: 8px; }
+.rim-showcase-controls button { width: 38px; height: 38px; border: 1px solid #c4d5dc; color: #07344a; cursor: pointer; font-size: 20px; }
+.rim-showcase-controls button:hover, .rim-showcase-picker button:hover { background: #edf4f6; }
+@media (max-width: 700px) {
+  .rim-showcase-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rim-showcase-panel { grid-template-columns: 1fr; }
+  .rim-showcase-art { aspect-ratio: 2 / 1; }
+  .rim-showcase-copy { padding: 22px; }
+}
