@@ -1407,7 +1407,6 @@
 .hh-executive-group article { min-width:0; min-height:100%; display:flex; flex-direction:column; align-items:flex-start; padding:21px 0 24px; border-bottom:1px solid var(--hh-line); background:transparent; }
 .hh-executive-group article .hh-eyebrow { min-height:2.5em; margin-bottom:10px; font-size:10px; }
 .hh-executive-group h4 { margin:0 0 9px; font:clamp(20px,2vw,25px)/1.2 var(--hh-serif); }
-.hh-executive-group article .hh-executive-summary { margin:0 0 20px; color:var(--hh-muted); font-size:14px; line-height:1.6; }
 .hh-executive-group article .hh-bio-link { margin-top:auto; }
 @media(max-width:900px) { .hh-executive-group > .hh-executive-grid, .hh-executive-group > .hh-executive-grid--four { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:760px) { .hh-event-fields { grid-template-columns:1fr; } }

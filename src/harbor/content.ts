@@ -782,7 +782,7 @@ export const harborBoard = [
   {
     name: "Arc. Folake Williams",
     role: "Managing Director & CEO",
-    bio: "A long-serving Danhassan & Co. executive, Arc. Folake Williams previously led the group’s real estate division before its carve-out to form Harbor & Hedge. She now oversees the portfolio across development, investment, hotel operations, residential management and commercial asset performance.",
+    bio: "Arc. Folake Williams spent many years with Danhassan & Co. and led its real estate division before that business was carved out to form Harbor & Hedge. As Managing Director & CEO, she oversees the company’s hotel, residential and commercial businesses, from development and investment decisions to the teams responsible for each property.",
   },
   {
     name: "Femi Ayodeji",
@@ -810,37 +810,37 @@ export const harborExecutiveGroups = [
   {
     title: "Business leaders",
     members: [
-      { name: "Efe Osemwota", role: "CEO, Harbor Hotels & Resorts", bio: "Leads the hotel teams across city properties and resorts, from opening plans to the daily guest experience." },
-      { name: "Amara Okafor", role: "CEO, HH Residences", bio: "Oversees residential projects and estate teams, including handover, resident services and the care of shared grounds." },
-      { name: "Sani Bello", role: "CEO, HH Commercial", bio: "Works with office and retail tenants on leasing, fit-outs and the practical services that keep their businesses moving." },
+      { name: "Efe Osemwota", role: "CEO, Harbor Hotels & Resorts", bio: "Efe oversees Harbor’s hotel and resort operation. His remit runs from opening readiness and room standards to staffing, guest feedback and the service decisions made on a busy day." },
+      { name: "Amara Okafor", role: "CEO, HH Residences", bio: "Amara leads Harbor’s residential business, including project handover and the teams residents deal with after moving in. She is responsible for service requests, building upkeep and the shared spaces across each estate." },
+      { name: "Sani Bello", role: "CEO, HH Commercial", bio: "Sani is responsible for Harbor’s office and retail portfolio. He works with tenants from lease discussions through fit-out and occupancy, and oversees the building services they rely on once they move in." },
     ],
   },
   {
     title: "Group executive committee",
     members: [
-      { name: "Nkiru Okoye", role: "Chief Financial Officer", bio: "Leads financial planning, reporting and capital discipline across the portfolio." },
-      { name: "David Mensah", role: "Chief Operating Officer", bio: "Connects hotel, residential and commercial operations, with a focus on dependable service and well-run properties." },
-      { name: "Zainab Bello", role: "Chief Investment Officer", bio: "Reviews new opportunities and guides how capital is allocated across the group’s property businesses." },
-      { name: "Tunde Akinola", role: "Chief Development & Design Officer", bio: "Steers projects from early site plans through design, construction and handover to the operating teams." },
+      { name: "Nkiru Okoye", role: "Chief Financial Officer", bio: "Nkiru oversees budgets, financial reporting and cash planning across the business. Her team tracks project spend alongside property performance, giving leadership a clear view of commitments and operating results." },
+      { name: "David Mensah", role: "Chief Operating Officer", bio: "David coordinates the operating teams across hotels, residences and commercial buildings. He focuses on staffing, maintenance and service standards, and works with each business when an issue needs a decision across teams." },
+      { name: "Zainab Bello", role: "Chief Investment Officer", bio: "Zainab assesses new property opportunities and recommends where Harbor should commit capital. Her work covers feasibility, expected income, development risk and the performance of existing assets." },
+      { name: "Tunde Akinola", role: "Chief Development & Design Officer", bio: "Tunde leads projects from site planning into design and construction. He works with architects, contractors and the operating teams to keep decisions practical and make sure a building can be run well after handover." },
     ],
   },
   {
     title: "Regional operations",
     members: [
-      { name: "Halima Yusuf", role: "SVP, Regional Operations · West Africa", bio: "Based in Lagos, Halima works with the teams in Lagos, Abuja, Accra and Kano on hotel service, property readiness and the day-to-day decisions that keep each address running well." },
-      { name: "Aline Uwase", role: "SVP, Regional Operations · East Africa", bio: "Aline leads operating support across Kigali, Nairobi and Addis Ababa, working with each property team on staffing, guest service and local operating priorities." },
-      { name: "Salma El Idrissi", role: "SVP, Regional Operations · North Africa", bio: "Salma works across Casablanca, Marrakech and the group’s North African pipeline, helping local teams deliver a consistent stay while reflecting each city." },
-      { name: "Thandiwe Mokoena", role: "SVP, Regional Operations · Southern Africa", bio: "Thandiwe leads operating preparation for Cape Town and the Southern Africa portfolio, from opening standards to the guest experience on property." },
+      { name: "Halima Yusuf", role: "SVP, Regional Operations · West Africa", bio: "Halima supports the teams in Lagos, Abuja, Accra and Kano. She works through opening plans, staffing gaps and guest or tenant issues with the local leads, then follows up to make sure decisions are carried through on site." },
+      { name: "Aline Uwase", role: "SVP, Regional Operations · East Africa", bio: "Aline works with the teams in Kigali, Nairobi and Addis Ababa on day-to-day operating needs. Her focus includes staffing, property readiness and making sure local teams have clear support when service or maintenance issues arise." },
+      { name: "Salma El Idrissi", role: "SVP, Regional Operations · North Africa", bio: "Salma supports Harbor’s teams in Casablanca and Marrakech. She works with each property on staffing, opening readiness and guest service, with operating plans shaped around the needs of each city." },
+      { name: "Thandiwe Mokoena", role: "SVP, Regional Operations · Southern Africa", bio: "Thandiwe leads operating preparation for Harbor Cape Town and the company’s Southern African work. She coordinates readiness across property teams, from staffing and service routines to the practical details of opening." },
     ],
   },
   {
     title: "Functional leadership",
     members: [
-      { name: "Kojo Frimpong", role: "Head of Guest Experience", bio: "Works with concierge and front-of-house teams to make arrivals, requests and departures feel straightforward." },
-      { name: "Chika Eze", role: "Head of Residential Services", bio: "Coordinates resident support, estate teams and the everyday upkeep of Harbor’s residential communities." },
-      { name: "Seyi Balogun", role: "Head of Leasing & Tenant Relations", bio: "Helps prospective tenants find suitable space and stays close through leasing, fit-out and occupancy." },
-      { name: "Abena Boateng", role: "SVP, People & Culture", bio: "Leads hiring, development and people practices across the company, with a focus on giving teams the support and clarity to do good work." },
-      { name: "Farai Moyo", role: "SVP, Harbor & Hedge REIT", bio: "Oversees the REIT’s portfolio strategy, investor reporting and asset performance, working with property teams to connect long-term stewardship with clear returns." },
+      { name: "Kojo Frimpong", role: "Head of Guest Experience", bio: "Kojo works with hotel managers, concierge and front-of-house teams on the parts of a stay guests notice first: arrival, room requests, service recovery and departure. He also brings recurring guest feedback back to the property teams." },
+      { name: "Chika Eze", role: "Head of Residential Services", bio: "Chika coordinates resident support and estate teams across Harbor’s communities. Her work covers service requests, shared-area upkeep and clear follow-through when a repair or resident concern needs attention." },
+      { name: "Seyi Balogun", role: "Head of Leasing & Tenant Relations", bio: "Seyi handles the relationship between prospective tenants and Harbor’s commercial teams. He supports space selection, lease discussions and fit-out coordination, then stays involved as tenants prepare to open." },
+      { name: "Abena Boateng", role: "SVP, People & Culture", bio: "Abena oversees recruitment, staff development and people policies across Harbor. She works with business leaders on hiring plans, manager support and the practical systems teams need to do their jobs." },
+      { name: "Farai Moyo", role: "SVP, Harbor & Hedge REIT", bio: "Farai leads the REIT’s portfolio planning and investor reporting. He works with asset teams to track occupancy, income and capital needs, and to explain how those results connect to the REIT’s long-term plans." },
     ],
   },
 ];
