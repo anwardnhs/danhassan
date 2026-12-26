@@ -311,7 +311,7 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
   const [filter, setFilter] = useState<"all" | "city" | "resort">("all");
   const [region, setRegion] = useState(() => new URLSearchParams(search).get("region") || "all");
   const [query, setQuery] = useState("");
-  const regionOf = (place: string) => /South Africa/.test(place) ? "south" : /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia|Kenya/.test(place) ? "east" : "west";
+  const regionOf = (place: string) => /South Africa|Angola/.test(place) ? "south" : /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia|Kenya/.test(place) ? "east" : "west";
   const visible = stayProperties.filter(p => (filter === "all" || p.filter === filter) && (region === "all" || regionOf(p.place) === region) && p.name.toLowerCase().includes(query.toLowerCase()));
   return <div className="hh-directory">
     <section className="hh-directory-hero">

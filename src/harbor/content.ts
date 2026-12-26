@@ -173,7 +173,7 @@ export const harborProperties: HarborProperty[] = [
     subtitle: "Westlands",
     place: "Nairobi, Kenya",
     type: "City hotel",
-    heroImage: "abuja",
+    heroImage: "nairobi",
     galleryImage: "lobby",
     secondaryImage: "suite",
     tagline: "High-altitude light and open garden terraces.",
@@ -217,6 +217,62 @@ export const harborProperties: HarborProperty[] = [
         style: "Seasonal Kenyan",
         description:
           "Rift Valley produce, highland teas and open-grill lunches under glass.",
+      },
+    ],
+  },
+  {
+    id: "luanda",
+    collection: "stay",
+    filter: "city",
+    name: "Harbor Luanda",
+    subtitle: "Luanda Bay",
+    place: "Luanda, Angola",
+    type: "Waterfront hotel",
+    heroImage: "luanda",
+    galleryImage: "luanda",
+    secondaryImage: "suite",
+    tagline: "A bayfront address on the Luanda waterfront.",
+    summary:
+      "Harbor Luanda puts 198 rooms and suites beside Luanda Bay, close to the Marginal and the city centre. Swim between meetings, take dinner overlooking the water, or stay in for a weekend by the pool.",
+    editorial: [
+      "The bay is part of the stay here. Many rooms look out to the water, the pool terrace sits just above the promenade, and the lobby opens onto a shaded garden. The Marginal and central business district are a short drive away.",
+      "For work trips, the hotel has private meeting rooms and a business lounge. For longer stays, the concierge can arrange airport transfers and help plan time along the waterfront.",
+    ],
+    facts: [
+      ["Rooms", "198 rooms & suites"],
+      ["Setting", "Luanda Bay waterfront"],
+      ["Meetings", "Private rooms & business lounge"],
+      ["At the hotel", "Pool terrace & bay-view dining"],
+    ],
+    highlights: [
+      "Bay-facing rooms and upper-floor suites",
+      "Outdoor pool terrace beside the waterfront",
+      "Private meeting rooms for business stays",
+      "Shaded garden and open lobby lounge",
+      "Easy access to the Marginal and city centre",
+    ],
+    rooms: [
+      {
+        name: "Bay Room",
+        size: "44 sq m",
+        view: "Luanda Bay",
+        description:
+          "A generous sitting area, wide windows and a quiet place to unwind after the city.",
+      },
+      {
+        name: "Marginal Suite",
+        size: "86 sq m",
+        view: "Waterfront and city",
+        description:
+          "Separate lounge and bedroom, with room to work or host a relaxed dinner.",
+      },
+    ],
+    dining: [
+      {
+        name: "Baía",
+        style: "Angolan coast & grill",
+        description:
+          "Fresh fish, charcoal-grilled prawns and Angolan dishes served on the terrace above the bay.",
       },
     ],
   },
