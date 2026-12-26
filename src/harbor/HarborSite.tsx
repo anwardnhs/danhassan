@@ -492,11 +492,14 @@ function Leadership() {
           <div><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
             <p className="hh-role">Managing Director &amp; CEO</p>
             <p>Folake led Danhassan &amp; Co.’s real estate division before its carve-out to form Harbor &amp; Hedge. She now oversees the portfolio from development and investment through to the teams running each property.</p>
-            <button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson({ name: "Arc. Folake Williams", role: "Managing Director & CEO", bio: harborBoard.find(member => member.name === "Arc. Folake Williams")?.bio || "" })}>Read bio <ArrowUpRight size={16}/></button>
+            <button className="hh-link hh-bio-link" type="button" onClick={() => {
+              const folake = harborBoard.find(member => member.name === "Arc. Folake Williams");
+              if (folake) setBioPerson(folake);
+            }}>Read full bio <ArrowUpRight size={16}/></button>
           </div>
         </section>
         <section className="hh-executive-team">
-          {harborExecutiveGroups.map(group => <section className="hh-executive-group" key={group.title}><h3>{group.title}</h3><div>{group.members.map(member => <article key={member.name}><p className="hh-eyebrow">{member.role}</p><h4>{member.name}</h4><p>{member.bio}</p></article>)}</div></section>)}
+          {harborExecutiveGroups.map(group => <section className="hh-executive-group" key={group.title}><h3>{group.title}</h3><div className={`hh-executive-grid hh-executive-grid--${group.members.length === 4 ? "four" : "three"}`}>{group.members.map(member => <article key={member.name}><p className="hh-eyebrow">{member.role}</p><h4>{member.name}</h4><p className="hh-executive-summary">{member.bio}</p><button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson(member)}>Read bio <ArrowUpRight size={16}/></button></article>)}</div></section>)}
         </section>
       </section> : <section id="hh-panel-board" role="tabpanel" aria-labelledby="hh-tab-board" className="hh-board-section">
         <div className="hh-board-grid">{harborBoard.map(member => <article className="hh-board-card" key={member.name}>
