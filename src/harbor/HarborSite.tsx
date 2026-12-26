@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
 import {
   developmentStages,
   harborBoard,
+  harborExecutiveGroups,
   harborMedia,
   harborProperties,
   liveProperties,
@@ -17,8 +18,8 @@ const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base)
 const navItems = [
   ["stay", "Stay"],
   ["live", "Live"],
-  ["developments", "Developments"],
-  ["investments", "Investments"],
+  ["developments", "Develop"],
+  ["investments", "Invest"],
 ];
 
 function Brand() {
@@ -75,8 +76,66 @@ function PropertyCard({
           <span>View property <ArrowUpRight size={15}/></span>
         </div>
       </a>
+      <SavePropertyButton property={property}/>
     </article>
   );
+}
+
+const SAVED_PROPERTIES_KEY = "hh-saved-properties";
+const SAVED_PROPERTIES_EVENT = "hh-saved-properties-change";
+const getPreference = (key: string, fallback: string) => {
+  try { return window.localStorage.getItem(key) || fallback; } catch { return fallback; }
+};
+
+function readSavedProperties(): string[] {
+  try {
+    const stored = window.localStorage.getItem(SAVED_PROPERTIES_KEY);
+    const value: unknown = stored ? JSON.parse(stored) : [];
+    return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
+  } catch { return []; }
+}
+
+function toggleSavedProperty(id: string) {
+  const current = readSavedProperties();
+  const next = current.includes(id) ? current.filter(item => item !== id) : [...current, id];
+  try {
+    window.localStorage.setItem(SAVED_PROPERTIES_KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event(SAVED_PROPERTIES_EVENT));
+  } catch { /* Keep the page usable if browser storage is unavailable. */ }
+}
+
+function useSavedProperty(id?: string) {
+  const [saved, setSaved] = useState(() => id ? readSavedProperties().includes(id) : false);
+  useEffect(() => {
+    const sync = () => setSaved(id ? readSavedProperties().includes(id) : false);
+    window.addEventListener(SAVED_PROPERTIES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(SAVED_PROPERTIES_EVENT, sync); window.removeEventListener("storage", sync); };
+  }, [id]);
+  return saved;
+}
+
+function SavedShortlist({ onNav }: { onNav: (to: string) => void }) {
+  const savedIds = useSavedPropertyList();
+  const saved = harborProperties.filter(property => savedIds.includes(property.id));
+  if (!saved.length) return null;
+  return <section className="hh-wrap hh-saved-shortlist"><p className="hh-eyebrow">Your shortlist</p><h2>Places you’ve saved</h2><div className="hh-directory-grid">{saved.map(property => <PropertyCard key={property.id} property={property} onNav={onNav}/>)}</div></section>;
+}
+
+function SavePropertyButton({ property, className = "" }: { property: HarborProperty; className?: string }) {
+  const saved = useSavedProperty(property.id);
+  return <button className={`hh-save-toggle ${className} ${saved ? "is-saved" : ""}`} type="button" aria-pressed={saved} aria-label={saved ? `Remove ${property.name} from shortlist` : `Save ${property.name} to shortlist`} title={saved ? "Remove from shortlist" : "Save to shortlist"} onClick={() => toggleSavedProperty(property.id)}><Heart size={18} fill={saved ? "currentColor" : "none"}/></button>;
+}
+
+function useSavedPropertyList() {
+  const [saved, setSaved] = useState(readSavedProperties);
+  useEffect(() => {
+    const sync = () => setSaved(readSavedProperties());
+    window.addEventListener(SAVED_PROPERTIES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(SAVED_PROPERTIES_EVENT, sync); window.removeEventListener("storage", sync); };
+  }, []);
+  return saved;
 }
 
 function NavLink({
@@ -128,8 +187,8 @@ function PropertyHero({ onNav }: { onNav: (to: string) => void }) {
       <div className="hh-hero-shade" />
       <div className="hh-wrap hh-showcase-inner">
         <div className="hh-showcase-copy">
-          <h1>Hotels, residences<br /><em>&amp; resorts.</em></h1>
-          <NavLink className="hh-btn hh-btn-light" to="stay" onNav={onNav}>Explore destinations <ArrowUpRight size={16} /></NavLink>
+          <h1>Find a place<br /><em>to feel at home.</em></h1>
+          <NavLink className="hh-btn hh-btn-light" to="stay" onNav={onNav}>Find your stay <ArrowUpRight size={16} /></NavLink>
         </div>
         <div className="hh-slide-controls">
           <div className="hh-slide-location">
@@ -149,15 +208,15 @@ function PropertyHero({ onNav }: { onNav: (to: string) => void }) {
 
 const services = [
   { title: "Hotels & resorts", image: "lobby", label: "Hospitality", route: "stay", action: "Explore hotels",
-    copy: "City hotels and coastal retreats with accommodation, dining, wellness and event spaces." },
+    copy: "Choose a city base for work or a few nights away, or take the slower route to the coast and lake." },
   { title: "Residential properties", image: "estate-new", label: "Residential", route: "live", action: "Explore properties",
-    copy: "Private homes and serviced residences, supported by professional estate management." },
+    copy: "Find a home in Abuja or Casablanca, with an on-site team to look after the shared spaces and everyday details." },
   { title: "Commercial real estate", image: "commercial-new", label: "Workspaces", route: "property/commercial", action: "View commercial district",
-    copy: "Office and retail destinations with flexible space and integrated facilities management." },
+    copy: "Bring your business to bright, flexible offices with cafés, shaded plazas and building support close by." },
   { title: "Land & development", image: "estate-new", label: "Development", route: "developments", action: "Explore development",
-    copy: "Site acquisition, masterplanning and delivery for residential and mixed-use destinations." },
+    copy: "We choose sites for the lives and businesses they can support, then take each project from first plans to opening day." },
   { title: "Real estate investment", image: "palace-estate", label: "Investment", route: "investments", action: "Explore the REIT",
-    copy: "An investment platform focused on income-producing hospitality, residential and commercial assets." }
+    copy: "See the hotels, homes and workspaces behind Harbor & Hedge’s long-term property portfolio." }
 ];
 
 function HarborServices({ onNav }: { onNav: (to: string) => void }) {
@@ -187,7 +246,7 @@ function HarborServices({ onNav }: { onNav: (to: string) => void }) {
     <section className="hh-services-showcase" ref={section}>
       <div className="hh-services-stage">
         <div className="hh-wrap">
-          <div className="hh-showcase-heading"><h2>Explore Harbor &amp; Hedge</h2></div>
+          <div className="hh-showcase-heading"><h2>Choose what brings you here.</h2></div>
           <div className="hh-services-carousel" role="group" aria-label="Explore Harbor and Hedge">
             {services.map((item, i) => <button key={item.title} type="button" className={"hh-carousel-card " + (selected === i ? "active" : "")}
               aria-pressed={selected === i} onClick={() => { manual.current = true; setSelected(i); onNav(item.route); }}>
@@ -204,9 +263,9 @@ function HarborServices({ onNav }: { onNav: (to: string) => void }) {
 
 function FacilitiesEditorial({ onNav }: { onNav: (to: string) => void }) {
   return <section className="hh-facilities-editorial"><div className="hh-wrap hh-facilities-inner">
-    <h2>Good places are<br/><em>well cared for.</em></h2>
-    <p>Our teams look after the details that make a property work, from building systems and grounds to the welcome at the door.</p>
-    <NavLink className="hh-link" to="contact?category=Facilities+Management" onNav={onNav}>Facilities management enquiries <ArrowUpRight size={15}/></NavLink>
+    <h2>Someone is there<br/><em>when it matters.</em></h2>
+    <p>Our teams handle the work behind a comfortable stay and a well-run building: a room made ready, a lift that works, a garden cared for and help when plans change.</p>
+    <NavLink className="hh-link" to="contact?category=Facilities+Management" onNav={onNav}>Talk with our property team <ArrowUpRight size={15}/></NavLink>
   </div></section>;
 }
 
@@ -222,7 +281,7 @@ function Home({ onNav }: { onNav: (to: string) => void }) {
           <button type="submit">Check availability <ArrowUpRight size={15}/></button>
         </form>
       </section>
-      <section className="hh-wrap hh-region-row"><p className="hh-eyebrow">Find your destination</p><div>{[["West Africa","stay?region=west"],["East Africa","stay?region=east"],["North Africa","stay?region=north"]].map(([label,path])=><NavLink key={label} to={path} onNav={onNav}>{label}<ArrowUpRight size={16}/></NavLink>)}</div></section>
+      <section className="hh-wrap hh-region-row"><p className="hh-eyebrow">Find your destination</p><div>{[["West Africa","stay?region=west"],["East Africa","stay?region=east"],["North Africa","stay?region=north"],["Southern Africa","stay?region=south"]].map(([label,path])=><NavLink key={label} to={path} onNav={onNav}>{label}<ArrowUpRight size={16}/></NavLink>)}</div></section>
 
       <HarborServices onNav={onNav} />
 
@@ -235,9 +294,9 @@ function Home({ onNav }: { onNav: (to: string) => void }) {
             <div className="hh-story-shade" />
             <div className="hh-story-copy">
               <p className="hh-eyebrow hh-eyebrow-light">HH Residences</p>
-              <h2 id="hh-residence-title">Private homes, hotel care</h2>
-              <p>Gated streets, mature shade and reliable utilities across Abuja and Casablanca.</p>
-              <NavLink className="hh-btn hh-btn-light" to="live" onNav={onNav}>View residences <ArrowUpRight size={16} /></NavLink>
+              <h2 id="hh-residence-title">More room to settle in.</h2>
+              <p>Explore homes in Abuja and Casablanca, with estate teams on hand for the things you would rather not manage yourself.</p>
+              <NavLink className="hh-btn hh-btn-light" to="live" onNav={onNav}>Find a home <ArrowUpRight size={16} /></NavLink>
             </div>
           </div>
         </div>
@@ -252,32 +311,33 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
   const [filter, setFilter] = useState<"all" | "city" | "resort">("all");
   const [region, setRegion] = useState(() => new URLSearchParams(search).get("region") || "all");
   const [query, setQuery] = useState("");
-  const regionOf = (place: string) => /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia/.test(place) ? "east" : "west";
+  const regionOf = (place: string) => /South Africa/.test(place) ? "south" : /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia|Kenya/.test(place) ? "east" : "west";
   const visible = stayProperties.filter(p => (filter === "all" || p.filter === filter) && (region === "all" || regionOf(p.place) === region) && p.name.toLowerCase().includes(query.toLowerCase()));
   return <div className="hh-directory">
     <section className="hh-directory-hero">
       <Img name="palace-estate" alt="The Harbor Palace on Lagos Lagoon" priority />
       <div className="hh-group-overlay"/>
-      <div className="hh-wrap"><p className="hh-eyebrow hh-eyebrow-light">The collection</p><h1>Hotels &amp; resorts</h1>
+      <div className="hh-wrap"><p className="hh-eyebrow hh-eyebrow-light">Find your next stay</p><h1>Hotels &amp; resorts</h1>
         </div>
     </section>
     <div className="hh-wrap hh-directory-body">
-      <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); onNav(`contact?property=${data.get("property")}&category=Stay+enquiry&guests=${data.get("guests")}`); }}>
+      <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); const params = new URLSearchParams({ property: String(data.get("property")), category: "Stays & Suites", checkin: String(data.get("arrival")), checkout: String(data.get("departure")), guests: String(data.get("guests")) }); onNav(`contact?${params.toString()}`); }}>
         <label>Destination<select name="property">{stayProperties.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
         <label>Arrival<input type="date" name="arrival" required/></label><label>Departure<input type="date" name="departure" required/></label>
         <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <button type="submit">Check availability <ArrowUpRight size={15}/></button>
       </form>
-      <div className="hh-directory-toolbar"><h2>Destinations <small>{visible.length}</small></h2>
+      <div className="hh-directory-toolbar"><h2>Pick a place to stay <small>{visible.length}</small></h2>
         <div className="hh-filter-pills" role="group" aria-label="Filter destinations">
           {([["all","All"],["city","City hotels"],["resort","Resorts"]] as const).map(([id,label]) =>
             <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
-          {([ ["west","West Africa"],["east","East Africa"],["north","North Africa"] ] as const).map(([id,label]) => <button key={id} type="button" aria-pressed={region === id} onClick={() => setRegion(region === id ? "all" : id)}>{label}</button>)}
+          {([ ["west","West Africa"],["east","East Africa"],["north","North Africa"],["south","Southern Africa"] ] as const).map(([id,label]) => <button key={id} type="button" aria-pressed={region === id} onClick={() => setRegion(region === id ? "all" : id)}>{label}</button>)}
         </div>
         <input className="hh-stay-search" aria-label="Search hotels" placeholder="Find a hotel" value={query} onChange={e => setQuery(e.target.value)} />
       </div>
-      <section className="hh-stay-offers"><p className="hh-eyebrow">A little longer</p><h2>Stay awhile.</h2><p>Ask about extended stays, private gatherings and pairing a Kigali visit with time at Lake Kivu.</p><NavLink className="hh-link" to="contact?category=Experiences+%26+offers" onNav={onNav}>Ask the concierge <ArrowUpRight size={15}/></NavLink></section>
-      <div className="hh-directory-grid">{visible.map(p => <PropertyCard key={p.id} property={p} onNav={onNav}/>)}</div>
+      <section className="hh-stay-offers"><p className="hh-eyebrow">Make more of your trip</p><h2>Stay a little longer.</h2><p>Need a longer booking, a private gathering or help planning Kigali and Lake Kivu together? Our concierge can help shape the stay.</p><NavLink className="hh-link" to="contact?category=Experiences+%26+offers" onNav={onNav}>Plan it with our concierge <ArrowUpRight size={15}/></NavLink></section>
+      {visible.length ? <div className="hh-directory-grid">{visible.map(p => <PropertyCard key={p.id} property={p} onNav={onNav}/>)}</div> : <div className="hh-empty-state" role="status"><p>No stays match those filters.</p><button type="button" onClick={() => { setQuery(""); setFilter("all"); setRegion("all"); }}>Show all stays</button></div>}
+      <SavedShortlist onNav={onNav}/>
     </div>
   </div>;
 }
@@ -287,15 +347,16 @@ function Live({ onNav }: { onNav: (to: string) => void }) {
   const visible = liveProperties.filter(p => filter === "All" || (filter === "Residential" ? p.filter === "residential" : p.filter === "commercial"));
   return <div className="hh-wrap hh-editorial-page">
     <section className="hh-editorial-intro"><div><h1>Homes &amp; <em>offices.</em></h1></div>
-      <p>From Abuja homes to Casablanca courtyards and Lagos workspaces, our property teams stay close to the places they manage.</p></section>
+      <p>Looking for a home or a place to work? Browse our Abuja and Casablanca residences and Lagos offices, then arrange a visit with the local team.</p></section>
     <div className="hh-filter-pills hh-live-filters">{["All","Residential","Commercial"].map(label=><button key={label} type="button" aria-pressed={filter===label} onClick={()=>setFilter(label)}>{label}</button>)}</div>
     <div className="hh-property-rows">{visible.map((p,i) =>
       <article className="hh-property-row" key={p.id}>
         <NavLink to={"property/"+p.id} onNav={onNav} className="hh-row-image"><Img name={p.heroImage} alt={p.name}/></NavLink>
-        <div><p className="hh-eyebrow">0{i+1} · {p.place}</p><h2>{p.name}</h2><p>{p.summary}</p>
+        <div><p className="hh-eyebrow">0{i+1} · {p.place}</p><h2>{p.name}</h2><p>{p.summary}</p><SavePropertyButton property={p}/>
           <NavLink className="hh-link" to={"property/"+p.id} onNav={onNav}>View property <ArrowUpRight size={15}/></NavLink>
           <NavLink className="hh-link" to={`contact?property=${p.id}&category=Viewing+request`} onNav={onNav}>Schedule a viewing <ArrowUpRight size={15}/></NavLink></div>
       </article>)}</div>
+    <SavedShortlist onNav={onNav}/>
   </div>;
 }
 
@@ -304,8 +365,8 @@ function Developments({ onNav }: { onNav: (to: string) => void }) {
     <section className="hh-development-hero"><Img name="estate-new" alt="Landscaped residential development" priority/>
       <div className="hh-group-overlay"/><div className="hh-wrap hh-development-title"><h1>Built to<br/><em>be kept.</em></h1></div>
     </section>
-    <section className="hh-wrap hh-process"><div><p className="hh-eyebrow">Developments</p><h2>From land to opening day</h2>
-      <NavLink className="hh-link" to="contact?category=Development+%26+Land" onNav={onNav}>Development enquiries <ArrowUpRight size={15}/></NavLink></div>
+    <section className="hh-wrap hh-process"><div><p className="hh-eyebrow">Have a site in mind?</p><h2>Let’s talk about what it could become.</h2>
+      <NavLink className="hh-link" to="contact?category=Development+%26+Land" onNav={onNav}>Talk with our development team <ArrowUpRight size={15}/></NavLink></div>
       <div className="hh-process-steps">{developmentStages.map(([num,title,copy]) => <details key={num} open={num === "01" ? true : undefined}>
         <summary><span>{num}</span>{title}</summary><p>{copy}</p>
       </details>)}</div>
@@ -316,13 +377,13 @@ function Developments({ onNav }: { onNav: (to: string) => void }) {
 function Investments({ onNav }: { onNav: (to: string) => void }) {
   return <div className="hh-invest-page">
     <section className="hh-wrap hh-invest-intro"><div><p className="hh-eyebrow">Investment platform</p><h1>Harbor &amp; Hedge REIT</h1>
-      <p>Income-producing hospitality, residential and commercial real estate.</p>
+      <p>Explore the property behind the portfolio, and speak with our team about the REIT and its investment approach.</p>
       <NavLink className="hh-btn" to="contact?category=REIT+%26+Institutional" onNav={onNav}>Investor enquiries <ArrowUpRight size={16}/></NavLink></div>
       <Img name="commercial-new" alt="HH Commercial District offices" priority/>
     </section>
-    <section className="hh-wrap hh-invest-areas"><h2>Investment focus</h2>
-      <div>{[["Hospitality","Hotels and resorts with established operating teams.","stay"],["Commercial","Office and retail properties for institutional occupiers.","property/commercial"],["Residential","Managed communities and serviced apartments.","property/residences"]].map(([title,copy,route],i) =>
-        <article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p><NavLink className="hh-link" to={route} onNav={onNav}>Explore <ArrowUpRight size={15}/></NavLink></article>)}</div>
+    <section className="hh-wrap hh-invest-areas"><h2>What the portfolio holds</h2>
+      <div>{[["Hotels & resorts","Places to stay, from city hotels to the shores of Lake Kivu and the Atlantic.","stay"],["Workspaces","Lagos offices with flexible floors, everyday services and on-site facilities support.","property/commercial"],["Homes","Residential communities in Abuja and Casablanca, looked after by local teams.","property/residences"]].map(([title,copy,route],i) =>
+        <article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p><NavLink className="hh-link" to={route} onNav={onNav}>See the properties <ArrowUpRight size={15}/></NavLink></article>)}</div>
     </section>
   </div>;
 }
@@ -348,73 +409,39 @@ function PropertyDetail({
       </section>
       <section className="hh-wrap hh-detail-overview">
         <div><p className="hh-eyebrow">{property.type}</p><h2>{property.subtitle}</h2>
-          <NavLink className="hh-btn" to={"contact?property="+property.id} onNav={onNav}>Enquire <ArrowUpRight size={15}/></NavLink></div>
+          <div className="hh-detail-actions">
+          <NavLink className="hh-btn" to={`contact?property=${property.id}&category=${property.collection === "live" ? "Residential+%26+Commercial+Leasing" : "Stays+%26+Suites"}`} onNav={onNav}>{property.collection === "live" ? "Ask about this property" : "Plan your stay"} <ArrowUpRight size={15}/></NavLink>
+          <SavePropertyButton property={property} className="hh-detail-save" />
+          </div>
+          </div>
         <div><p className="hh-detail-summary">{property.summary}</p>
-          <dl className="hh-detail-specs">{property.facts.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </div>
       </section>
 
-      <section className="hh-split">
-        <div className="hh-split-media">
-          <Img name={property.galleryImage} alt={`${property.name} interiors`} />
-        </div>
-        <div className="hh-split-copy">
-          <p className="hh-eyebrow">Highlights &amp; amenities</p>
-          <h2>Facilities &amp; services.</h2>
-          <ul className="hh-checklist">
-            {property.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+      <section className="hh-split hh-property-editorial">
+        <div className="hh-split-media"><Img name={property.galleryImage} alt={`${property.name} interiors`} /></div>
+        <div className="hh-split-copy"><p className="hh-eyebrow">{property.collection === "live" ? "Life here" : "Your stay"}</p><h2>{property.collection !== "live" ? `Stay in ${property.subtitle}.` : property.filter === "commercial" ? `A place to work in ${property.subtitle}.` : `A home in ${property.place.split(",")[0]}.`}</h2><p>{property.editorial[0]}</p></div>
+      </section>
+
+      <section className="hh-wrap hh-property-details">
+        <div className="hh-property-facts">
+          <div><p className="hh-eyebrow">At a glance</p><div className="hh-facts-grid">{property.facts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></div>
+          <div><p className="hh-eyebrow">What you’ll find here</p><ul className="hh-highlight-list">{property.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
         </div>
       </section>
 
-      {property.rooms && (
-        <section className="hh-wrap hh-section">
-          <div className="hh-head">
-            <div>
-              <p className="hh-eyebrow">Accommodation</p>
-              <h2>
-                Rooms, suites &amp; <em>villas.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="hh-suites-grid">
-            {property.rooms.map((room) => (
-              <article className="hh-suite-card" key={room.name}>
-                <p className="hh-suite-meta">
-                  {room.size} · {room.view}
-                </p>
-                <h3>{room.name}</h3>
-                <NavLink className="hh-link" to={`contact?property=${property.id}&category=Suite+request&room=${encodeURIComponent(room.name)}`} onNav={onNav}>Request this suite <ArrowUpRight size={15}/></NavLink>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      {property.rooms?.length ? <section className="hh-wrap hh-property-rooms">
+        <div className="hh-property-section-head"><div><p className="hh-eyebrow">Accommodation</p><h2>Choose the room that suits your stay.</h2></div>
+          <NavLink className="hh-link" to={`contact?property=${property.id}&category=Stays+%26+Suites`} onNav={onNav}>Ask the property team <ArrowUpRight size={15}/></NavLink></div>
+        <div className="hh-room-grid">{property.rooms.map(room => <article className="hh-room-card" key={room.name}><p className="hh-room-meta">{room.size} <span>·</span> {room.view}</p><h3>{room.name}</h3><p>{room.description}</p><NavLink className="hh-link" to={`contact?property=${property.id}&category=Stays+%26+Suites&room=${encodeURIComponent(room.name)}`} onNav={onNav}>Ask about this room <ArrowUpRight size={15}/></NavLink></article>)}</div>
+      </section> : null}
 
-      {property.dining && (
-        <section className="hh-split hh-split-dark">
-          <div className="hh-split-copy">
-          <p className="hh-eyebrow hh-eyebrow-light">Dining</p>
-            {property.dining.map((venue) => (
-              <div key={venue.name} style={{ marginTop: 8 }}>
-                <p className="hh-eyebrow hh-eyebrow-light">{venue.style}</p>
-                <h3 style={{ margin: "6px 0 8px" }}>{venue.name}</h3>
-                <p>{venue.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="hh-split-media">
-            <Img name={property.secondaryImage} alt={`${property.name} suite`} />
-          </div>
-        </section>
-      )}
+      {property.dining?.length ? <section className="hh-wrap hh-property-dining"><div className="hh-property-section-head"><div><p className="hh-eyebrow">Dining</p><h2>When you’d like to eat in.</h2></div></div>
+        <div className="hh-dining-grid">{property.dining.map(venue => <article className="hh-dining-card" key={venue.name}><p className="hh-eyebrow">{venue.style}</p><h3>{venue.name}</h3><p>{venue.description}</p></article>)}</div>
+      </section> : null}
+
       {(property.collection === "stay" || property.collection === "resort") && <>
-        <section className="hh-wrap hh-guest-notes"><p className="hh-eyebrow">Before you arrive</p><h2>Guest information</h2>
-          <div><p><strong>Check-in</strong><span>From 3:00 pm</span></p><p><strong>Check-out</strong><span>By 12:00 pm</span></p><p><strong>Airport transfers</strong><span>Ask our concierge to arrange a car.</span></p><p><strong>Families</strong><span>Children are welcome. Contact the property for family room options.</span></p></div>
-        </section>
-        <section className="hh-wrap hh-related"><p className="hh-eyebrow">Continue the journey</p><h2>Also discover</h2><div>{stayProperties.filter(p => p.id !== property.id && (property.place.includes("Rwanda") ? ["kivu","kigali"].includes(p.id) : property.place.includes("Nigeria") ? ["abuja","lagos"].includes(p.id) : p.collection === "resort")).slice(0,2).map(p => <PropertyCard key={p.id} property={p} onNav={onNav}/>)}</div></section>
+                <section className="hh-wrap hh-related"><p className="hh-eyebrow">While you’re here</p><h2>Make it a longer trip</h2><div>{stayProperties.filter(p => p.id !== property.id && (property.place.includes("Rwanda") ? ["kivu","kigali"].includes(p.id) : property.place.includes("Nigeria") ? ["abuja","lagos"].includes(p.id) : p.collection === "resort")).slice(0,2).map(p => <PropertyCard key={p.id} property={p} onNav={onNav}/>)}</div></section>
       </>}
     </>
   );
@@ -432,9 +459,9 @@ function About({ onNav }: { onNav: (to: string) => void }) {
         </div>
       </section>
       <section className="hh-wrap hh-group-story">
-        <div><p className="hh-eyebrow">A Danhassan &amp; Co. company</p><h2>Own it. Build it. Run it.</h2></div>
-        <div><p>Harbor &amp; Hedge grew from Danhassan &amp; Co.’s real estate business. We now develop and operate hotels, residences and commercial property across several African markets.</p>
-          <NavLink className="hh-link" to="leadership" onNav={onNav}>Meet the board <ArrowUpRight size={15} /></NavLink>
+        <div><p className="hh-eyebrow">A Danhassan &amp; Co. company</p><h2>From first plans<br/>to the welcome at the door.</h2></div>
+        <div><p>Harbor &amp; Hedge grew out of Danhassan &amp; Co.’s real estate business. Today, our teams develop and run hotels, homes and workspaces, staying involved after the doors open and residents move in.</p>
+          <NavLink className="hh-link" to="leadership" onNav={onNav}>Meet the people behind it <ArrowUpRight size={15} /></NavLink>
         </div>
       </section>
       <section className="hh-wrap hh-group-links">
@@ -448,32 +475,52 @@ function About({ onNav }: { onNav: (to: string) => void }) {
 }
 
 function Leadership() {
-  const [selected, setSelected] = useState(0);
-  const person = harborBoard[selected];
+  const [activeTab, setActiveTab] = useState<"executive" | "board">("executive");
+  const [bioPerson, setBioPerson] = useState<{ name: string; role: string; bio: string } | null>(null);
   return (
     <div className="hh-wrap hh-leadership-page">
       <section className="hh-leadership-heading">
         <p className="hh-eyebrow">Harbor &amp; Hedge</p><h1>Leadership &amp; governance</h1>
       </section>
-      <section className="hh-ceo-profile">
-        <div className="hh-ceo-photo"><img src={harborMedia.folakePortrait} alt="Arc. Folake Williams" /></div>
-        <div><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
-          <p className="hh-role">Managing Director &amp; CEO</p>
-          <p>A long-serving Danhassan &amp; Co. executive, Arc. Folake Williams previously led the group’s real estate division before its carve-out to form Harbor &amp; Hedge. As Managing Director and CEO, she oversees the portfolio from development and investment through hotel operations, residential management and commercial asset performance, aligning each property with the group’s long-term standards.</p>
-        </div>
-      </section>
-      <section className="hh-board-section">
-        <h2>Board of directors</h2>
-        <div className="hh-board-layout">
-          <div className="hh-board-list" role="group" aria-label="Select a director">
-            {harborBoard.map((member, i) => <button key={member.name} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>
-              <span>{member.name}</span><ArrowRight size={16}/></button>)}
+      <div className="hh-leadership-tabs" role="tablist" aria-label="Leadership directory">
+        <button id="hh-tab-executive" type="button" role="tab" aria-selected={activeTab === "executive"} aria-controls="hh-panel-executive" onClick={() => setActiveTab("executive")}>Executive team</button>
+        <button id="hh-tab-board" type="button" role="tab" aria-selected={activeTab === "board"} aria-controls="hh-panel-board" onClick={() => setActiveTab("board")}>Board of directors</button>
+      </div>
+      {activeTab === "executive" ? <section id="hh-panel-executive" role="tabpanel" aria-labelledby="hh-tab-executive" className="hh-executive-panel">
+        <section className="hh-ceo-profile">
+          <div className="hh-ceo-photo"><img src={harborMedia.folakePortrait} alt="Arc. Folake Williams" /></div>
+          <div><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
+            <p className="hh-role">Managing Director &amp; CEO</p>
+            <p>Folake led Danhassan &amp; Co.’s real estate division before its carve-out to form Harbor &amp; Hedge. She now oversees the portfolio from development and investment through to the teams running each property.</p>
+            <button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson({ name: "Arc. Folake Williams", role: "Managing Director & CEO", bio: harborBoard.find(member => member.name === "Arc. Folake Williams")?.bio || "" })}>Read bio <ArrowUpRight size={16}/></button>
           </div>
-          <article className="hh-board-bio" key={person.name}><p className="hh-eyebrow">{person.role}</p><h3>{person.name}</h3><p>{person.bio}</p></article>
-        </div>
-      </section>
+        </section>
+        <section className="hh-executive-team">
+          {harborExecutiveGroups.map(group => <section className="hh-executive-group" key={group.title}><h3>{group.title}</h3><div>{group.members.map(member => <article key={member.name}><p className="hh-eyebrow">{member.role}</p><h4>{member.name}</h4><p>{member.bio}</p></article>)}</div></section>)}
+        </section>
+      </section> : <section id="hh-panel-board" role="tabpanel" aria-labelledby="hh-tab-board" className="hh-board-section">
+        <div className="hh-board-grid">{harborBoard.map(member => <article className="hh-board-card" key={member.name}>
+          <p className="hh-eyebrow">{member.role}</p><h3>{member.name}</h3>
+          <button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson(member)}>Read bio <ArrowUpRight size={16}/></button>
+        </article>)}</div>
+      </section>}
+      {bioPerson && <BiographyDialog person={bioPerson} onClose={() => setBioPerson(null)} />}
     </div>
   );
+}
+
+function BiographyDialog({ person, onClose }: { person: { name: string; role: string; bio: string }; onClose: () => void }) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+  return <div className="hh-bio-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="hh-bio-dialog" role="dialog" aria-modal="true" aria-labelledby="hh-bio-name">
+      <button className="hh-bio-close" type="button" aria-label="Close biography" onClick={onClose}><X size={19}/></button>
+      <p className="hh-eyebrow">{person.role}</p><h2 id="hh-bio-name">{person.name}</h2><p>{person.bio}</p>
+    </section>
+  </div>;
 }
 
 function Contact({ search }: { search: string }) {
@@ -496,7 +543,11 @@ function Contact({ search }: { search: string }) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const ref = `HH-${Date.now().toString(36).toUpperCase()}`;
-    const summary = `Reference: ${ref}\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nProperty: ${data.get("property")}\nDesk: ${data.get("category")}\nArrival: ${params.get("checkin") || "Not specified"}\nDeparture: ${params.get("checkout") || "Not specified"}\nGuests: ${data.get("guests") || initialGuests || "Not specified"}\nRoom: ${initialRoom || "Not specified"}\n\n${data.get("message")}`;
+    const specialRequests = data.getAll("specialRequests").join(", ") || "None selected";
+    const eventDetails = desk === "Events & Weddings" ? `\nEvent date: ${data.get("eventDate")}\nEvent guests: ${data.get("eventGuests")}\nRoom setup: ${data.get("roomSetup")}` : "";
+    const language = getPreference("hh-reply-language", "English");
+    const currency = getPreference("hh-quote-currency", "USD");
+    const summary = `Reference: ${ref}\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nProperty: ${data.get("property")}\nDesk: ${data.get("category")}\nArrival: ${params.get("checkin") || "Not specified"}\nDeparture: ${params.get("checkout") || "Not specified"}\nGuests: ${data.get("guests") || initialGuests || "Not specified"}\nRoom: ${initialRoom || "Not specified"}\nSpecial requests: ${specialRequests}${eventDetails}\nReply language: ${language}\nQuote currency: ${currency}\n\n${data.get("message")}`;
     setReference(ref); setSubmittedSummary(summary); setStatus("Your enquiry is ready. Save a copy or email our concierge.");
   };
 
@@ -507,9 +558,7 @@ function Contact({ search }: { search: string }) {
         <h1>
           Enquiries
         </h1>
-        <p>
-          Stays, private events, leasing and investor relations.
-        </p>
+        <p>Tell us what you’re planning and we’ll put you in touch with the right team.</p>
       </section>
       <div className="hh-contact-layout">
         <div className="hh-enquiry-tabs" role="group" aria-label="Choose enquiry desk">{categories.map(category=><button key={category} type="button" aria-pressed={desk===category} onClick={()=>setDesk(category)}>{category}</button>)}</div>
@@ -575,6 +624,12 @@ function Contact({ search }: { search: string }) {
               <select name="category" value={desk} onChange={e=>setDesk(e.target.value)}>{categories.map(category=><option key={category}>{category}</option>)}</select>
             </label>
           </div>
+          {desk === "Events & Weddings" && <div className="hh-form-row hh-event-fields">
+            <label>Event date<input name="eventDate" type="date" required/></label>
+            <label>Guests expected<input name="eventGuests" type="number" min="1" placeholder="e.g. 120" required/></label>
+            <label>Room setup<select name="roomSetup" required defaultValue=""><option value="" disabled>Choose a setup</option><option>Boardroom</option><option>Banquet</option><option>Lawn</option></select></label>
+          </div>}
+          {desk === "Stays & Suites" && <fieldset className="hh-request-options"><legend>Any requests for your stay?</legend>{["Airport transfer","Early check-in","Late check-out","Accessible room","Family / cot"].map(request => <label key={request}><input type="checkbox" name="specialRequests" value={request}/><span>{request}</span></label>)}</fieldset>}
           <label>
             Your message
             <textarea
@@ -722,7 +777,6 @@ export default function HarborSite() {
             <NavLink
               className="hh-nav-cta"
               to="stay"
-              current={section === "contact"}
               onNav={navigate}
             >
               Book <ArrowUpRight size={15} aria-hidden="true" />
@@ -745,8 +799,9 @@ export default function HarborSite() {
       <footer className="hh-footer hh-footer-new">
         <div className="hh-wrap">
           <NewsletterSignup />
+          <GuestPreferences />
           <div className="hh-footer-main">
-            <div className="hh-footer-identity"><Brand /><p>Hospitality &amp; real estate</p>
+            <div className="hh-footer-identity"><Brand /><p>Hotels, homes and places to work.</p>
               <NavLink className="hh-footer-contact" to="contact" onNav={navigate}>Contact &amp; enquiries <ArrowUpRight size={16}/></NavLink>
             </div>
             <nav aria-label="Explore Harbor" className="hh-footer-col"><p className="hh-footer-title">Explore</p>
@@ -782,9 +837,18 @@ export default function HarborSite() {
 function NewsletterSignup() {
   const [submitted, setSubmitted] = useState(false);
   return <form className="hh-newsletter" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
-    <div><p className="hh-footer-title">Notes from Harbor</p><p>Occasional news from our hotels and residences.</p></div>
+    <div><p className="hh-footer-title">A note from Harbor</p><p>New places to stay, seasonal offers and news from our properties. Sent occasionally.</p></div>
     {submitted ? <p role="status">Thank you. You’re on the list.</p> : <><label className="hh-sr-only" htmlFor="hh-news-email">Email address</label><input id="hh-news-email" type="email" placeholder="Your email address" required/><button type="submit">Sign up <ArrowUpRight size={15}/></button></>}
   </form>;
 }
 
-
+function GuestPreferences() {
+  const [language, setLanguage] = useState(() => getPreference("hh-reply-language", "English"));
+  const [currency, setCurrency] = useState(() => getPreference("hh-quote-currency", "USD"));
+  const updateLanguage = (value: string) => { setLanguage(value); try { window.localStorage.setItem("hh-reply-language", value); } catch {} };
+  const updateCurrency = (value: string) => { setCurrency(value); try { window.localStorage.setItem("hh-quote-currency", value); } catch {} };
+  return <div className="hh-guest-preferences" aria-label="Enquiry preferences">
+    <label>Reply language<select value={language} onChange={e => updateLanguage(e.target.value)}><option>English</option><option>French</option></select></label>
+    <label>Quote currency<select value={currency} onChange={e => updateCurrency(e.target.value)}>{["USD","NGN","GHS","KES","RWF","ETB","EGP","MAD","ZAR","EUR"].map(code => <option key={code}>{code}</option>)}</select></label>
+  </div>;
+}

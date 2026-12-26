@@ -16,6 +16,12 @@
       ],
       "destination": "/rim",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "harborhedge.vercel.app" }],
+      "destination": "/harbor",
+      "permanent": false
     }
   ],
   "rewrites": [

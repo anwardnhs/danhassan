@@ -50,12 +50,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "palace-suite",
     tagline: "On the lagoon, steps from Victoria Island.",
     summary:
-      "Lagos’s flagship Harbor address: private jetty arrival, lagoon-facing suites and long dining rooms overlooking the water.",
+      "Come to The Harbor Palace for a lagoon-side stay without leaving Victoria Island. There are 240 rooms and suites, a private jetty, a 25-metre pool and space for celebrations of up to 450 guests.",
     editorial: [
-      "The Harbor Palace sits directly on the Lagos Lagoon, tucked behind a walled arrival court off Victoria Island. Boats moor at the private jetty; inside, high ceilings and stone floors keep the heat and traffic of the city out.",
-      "Rooms face either the water or the inner pool garden. Most guests arrive for a week of meetings and stay for the weekend.",
+      "Arrive by car or come across the lagoon by boat. Spend the afternoon by the pool, then take dinner at The Veranda while ferries cross the channel. For a celebration or a week of meetings, five salons and the ballroom are close at hand.",
+      "Upper-floor suites look out over the water, while courtyard rooms face the pool garden. The Bar at the Jetty is an easy place to pause for coffee or a drink at sunset.",
     ],
     facts: [
+      ["Rooms", "240 rooms & suites"],
       ["Address", "Victoria Island waterfront"],
       ["Arrival", "Private jetty & porte-cochère"],
       ["Events", "Ballroom & five salons"],
@@ -120,14 +121,14 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Low-rise grounds close to the diplomatic quarter.",
     summary:
-      "Set back in walled gardens near the ministries and embassies, built for state visits, board retreats and private dinners.",
+      "Stay close to Abuja’s ministries and diplomatic quarter, with room to slow down when the day is done. Harbor Abuja has 176 rooms and suites, garden grounds, a club lounge and a private event wing.",
     editorial: [
-      "Abuja moves to a slower calendar than Lagos, and the hotel matches it. Wide eaves shade every corridor, and the main lawn doubles as a reception terrace once the sun drops.",
-      "Security is discreet, meeting rooms sit off a separate driveway, and the pool stays quiet in the mornings.",
+      "Start the morning with breakfast in the club lounge or a walk around the lawn. After meetings, the spa, gym and quiet pool offer an easy change of pace. The separate event entrance keeps receptions apart from the guest arrival.",
+      "Nnamdi Azikiwe International Airport is usually about 40 minutes away by car. The concierge can arrange a transfer before you arrive.",
     ],
     facts: [
+      ["Rooms", "176 rooms & suites"],
       ["District", "Maitama edge"],
-      ["Rooms", "Deluxe rooms & suites"],
       ["Events", "Private wing & main lawn"],
       ["Transfers", "Chauffeured airport cars"],
     ],
@@ -177,16 +178,15 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "High-altitude light and open garden terraces.",
     summary:
-      "A garden hotel on the leafy side of Nairobi, set up for regional business travel and first nights before safari.",
+      "Make Westlands your base for work or a few days in Nairobi. Harbor Nairobi has 168 rooms, garden-facing lounges and an easy route to Karura Forest, the business district and Wilson Airport.",
     editorial: [
-      "At 1,800 metres, Nairobi earns its outdoor rooms. Every ground-floor salon opens straight onto the lawn, and fireplaces are lit on cool July evenings.",
-      "The concierge handles both boardroom logistics and dawn transfers to Wilson Airport.",
+      "Open the doors from the ground-floor lounge and step straight into the garden. Four meeting rooms look over the lawn, and the concierge can arrange a park visit or a transfer to Wilson Airport. Day rooms and luggage storage help with late departures.",
     ],
     facts: [
-      ["Location", "Westlands garden precinct"],
-      ["Climate", "Indoor-outdoor terraces"],
-      ["Safari desk", "Wilson Airport transfers"],
-      ["Dining", "All-day garden kitchen"],
+      ["Rooms", "168 rooms & suites"],
+      ["District", "Westlands"],
+      ["Nearby", "Karura Forest & city centre"],
+      ["Airport", "Wilson Airport transfers"],
     ],
     highlights: [
       "Heated outdoor lap pool for cool mornings",
@@ -233,15 +233,14 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "Low-slung, breezy and ten minutes from the airport.",
     summary:
-      "A smaller city hotel in Cantonments with shuttered verandas, local art on the walls and a courtyard that runs late into the night.",
+      "Harbor Accra puts you in Cantonments, about ten minutes from Kotoka International Airport and close to Osu. Its 112 rooms, shaded courtyard and rooftop pool make a comfortable base between city plans.",
     editorial: [
-      "Accra’s best rooms stay open to the breeze. Louvered doors fold back onto deep verandas, and the central courtyard moves easily from morning coffee to dinner under string lights.",
-      "Gallery Row, Osu and Kotoka International are all within a short drive.",
+      "Take breakfast in the courtyard, then head out to Osu or the coast road. Back at the hotel, the rooftop pool and bar look across the trees of Cantonments. The airport is about ten minutes away by car.",
     ],
     facts: [
       ["District", "Cantonments"],
       ["Airport", "10 minutes to Kotoka"],
-      ["Scale", "Boutique rooms & lofts"],
+      ["Rooms", "112 rooms & lofts"],
       ["Rooftop", "Pool & evening bar"],
     ],
     highlights: [
@@ -289,14 +288,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Pale limestone, cool shade and late Cairo evenings.",
     summary:
-      "A measured city hotel off the Nile cornice, built around thick stone walls, high shutters and a roof terrace.",
+      "Harbor Cairo’s 156 rooms put you in Garden City, close to the Nile corniche and central Cairo. Come back from the museums and ministries to a pale-stone courtyard, rooftop terrace and late-opening library lounge.",
     editorial: [
-      "Cairo rewards shade and proportion. Thick limestone walls hold the midday cool while tall windows open to evening air off the river.",
-      "Breakfast runs late, dinners start later, and the library lounge stays open past midnight.",
+      "Start the day in the courtyard and take your time over breakfast. At sunset, the rooftop terrace is ready for dinner; the library stays open when you would rather return later. Ask the concierge to arrange a car to the museums or Giza.",
     ],
     facts: [
-      ["Quarter", "Near the Nile cornice"],
-      ["Architecture", "Pale limestone courtyard"],
+      ["Rooms", "156 rooms & suites"],
+      ["Quarter", "Garden City, near the Nile"],
       ["Dining", "Terrace & late-night lounge"],
       ["Meetings", "Boardrooms & salon"],
     ],
@@ -329,14 +327,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Above the city, looking toward Entoto.",
     summary:
-      "A highland address shaped for diplomatic summits, regional agency stays and crisp mountain mornings.",
+      "Harbor Addis Ababa has 126 rooms on the Bole diplomatic corridor, with the Entoto ridge on the horizon. It is a practical base for African Union visits, business in the capital and a quieter evening by the garden terrace.",
     editorial: [
-      "At 2,350 metres, light in Addis Ababa is sharp and the evenings turn cool. Stone hearths anchor the lobby, and the garden terrace catches the first sun over the Entoto ridge.",
-      "Built close to the diplomatic corridors with quiet, self-contained meeting floors.",
+      "At 2,350 metres, evenings can turn cool, so the hearth lounge is a welcome place to settle in. The terrace faces Entoto, and a separate conference floor gives delegations room to meet without taking over the guest spaces.",
     ],
     facts: [
-      ["Elevation", "2,350 m foothills"],
-      ["District", "Diplomatic corridor"],
+      ["Rooms", "126 rooms & suites"],
+      ["District", "Bole diplomatic corridor"],
       ["Dining", "Roastery & dining room"],
       ["Events", "Summit-ready floor"],
     ],
@@ -363,22 +360,21 @@ export const harborProperties: HarborProperty[] = [
     name: "Harbor Kigali",
     subtitle: "Nyarutarama",
     place: "Kigali, Rwanda",
-    type: "Hillside hotel",
+    type: "Flagship Rwanda hotel",
     heroImage: "kigali",
     galleryImage: "garden-suite",
     secondaryImage: "garden-suite",
     tagline: "Set on a quiet ridge across the city.",
     summary:
-      "Terraced hillside rooms looking out over Kigali’s green valleys, ten minutes from the convention centre.",
+      "Harbor Kigali is our flagship hotel in Rwanda, with 144 rooms on the Nyarutarama ridge. Stay ten minutes from the Kigali Convention Centre, wake to green valley views and take the road west to our Lake Kivu resort for a few slower days.",
     editorial: [
-      "Kigali is a city of long views. The hotel steps down the ridge in low stone terraces so every room looks across the valley lights at night.",
-      "Many guests pass through for two nights before heading west to Lake Kivu or north to the volcanoes.",
+      "The hotel steps down the hillside in low stone terraces, with valley-facing rooms and a pool along the slope. After a day at the convention centre, return for dinner on the terrace. If you have time, continue west to Lake Kivu for a lakeside stay.",
     ],
     facts: [
+      ["Rooms", "144 rooms & suites"],
       ["Location", "Nyarutarama ridge"],
-      ["Scale", "Terraced suites & pool"],
-      ["Access", "10 min to convention centre"],
-      ["Pairing", "Twin stays with Lake Kivu"],
+      ["Convention centre", "10 minutes by car"],
+      ["Nearby stay", "Harbor Lake Kivu Resort"],
     ],
     highlights: [
       "Valley-view pool perched along the lower terrace",
@@ -409,13 +405,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "palace-suite",
     tagline: "180 rooms arranged around ochre walls and olive trees.",
     summary:
-      "Our North African flagship: deep arcades, a broad reflecting court and clear winter views of the High Atlas.",
+      "Harbor Marrakech is our 180-room flagship in the Palmeraie. Spend the day between the courtyard, pool and hammam, then look toward the Atlas from the upper terrace. The Medina is about twenty minutes away by car.",
     editorial: [
-      "Harbor Marrakech is built at generous scale without losing stillness. A sequence of planted courts breaks the property into smaller gardens, each quiet enough to read in.",
-      "Evenings gather around the long pool terrace as the peaks turn pink.",
+      "Choose a quiet morning in the planted courtyard or head into the Medina. Back at the hotel, the hammam and pool make an easy afternoon, and the restaurants and event salon are there for evenings spent close to home.",
+      "Menara Airport and the Medina are each around twenty minutes away by car, depending on traffic. On clear winter days, the High Atlas comes into view from the upper terraces.",
     ],
     facts: [
-      ["Scale", "180 rooms & suites"],
+      ["Rooms", "180 rooms & suites"],
       ["Setting", "Atlas foothills"],
       ["Wellness", "Traditional hammam & pool"],
       ["Events", "Courtyard & grand salon"],
@@ -449,14 +445,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Hillside villas dropping straight to the water.",
     summary:
-      "A low-density lakeside resort with terraced villas, a shoreline pool and morning boat trips across the bay.",
+      "Take a few days by the water at Harbor Lake Kivu Resort. Its 64 villas step down the eastern shore to a private pier, with a pool, hillside paths and boat trips across the bay.",
     editorial: [
-      "Lake Kivu is calm at dawn and deep blue by noon. Villas follow the natural slope down to the pier, separated by coffee bushes and native trees.",
-      "Days are simple: swim, walk the shoreline trail, take the wooden launch out before sunset.",
+      "Mornings begin quietly on the eastern shore. Swim before breakfast, walk the coffee plots above the bay or take the resort launch onto the lake. Kigali is the natural city stop to pair with a few nights here.",
     ],
     facts: [
       ["Setting", "Eastern shoreline"],
-      ["Accommodation", "Terraced lakeside villas"],
+      ["Accommodation", "64 lakeside villas"],
       ["Water", "Pier, kayaks & boat launch"],
       ["Arrival", "Road or helicopter pad"],
     ],
@@ -477,6 +472,38 @@ export const harborProperties: HarborProperty[] = [
     ],
   },
   {
+    id: "cape-town",
+    collection: "stay",
+    filter: "resort",
+    name: "Harbor Cape Town",
+    subtitle: "Cape Town",
+    place: "Cape Town, South Africa",
+    type: "Flagship hotel",
+    heroImage: "cape-town",
+    galleryImage: "cape-town",
+    secondaryImage: "cape-town",
+    tagline: "A landmark stay with room to breathe.",
+    summary:
+      "Settle into Harbor Cape Town, a 235-room flagship with gardens, pools and space to slow down between the mountain and the Atlantic.",
+    editorial: [
+      "The estate gives you room to choose the pace of the day: take a swim, walk the gardens, or find a quiet terrace with Table Mountain in view. When you are ready to head out, the city and coast are both within easy reach.",
+      "Come for a long weekend or make the hotel your base for a longer Cape Town stay. Our concierge can help plan the days around what you want to see.",
+    ],
+    facts: [
+      ["Rooms", "235 rooms & suites"],
+      ["Setting", "Cape Town, between mountain and sea"],
+      ["Grounds", "Landscaped estate gardens"],
+      ["At the hotel", "Pools, wellness & event spaces"],
+    ],
+    highlights: [
+      "235 rooms and suites across the flagship estate",
+      "Broad gardens and outdoor spaces to explore",
+      "Pool terraces with mountain and coastal views",
+      "Wellness spaces for a slower afternoon",
+      "A generous base for exploring Cape Town",
+    ],
+  },
+  {
     id: "atlantic",
     collection: "resort",
     filter: "resort",
@@ -489,14 +516,14 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Low-rise villas between the palms and the surf.",
     summary:
-      "A coastal resort built for long weekends and family weeks: wide sand, open-air pavilions and private plunge pools.",
+      "Choose a garden villa for the shade or an oceanfront villa for the Atlantic at your door. Each has its own plunge pool, with the beach grill and open-air spa close by.",
     editorial: [
-      "Nothing rises above the tree line. Timber boardwalks cross from villa gardens straight onto empty beach, and salt air carries through every room.",
-      "Come for a three-day reset or book a pair of oceanfront villas for a family week.",
+      "Start the day with a swim, take lunch at the beach grill, then leave the afternoon open. The 92 villas sit among palms along a quiet stretch of coast, so a few days here can feel properly unhurried.",
+      "Bring the family, book two villas together, or come for a long weekend with nothing much to plan.",
     ],
     facts: [
       ["Setting", "Direct Atlantic beach"],
-      ["Villas", "Garden & oceanfront"],
+      ["Villas", "92 garden & oceanfront villas"],
       ["Dining", "Beach grill & bar"],
       ["Wellness", "Open-air spa pavilion"],
     ],
@@ -545,10 +572,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Courtyard apartments with hotel-grade upkeep.",
     summary:
-      "Low-rise private residences arranged around planted courts, underground parking and a dedicated estate team.",
+      "Make Casablanca home with a private apartment, a planted courtyard outside and an estate team to take care of the day-to-day details.",
     editorial: [
-      "Apartments are sized like proper homes—deep balconies, quiet bedrooms set away from the street, and generous storage throughout.",
-      "Shared gardens and facades are maintained by the same operations team that runs our hotels.",
+      "Come home to a proper kitchen, room to settle in and a deep balcony for a slower morning. The planted courts offer a quieter place to sit, while the estate team looks after the shared spaces and building care.",
+      "It is an easy fit for a longer stay in Casablanca, with secure parking and concierge support close at hand.",
     ],
     facts: [
       ["City", "Casablanca, Morocco"],
@@ -564,6 +591,38 @@ export const harborProperties: HarborProperty[] = [
     ],
   },
   {
+    id: "ikoyi-residences",
+    collection: "live",
+    filter: "residential",
+    name: "HH Residences Ikoyi",
+    subtitle: "Ikoyi",
+    place: "Ikoyi, Lagos",
+    type: "Private residence",
+    heroImage: "ikoyi",
+    galleryImage: "ikoyi",
+    secondaryImage: "ikoyi",
+    tagline: "A five-bedroom home with room to spread out.",
+    summary:
+      "Settle into a spacious five-bedroom duplex in Ikoyi, with generous family living areas, shaded terraces and a private garden and pool.",
+    editorial: [
+      "There is space here for everyone to find their own corner, and enough room to come together at the end of the day. Broad roof overhangs shade the terraces, while the garden and pool make outdoor time part of home.",
+      "An on-site estate team looks after the shared grounds and day-to-day upkeep, so you can spend more time enjoying the house.",
+    ],
+    facts: [
+      ["Location", "Ikoyi, Lagos"],
+      ["Home", "Five-bedroom duplex"],
+      ["Outside", "Private garden & pool"],
+      ["Architecture", "Contemporary tropical, flat-roof design"],
+    ],
+    highlights: [
+      "Five spacious bedrooms for family and guests",
+      "Open living areas with garden views",
+      "Shaded terraces beneath broad flat roofs",
+      "Private garden and swimming pool",
+      "Estate support for day-to-day upkeep",
+    ],
+  },
+  {
     id: "residences",
     collection: "live",
     filter: "residential",
@@ -576,10 +635,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Quiet streets, proper shade, reliable utilities.",
     summary:
-      "Gated townhouses and serviced apartments in Abuja with dedicated power, water and 24-hour estate management.",
+      "Settle into a townhouse or serviced apartment in Abuja, with space to make your own and an on-site team handling security, utilities and upkeep.",
     editorial: [
-      "Good residential estates are judged five years after handover. Wide setbacks, mature trees and dependable utilities keep daily life straightforward for residents.",
-      "Power, water treatment, security and landscaping are managed in-house.",
+      "Choose a townhouse for more room to spread out, or a serviced apartment for an easier weekday routine. Shaded streets and shared lawns give the estate room to breathe; reliable power, treated water and 24-hour security are managed on site.",
+      "For residents, that means less time coordinating repairs and services, and more time feeling at home.",
     ],
     facts: [
       ["City", "Abuja, Nigeria"],
@@ -608,10 +667,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lagos",
     tagline: "Daylit offices with serious engineering underneath.",
     summary:
-      "Grade-A office buildings, shaded plazas and ground-floor dining in Lagos, held for institutional occupiers.",
+      "Give your team a Lagos address with flexible office floors, cafés and everyday services at street level, and a facilities team on site when work needs to keep moving.",
     editorial: [
-      "Floor plates are wide, column-free and shaded against western sun. Ground floors open to cafés and everyday tenant services instead of dead parking walls.",
-      "Resilient power, cooling and maintenance teams keep occupancy high across cycles.",
+      "Bring your team into bright, adaptable floor plates, with room to plan the space around the way you work. At lunch, cafés and shaded plazas are just downstairs; building support, power and cooling are managed on site so your people can get on with the day.",
+      "Ask the leasing team about available space and arrange a visit to see how a floor could work for your business.",
     ],
     facts: [
       ["City", "Lagos, Nigeria"],
@@ -625,6 +684,38 @@ export const harborProperties: HarborProperty[] = [
       "High-speed lifts and structured parking",
       "Backup power, cooling and water plants",
       "Shaded civic plaza at street level",
+    ],
+  },
+  {
+    id: "harbor-center-kano",
+    collection: "live",
+    filter: "commercial",
+    name: "Harbor Center Kano",
+    subtitle: "Kano",
+    place: "Kano State, Nigeria",
+    type: "Mixed-use commercial plaza",
+    heroImage: "harbor-center-kano",
+    galleryImage: "harbor-center-kano",
+    secondaryImage: "harbor-center-kano",
+    tagline: "A place to shop, work and meet in Kano.",
+    summary:
+      "Harbor Center brings shops, offices and places to eat together in one shaded Kano address, with a landscaped courtyard at its heart.",
+    editorial: [
+      "Come in for the shops, stay for a coffee, or make the offices your base for the working day. Shaded walkways and a planted courtyard make it comfortable to move between the different parts of the plaza.",
+      "If you are looking for retail or office space, contact our team to ask what is available and arrange a visit.",
+    ],
+    facts: [
+      ["Location", "Kano State, Nigeria"],
+      ["Use", "Retail, offices & dining"],
+      ["Shared space", "Shaded courtyard & walkways"],
+      ["Enquiries", "Leasing & commercial visits"],
+    ],
+    highlights: [
+      "Retail and everyday services at street level",
+      "Flexible office space above the plaza",
+      "Shaded pedestrian walkways",
+      "Landscaped courtyard for breaks and informal meetings",
+      "On-site support for tenants and visitors",
     ],
   },
 ];
@@ -662,23 +753,23 @@ export const harborPillars = [
 export const developmentStages = [
   [
     "01",
-    "Site selection",
-    "Acquiring waterfront, city-centre and coastal land we intend to own for decades.",
+    "Choose the right ground",
+    "We look for places people already need to reach, with room for homes, stays and work to fit naturally into the neighborhood.",
   ],
   [
     "02",
-    "Architecture",
-    "Working with architects who build for climate, natural shade and local stone.",
+    "Plan for daily life",
+    "Shade, walkways, arrival points and shared spaces are worked out early, so the finished place feels easy to use in the local climate.",
   ],
   [
     "03",
-    "Delivery",
-    "Direct oversight of engineering, procurement and commissioning across every build.",
+    "Build with care",
+    "Our teams stay close to the design and construction, checking the details that affect comfort, access and long-term upkeep.",
   ],
   [
     "04",
-    "Operations",
-    "Running our own hotels, estates and offices long after opening day.",
+    "Be there after opening",
+    "The people who run the hotel, home or office stay involved after handover, so guests and residents know who to call.",
   ],
 ];
 
@@ -712,6 +803,45 @@ export const harborBoard = [
     name: "Dr. Chinedu Okafor",
     role: "Independent Director",
     bio: "Dr. Chinedu Okafor brings urban planning and architectural expertise to board discussions. His perspective supports thoughtful masterplanning, climate-responsive design and responsible stewardship of land and shared spaces.",
+  },
+];
+
+export const harborExecutiveGroups = [
+  {
+    title: "Business leaders",
+    members: [
+      { name: "Efe Osemwota", role: "CEO, Harbor Hotels & Resorts", bio: "Leads the hotel teams across city properties and resorts, from opening plans to the daily guest experience." },
+      { name: "Amara Okafor", role: "CEO, HH Residences", bio: "Oversees residential projects and estate teams, including handover, resident services and the care of shared grounds." },
+      { name: "Sani Bello", role: "CEO, HH Commercial", bio: "Works with office and retail tenants on leasing, fit-outs and the practical services that keep their businesses moving." },
+    ],
+  },
+  {
+    title: "Group executive committee",
+    members: [
+      { name: "Nkiru Okoye", role: "Chief Financial Officer", bio: "Leads financial planning, reporting and capital discipline across the portfolio." },
+      { name: "David Mensah", role: "Chief Operating Officer", bio: "Connects hotel, residential and commercial operations, with a focus on dependable service and well-run properties." },
+      { name: "Zainab Bello", role: "Chief Investment Officer", bio: "Reviews new opportunities and guides how capital is allocated across the group’s property businesses." },
+      { name: "Tunde Akinola", role: "Chief Development & Design Officer", bio: "Steers projects from early site plans through design, construction and handover to the operating teams." },
+    ],
+  },
+  {
+    title: "Regional operations",
+    members: [
+      { name: "Halima Yusuf", role: "SVP, Regional Operations · West Africa", bio: "Based in Lagos, Halima works with the teams in Lagos, Abuja, Accra and Kano on hotel service, property readiness and the day-to-day decisions that keep each address running well." },
+      { name: "Aline Uwase", role: "SVP, Regional Operations · East Africa", bio: "Aline leads operating support across Kigali, Nairobi and Addis Ababa, working with each property team on staffing, guest service and local operating priorities." },
+      { name: "Salma El Idrissi", role: "SVP, Regional Operations · North Africa", bio: "Salma works across Casablanca, Marrakech and the group’s North African pipeline, helping local teams deliver a consistent stay while reflecting each city." },
+      { name: "Thandiwe Mokoena", role: "SVP, Regional Operations · Southern Africa", bio: "Thandiwe leads operating preparation for Cape Town and the Southern Africa portfolio, from opening standards to the guest experience on property." },
+    ],
+  },
+  {
+    title: "Functional leadership",
+    members: [
+      { name: "Kojo Frimpong", role: "Head of Guest Experience", bio: "Works with concierge and front-of-house teams to make arrivals, requests and departures feel straightforward." },
+      { name: "Chika Eze", role: "Head of Residential Services", bio: "Coordinates resident support, estate teams and the everyday upkeep of Harbor’s residential communities." },
+      { name: "Seyi Balogun", role: "Head of Leasing & Tenant Relations", bio: "Helps prospective tenants find suitable space and stays close through leasing, fit-out and occupancy." },
+      { name: "Abena Boateng", role: "SVP, People & Culture", bio: "Leads hiring, development and people practices across the company, with a focus on giving teams the support and clarity to do good work." },
+      { name: "Farai Moyo", role: "SVP, Harbor & Hedge REIT", bio: "Oversees the REIT’s portfolio strategy, investor reporting and asset performance, working with property teams to connect long-term stewardship with clear returns." },
+    ],
   },
 ];
 
