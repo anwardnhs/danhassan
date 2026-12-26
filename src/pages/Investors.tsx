@@ -6,6 +6,8 @@ import {
   danhassanRimEarningsTrillions,
   danhassanLombardEarningsTrillions,
   danhassanBlacksandEarningsTrillions,
+  danhassanCommonsEarningsTrillions,
+  commonsNetMargin,
 } from "../data/financials";
 import CountUpText from "../components/CountUpText";
 import PortfolioExplorer from "../components/PortfolioExplorer";
@@ -57,7 +59,7 @@ const metrics = [
     note: "Based on existing share capital",
   },
   {
-    end: (danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions) * 1000,
+    end: (danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions + danhassanCommonsEarningsTrillions) * 1000,
     prefix: "₦",
     suffix: "B",
     decimals: 1,
@@ -238,6 +240,10 @@ export default function Investors({ onNavigate }: CorporatePageProps) {
                 </dd>
               </div>
               <div>
+                <dt>Commons net margin assumption</dt>
+                <dd>{(commonsNetMargin * 100).toFixed(0)}%</dd>
+              </div>
+              <div>
                 <dt>Reference share price · 24 January 2026</dt>
                 <dd>
                   ₦{historicalFinancials.sharePrice.toLocaleString("en-NG")}
@@ -306,6 +312,8 @@ export default function Investors({ onNavigate }: CorporatePageProps) {
         <PageLink page="portfolio#blacksand" onNavigate={onNavigate}>Explore Blacksand</PageLink>
         <p>Our financial services investment gives the group exposure to banking, capital markets, asset management and insurance through Lombard HoldCo Plc, a long-term associate investment.</p>
         <PageLink page="portfolio#lombard" onNavigate={onNavigate}>Explore financial services</PageLink>
+        <p>Our technology investments support the digital systems behind banking, public services and enterprise operations, from cloud hosting to the software that manages critical workflows.</p>
+        <PageLink page="portfolio#commons" onNavigate={onNavigate}>Explore technology & digital services</PageLink>
       </section>
 
       <section id="market-performance" className="investor-market">

@@ -12,6 +12,7 @@ const history = [
   ['2003–2010', 'A new group structure', 'Restructured as a diversified investment holding company. Participation in Lombard’s 2008 recapitalisation and the subsequent banking integration established a long-term financial services interest.'],
   ['2011–2017', 'Investing in power', 'Grew our position in the Nigerian power sector through strategic investment and project development.'],
   ['2018–2020', 'Connecting infrastructure and trade', 'Entered shipping, logistics, and retail through an investment in RIM Holdings, broadening the portfolio beyond power, engineering, and property.'],
+  ['2018', 'A digital investment', 'A strategic investment in Commons extended the portfolio into cloud infrastructure, enterprise software and data services.'],
   ['2021–2026', 'A broader African ambition', 'Expanded across African markets while developing the businesses and partnerships behind energy supply, trade, and everyday commerce.'],
 ];
 
@@ -24,7 +25,7 @@ export default function About({ onNavigate }: CorporatePageProps) {
 
     <section id="our-purpose" className="group-purpose site-container">
       <h2>The essentials of progress.<br /><em>Built for the long term.</em></h2>
-      <div><p>Electricity that keeps businesses running. Infrastructure that connects communities. Places where people can live and work. Trade that brings goods to market. Financial institutions that connect enterprise with capital. Our portfolio is grounded in the things a growing economy depends on.</p><p>We combine patient capital with hands-on operational expertise across power, engineering, real estate, shipping, logistics, retail and financial services. Our investments support the infrastructure and institutions behind everyday commerce.</p><PageLink page="portfolio" onNavigate={onNavigate}>Explore our investments</PageLink></div>
+      <div><p>Electricity that keeps businesses running. Infrastructure that connects communities. Places where people can live and work. Trade that brings goods to market. Finance and digital services that help institutions grow. Our portfolio is grounded in the things a growing economy depends on.</p><p>We combine patient capital with hands-on operational expertise across power, engineering, real estate, shipping, logistics, retail and financial services. We also invest in the technology that institutions use to manage data, deliver services and run their operations.</p><PageLink page="portfolio" onNavigate={onNavigate}>Explore our investments</PageLink></div>
     </section>
 
     <section id="group-figures" className="group-facts"><div className="site-container"><div className="facts-row">{groupHighlights.map(({ label, ...metric }) => <div key={label}><strong><CountUpText {...metric} /></strong><span>{label}</span></div>)}</div><p className="figure-note">{estimateBasis}</p></div></section>

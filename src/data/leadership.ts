@@ -61,7 +61,7 @@ export const executiveManagement = [
   },
   {
     name: 'Mrs. Blessing Adeyemi',
-    role: 'Chief Strategy Officer',
+    role: 'Executive Vice President, Strategy & Corporate Development',
     bio: 'Leads corporate strategy, business development, and market intelligence to drive growth and innovation across the Group’s portfolio. She has over 12 years of experience in strategic planning and corporate development. ',
     category: 'Senior',
     image: blessingImage
@@ -75,7 +75,7 @@ export const executiveManagement = [
   },
   {
     name: 'Chizoma Kalu',
-    role: 'Chief Human Resources Officer',
+    role: 'Senior Vice President, People & Culture',
     bio: 'Leads human capital strategy, talent management, and organizational development across the Group. She has over 10 years of experience in HR leadership and workforce planning.',
     category: 'Senior',
     image: chinweImage

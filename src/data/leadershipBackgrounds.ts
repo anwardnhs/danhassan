@@ -17,7 +17,7 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
   },
   'Mrs. Blessing Adeyemi': {
     background: 'Adeyemi worked in corporate planning and business development before taking responsibility for group strategy. Her work has included market studies, portfolio reviews and the integration of new businesses.',
-    appointments: 'Chief Strategy Officer, supporting the executive team on strategic planning and growth priorities.',
+    appointments: 'Executive Vice President, Strategy & Corporate Development, overseeing portfolio strategy, business development and integration planning.',
   },
   'Adamu Galadima': {
     background: 'Galadima built his practice in commercial law and infrastructure transactions. He later advised operating companies on contracts, regulatory matters and board governance before taking the group legal role.',
@@ -25,7 +25,7 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
   },
   'Chizoma Kalu': {
     background: 'Kalu began in human resources operations and progressed into workforce planning and organisational development. She has led leadership development and talent programmes across industrial businesses.',
-    appointments: 'Chief Human Resources Officer, overseeing group people strategy and succession planning.',
+    appointments: 'Senior Vice President, People & Culture, overseeing workforce planning, leadership development and succession.',
   },
   'Engr. Bayo Adetunji': {
     background: 'Adetunji began in site engineering and rose through project management and construction leadership. His experience includes industrial facilities and power infrastructure delivered for group companies.',

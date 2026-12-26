@@ -4,12 +4,13 @@ import { rimHolding } from '../data/rim';
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import heroImage from '../images/home-city-sunrise.jpg';
-import energyImage from '../images/sae-sector.svg';
-import rimImage from '../images/rim-sector.svg';
-import blacksandImage from '../images/blacksand-brand-clean.svg';
-import lombardImage from '../images/lombard-sector.svg';
-import engineeringImage from '../images/ironwood-sector.svg';
-import propertyImage from '../images/harbor-sector.svg';
+import energyImage from '../images/sae-sector-portfolio.svg';
+import rimImage from '../images/rim-sector-portfolio.svg';
+import blacksandImage from '../images/blacksand-brand-clean-portfolio.svg';
+import lombardImage from '../images/lombard-sector-portfolio.svg';
+import commonsImage from '../images/commons-sector-portfolio.svg';
+import engineeringImage from '../images/ironwood-sector-portfolio.svg';
+import propertyImage from '../images/harbor-sector-portfolio.svg';
 import boardImage from '../images/people.jpg';
 import portImage from '../images/port.jpg';
 import tradingImage from '../images/trading.jpg';
@@ -22,6 +23,7 @@ const sectors = [
   { id: rimHolding.id, title: rimHolding.sector, image: rimImage, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
   { id: 'blacksand', title: 'Integrated energy', image: blacksandImage, description: 'Energy across the value chain.', detail: 'Blacksand Plc operates across exploration, refining, gas and international energy trading.' },
   { id: 'lombard', title: 'Financial services', image: lombardImage, description: 'Capital for the real economy.', detail: 'Our investments in banking, capital markets, asset management and insurance help connect African enterprise with long-term capital.' },
+  { id: 'commons', title: 'Technology & digital services', image: commonsImage, description: 'Backing the digital economy.', detail: 'Commons supports institutions with cloud infrastructure, enterprise software and data services across African markets.' },
 ];
 const stories = [
   { ...featuredStory, id: 'featured-announcement', image: portImage },
@@ -40,7 +42,7 @@ export default function Home({ onNavigate }: CorporatePageProps) {
 
         <h1>Building value.<br />Advancing <em>Africa.</em></h1>
         <div className="hero-bottom">
-          <p>We invest in the essentials of progress.<br className="desktop-break" /> Energy, infrastructure, property, trade and finance.</p>
+          <p>We invest in the essentials of progress.<br className="desktop-break" /> Energy, infrastructure, property, trade, finance and technology.</p>
           <SiteLink className="button button-white" page="portfolio" onNavigate={onNavigate}>Explore our portfolio <ArrowUpRight size={18} /></SiteLink>
         </div>
       </div>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#ffffff"/>
+  <g transform="translate(228 400) scale(1)" fill="#244e48">
+    <path d="M12 29 30 17v29l20-13v20L30 66v18L12 72z"/>
+    <path d="m53 16 18 11v31l17-11v22L53 91V59l-15 10V49l15-10z"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#244e48"><text x="352" y="469" font-size="48" font-weight="400" letter-spacing="-1">Harbor &amp; Hedge Properties</text></g>
+</svg>

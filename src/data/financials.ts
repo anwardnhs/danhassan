@@ -38,6 +38,14 @@ export const danhassanBlacksandEarningsTrillions = blacksandNetIncomeTrillions *
 export const lombardInterest = 0.186;
 export const lombardMarketCapTrillions = 6.5;
 export const danhassanLombardEarningsTrillions = 0.360 * lombardInterest;
+// Illustrative Commons contribution, based on FY2025 revenue and an assumed net margin.
+export const commonsInterest = 0.22;
+export const commonsRevenueUSDTrillions = 0.0052;
+export const commonsNetMargin = 0.15;
+export const commonsNairaPerDollar = 1500;
+export const commonsMarketCapTrillions = 28.5 * commonsNairaPerDollar / 1000;
+export const danhassanCommonsEarningsTrillions =
+  commonsRevenueUSDTrillions * commonsNetMargin * commonsNairaPerDollar * commonsInterest;
 
 const referenceMarketCapTrillions =
   (historicalFinancials.sharePrice *
@@ -46,7 +54,7 @@ const referenceMarketCapTrillions =
 const referenceEarningsMultiple =
   referenceMarketCapTrillions / historicalFinancials.netIncomeTrillions;
 const projectedNetIncomeTrillions =
-  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions;
+  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions + danhassanCommonsEarningsTrillions;
 
 export const groupEstimates = {
   revenueTrillions: historicalFinancials.revenueTrillions,
@@ -85,5 +93,5 @@ export const groupHighlights = [
     suffix: "+",
     label: "People across the group",
   },
-  { end: 4, minimumIntegerDigits: 2, label: "Portfolio companies" },
+  { end: 7, minimumIntegerDigits: 2, label: "Portfolio investments" },
 ];

@@ -1,9 +1,9 @@
-import { groupEstimates, danhassanRimEarningsTrillions, danhassanLombardEarningsTrillions, danhassanBlacksandEarningsTrillions } from './financials';
+import { groupEstimates, danhassanRimEarningsTrillions, danhassanLombardEarningsTrillions, danhassanBlacksandEarningsTrillions, danhassanCommonsEarningsTrillions } from './financials';
 
 // Illustrative allocation of the consolidated estimates. RIM is an associate
 // and its revenue is excluded from consolidated group revenue.
 const coreRevenue = groupEstimates.revenueTrillions;
-const coreIncome = groupEstimates.netIncomeTrillions - danhassanRimEarningsTrillions - danhassanLombardEarningsTrillions - danhassanBlacksandEarningsTrillions;
+const coreIncome = groupEstimates.netIncomeTrillions - danhassanRimEarningsTrillions - danhassanLombardEarningsTrillions - danhassanBlacksandEarningsTrillions - danhassanCommonsEarningsTrillions;
 
 export const portfolioHoldings = [
   { id: 'power', name: 'South Atlantic Energy', sector: 'Power & energy', ownership: 'Majority owned', listing: 'Listed', revenue: coreRevenue * .48, income: coreIncome * .46, description: 'Power generation, transmission, distribution and renewable energy through its operating companies.' },
@@ -12,4 +12,5 @@ export const portfolioHoldings = [
   { id: 'rim', name: 'RIM Holdings', sector: 'Shipping, logistics & retail', ownership: 'Associate investment', listing: 'Private holding company', revenue: 0, income: danhassanRimEarningsTrillions, description: 'An associate investment spanning maritime trade, inland logistics and retail through RIMCO and RIM Plc.' },
   { id: 'blacksand', name: 'Blacksand Plc', sector: 'Integrated energy', ownership: 'Major shareholder', listing: 'Listed associate', revenue: 0, income: danhassanBlacksandEarningsTrillions, description: 'A strategic investment in an integrated energy group spanning exploration, refining, gas and international trading.' },
   { id: 'lombard', name: 'Lombard HoldCo Plc', sector: 'Financial services', ownership: 'Associate investment', listing: 'Listed', revenue: 0, income: danhassanLombardEarningsTrillions, description: 'A strategic investment in banking, capital markets, asset management and insurance.' },
+  { id: 'commons', name: 'Commons Plc', sector: 'Technology & digital services', ownership: 'Strategic associate', listing: 'Listed', revenue: 0, income: danhassanCommonsEarningsTrillions, description: 'An investment in an independent African technology group spanning cloud infrastructure, enterprise software, data and digital advisory.' },
 ];
