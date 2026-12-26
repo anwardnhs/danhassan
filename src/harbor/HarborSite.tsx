@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
 import {
   developmentStages,
@@ -517,12 +518,12 @@ function BiographyDialog({ person, onClose }: { person: { name: string; role: st
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
-  return <div className="hh-bio-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+  return createPortal(<div className="hh-bio-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <section className="hh-bio-dialog" role="dialog" aria-modal="true" aria-labelledby="hh-bio-name">
       <button className="hh-bio-close" type="button" aria-label="Close biography" onClick={onClose}><X size={19}/></button>
       <p className="hh-eyebrow">{person.role}</p><h2 id="hh-bio-name">{person.name}</h2><p>{person.bio}</p>
     </section>
-  </div>;
+  </div>, document.body);
 }
 
 function Contact({ search }: { search: string }) {
