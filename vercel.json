@@ -25,6 +25,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/harbor", "destination": "/index.html" },
+    { "source": "/harbor/:path*", "destination": "/index.html" },
     { "source": "/sae", "destination": "/index.html" },
     { "source": "/sae/:path*", "destination": "/index.html" },
     { "source": "/company", "destination": "/index.html" },
