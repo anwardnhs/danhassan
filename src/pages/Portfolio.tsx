@@ -12,7 +12,7 @@ import commonsImage from '../images/commons-sector-portfolio.svg';
 const businesses = [
   { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'South Atlantic Energy logo on navy', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', domain: null },
   { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', domain: 'ironwoodeng.com' },
-  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', domain: 'harborhedge.com' },
+  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', domain: null },
   { ...rimHolding, image: rimImage, alt: 'RIM Holdings logo on pale blue', domain: null },
   { id: 'blacksand', sector: 'Integrated energy', name: 'Blacksand Plc', image: blacksandImage, alt: 'Blacksand wordmark', headline: 'Across the energy value chain.', copy: 'Blacksand Plc spans upstream production, refining, gas and global trading, connecting Nigerian energy resources with regional and international markets.', domain: 'blacksand.vercel.app' },
   { id: 'lombard', sector: 'Financial services', name: 'Lombard HoldCo Plc', image: lombardImage, alt: 'Lombard HoldCo Plc wordmark', headline: 'Our investments in financial services.', copy: 'We invest in financial institutions that connect businesses and households to capital, risk protection and long-term savings. Through our interest in Lombard HoldCo Plc, we participate in a diversified banking, capital markets, asset management and insurance franchise.', domain: 'lombardholdco.vercel.app' },
@@ -38,6 +38,8 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
               <p>{business.copy}</p>
               {business.id === 'power' ? (
                 <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
+              ) : business.id === 'property' ? (
+                <a className="action-link" href="https://harborhedge.vercel.app">Visit Harbor & Hedge <ArrowUpRight size={19} /></a>
               ) : business.id === 'blacksand' ? (
                 <a className="action-link" href="https://blacksand.vercel.app" target="_blank" rel="noopener noreferrer">Visit Blacksand <ExternalLink size={19} /></a>
               ) : business.id === 'lombard' ? (
