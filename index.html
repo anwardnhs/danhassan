@@ -2,11 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/danhassan-stag-v2.png" />
-    <link rel="shortcut icon" type="image/x-icon" href="/danhassan-stag-v2.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="description" content="Danhassan &amp; Co. invests in the essentials of progress across power, infrastructure, and real estate." /><meta name="theme-color" content="#1E293B" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link id="site-favicon" rel="icon" type="image/png" sizes="48x48" href="/danhassan-stag-v2.png" />
+    <link id="site-shortcut-icon" rel="shortcut icon" type="image/x-icon" href="/danhassan-stag-v2.ico" />
+    <link id="site-apple-icon" rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta id="site-description" name="description" content="Danhassan &amp; Co. invests in the essentials of progress across power, infrastructure, and real estate." />
+    <meta id="site-theme-color" name="theme-color" content="#1E293B" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Danhassan &amp; Co. | Invested in Africa</title>
+    <script>
+      if (location.hostname === "harborhedge.vercel.app" || /^\/harbor(?:\/|$)/.test(location.pathname)) {
+        const title = "Harbor & Hedge | Hotels, Residences & Commercial Property";
+        const description = "Explore Harbor & Hedge hotels, resorts, residences and commercial property across Africa. Find a stay, home or workspace and contact our team.";
+        document.title = title;
+        document.getElementById("site-description").content = description;
+        document.getElementById("site-theme-color").content = "#dfcbb6";
+        document.getElementById("site-favicon").href = "/harbor-favicon.svg";
+        document.getElementById("site-favicon").type = "image/svg+xml";
+        document.getElementById("site-shortcut-icon").href = "/harbor-favicon.svg";
+        document.getElementById("site-apple-icon").href = "/harbor-favicon.svg";
+        const setMeta = (key, value, property = false) => {
+          const attr = property ? "property" : "name";
+          let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
+          if (!tag) { tag = document.createElement("meta"); tag.setAttribute(attr, key); document.head.appendChild(tag); }
+          tag.content = value;
+        };
+        setMeta("og:type", "website", true);
+        setMeta("og:site_name", "Harbor & Hedge", true);
+        setMeta("og:title", title, true);
+        setMeta("og:description", description, true);
+        setMeta("og:locale", "en_US", true);
+        setMeta("og:image", "https://harborhedge.vercel.app/harbor-assets/lagos-1920.jpg", true);
+        setMeta("og:image:alt", "Harbor & Hedge hotel and property portfolio", true);
+        setMeta("robots", "index,follow");
+        setMeta("twitter:card", "summary_large_image");
+        setMeta("twitter:title", title);
+        setMeta("twitter:description", description);
+        setMeta("twitter:image", "https://harborhedge.vercel.app/harbor-assets/lagos-1920.jpg");
+        const schema = document.createElement("script");
+        schema.type = "application/ld+json";
+        schema.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Harbor & Hedge",
+          url: "https://harborhedge.vercel.app/harbor",
+          logo: "https://harborhedge.vercel.app/harbor-favicon.svg",
+          description
+        });
+        document.head.appendChild(schema);
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

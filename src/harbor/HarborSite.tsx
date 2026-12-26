@@ -725,13 +725,67 @@ export default function HarborSite() {
       terms: "Terms | Harbor & Hedge",
       privacy: "Privacy | Harbor & Hedge",
     };
+    const descriptions: Record<string, string> = {
+      "": "Explore Harbor & Hedge hotels, resorts, residences and commercial property across Africa. Find a stay, home or workspace and contact our team.",
+      stay: "Browse Harbor & Hedge hotels and resorts across Africa, from city stays to coastal and lakeside escapes. Choose a destination and ask our team about your stay.",
+      live: "Explore residential homes and commercial property by Harbor & Hedge, including homes, offices and retail spaces available to enquire about.",
+      developments: "Explore Harbor & Hedge developments, from residential communities to hotels and commercial destinations across Africa.",
+      investments: "Learn about Harbor & Hedge’s property investment approach across hospitality, residential and commercial real estate.",
+      about: "Meet Harbor & Hedge, an African hospitality and real estate company developing and operating hotels, residences and workspaces.",
+      leadership: "Meet the Harbor & Hedge board and executive team responsible for the company’s hotels, residences and commercial properties.",
+      contact: "Contact Harbor & Hedge about hotel stays, events, residences, commercial leasing, investments or developments.",
+      faq: "Find answers about Harbor & Hedge stays, check-in, airport transfers, family arrangements and reservations.",
+      terms: "Read the terms for using the Harbor & Hedge website and making enquiries about our properties.",
+      privacy: "Read how Harbor & Hedge handles information shared through enquiries and mailing-list sign-ups.",
+    };
     const prop =
       section === "property" && detail
         ? harborProperties.find((p) => p.id === detail)
         : undefined;
-    document.title = prop
-      ? `${prop.name} | Harbor & Hedge`
-      : titles[section] || "Harbor & Hedge";
+    const title = prop ? `${prop.name} | Harbor & Hedge` : titles[section] || "Harbor & Hedge";
+    const description = prop?.summary || descriptions[section] || descriptions[""];
+    const image = `https://harborhedge.vercel.app${prop ? harborMedia.src(prop.heroImage) : "/harbor-assets/lagos-1920.jpg"}`;
+    const canonical = `https://harborhedge.vercel.app/harbor${section ? `/${cleanPath}` : ""}`;
+    document.title = title;
+
+    const setMeta = (key: string, value: string, property = false) => {
+      const attribute = property ? "property" : "name";
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.content = value;
+    };
+    setMeta("description", description);
+    setMeta("theme-color", "#dfcbb6");
+    setMeta("og:type", "website", true);
+    setMeta("og:site_name", "Harbor & Hedge", true);
+    setMeta("og:title", title, true);
+    setMeta("og:description", description, true);
+    setMeta("og:url", canonical, true);
+    setMeta("og:image", image, true);
+    setMeta("og:image:alt", `${prop?.name || "Harbor & Hedge"} property image`, true);
+    setMeta("og:locale", "en_US", true);
+    setMeta("robots", "index,follow");
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
+    setMeta("twitter:image", image);
+    let canonicalTag = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.rel = "canonical";
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.href = canonical;
+    const favicon = document.getElementById("site-favicon") as HTMLLinkElement | null;
+    if (favicon) { favicon.href = "/harbor-favicon.svg"; favicon.type = "image/svg+xml"; }
+    const shortcut = document.getElementById("site-shortcut-icon") as HTMLLinkElement | null;
+    if (shortcut) shortcut.href = "/harbor-favicon.svg";
+    const appleIcon = document.getElementById("site-apple-icon") as HTMLLinkElement | null;
+    if (appleIcon) appleIcon.href = "/harbor-favicon.svg";
   }, [section, detail]);
 
   const navigate = (to: string) => {
