@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { portfolioHoldings } from '../data/portfolioExplorer';
 import { PageLink, type CorporatePageProps } from './CorporateLayout';
 
-const colours = ['#203b51', '#52798a', '#819d87', '#b18a58', '#76668a'];
+const colours = ['#203b51', '#52798a', '#819d87', '#b18a58', '#76668a', '#648774'];
 const money = (value: number) => `₦${value.toFixed(2)}T`;
 
 export default function PortfolioExplorer({ onNavigate }: CorporatePageProps) {
@@ -41,7 +41,7 @@ export default function PortfolioExplorer({ onNavigate }: CorporatePageProps) {
           <PageLink page={`portfolio#${active.id}`} onNavigate={onNavigate}>View business</PageLink>
         </div>
       </div>
-      <p className="explorer-note">Illustrative FY2026 allocation. RIM and Lombard are accounted for as associates. Their revenue is excluded from consolidated revenue and their contributions reflect the group’s share of earnings.</p>
+      <p className="explorer-note">Illustrative FY2026 allocation. RIM, Lombard and Blacksand are accounted for as associates. Their revenue is excluded from consolidated revenue and their contributions reflect the group’s share of earnings.</p>
     </div>
   </section>;
 }

@@ -350,3 +350,4 @@ main:focus { outline: none; }
 .page-newsroom .content-section:nth-of-type(3) .grid h4 { line-height: 1.5; }
 
 @media (max-width: 640px) { .leader-dialog { grid-template-columns: 1fr; max-height: 90svh; } .leader-dialog-image { min-height: 0; height: 280px; } .leader-dialog-copy { padding: 30px 24px; } .leader-dialog-copy h2 { font-size: 28px; } .story-dialog { padding: 40px 24px; } .story-dialog h2 { font-size: 25px; }   }
+

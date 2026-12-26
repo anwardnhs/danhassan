@@ -1,7 +1,7 @@
 export const leadershipBackgrounds: Record<string, { background: string; appointments: string }> = {
   'Anwar Alhassan': {
-    background: 'Alhassan began in Danhassan’s infrastructure development business, working on project appraisal and delivery before moving into group leadership. He guided the expansion of the group’s power and industrial interests and supported its entry into financial services through the 2008 Lombard recapitalisation.',
-    appointments: 'Group Chief Executive Officer of Danhassan & Co. Chairman of the Board of Ironwood Engineering Limited. Non-Executive Director of RIM Holdings Limited and South Atlantic Energy Plc. Serves on the Strategy & Innovation Committee.',
+    background: 'Alhassan began in Danhassan’s infrastructure development business, working on project appraisal and delivery before moving into group leadership. He guided the expansion of the group’s power and industrial interests and supported strategic investments in energy and financial services through the Blacksand and Lombard recapitalisations.',
+    appointments: 'Group Chief Executive Officer of Danhassan & Co. Chairman of the Board of Ironwood Engineering Limited. Non-Executive Director of RIM Holdings Limited and South Atlantic Energy Plc. Chairman of Blacksand Plc. Serves on the Strategy & Innovation Committee.',
   },
   'Femi Ayodeji': {
     background: 'Ayodeji began in financial reporting and treasury before moving into infrastructure finance. He later led group budgeting and capital planning, working on financing structures for operating businesses and new developments.',

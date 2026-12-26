@@ -32,6 +32,9 @@ export const danhassanRimEarningsTrillions =
   rimAssociateProfitTrillions * rimInterests.danhassan;
 
 // Illustrative full-year share of Lombard's ₦360B FY2025 profit.
+export const blacksandInterest = 0.165;
+export const blacksandNetIncomeTrillions = 6.5 * 1500 / 1000;
+export const danhassanBlacksandEarningsTrillions = blacksandNetIncomeTrillions * blacksandInterest;
 export const lombardInterest = 0.186;
 export const lombardMarketCapTrillions = 6.5;
 export const danhassanLombardEarningsTrillions = 0.360 * lombardInterest;
@@ -43,7 +46,7 @@ const referenceMarketCapTrillions =
 const referenceEarningsMultiple =
   referenceMarketCapTrillions / historicalFinancials.netIncomeTrillions;
 const projectedNetIncomeTrillions =
-  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions;
+  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions;
 
 export const groupEstimates = {
   revenueTrillions: historicalFinancials.revenueTrillions,

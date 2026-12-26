@@ -7,6 +7,7 @@ import engineeringImage from '../images/ironwood-sector.svg';
 import propertyImage from '../images/harbor-sector.svg';
 import rimImage from '../images/rim-sector.svg';
 import { rimHolding } from '../data/rim';
+import blacksandImage from '../images/blacksand-brand-clean.svg';
 import lombardImage from '../images/lombard-sector.svg';
 
 const businesses = [
@@ -14,6 +15,7 @@ const businesses = [
   { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', capabilities: ['Engineering & construction', 'Transmission networks', 'Industrial projects'], domain: 'ironwoodeng.com' },
   { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', capabilities: ['Commercial & residential', 'Logistics & industrial', 'Property management'], domain: 'harborhedge.com' },
   { ...rimHolding, image: rimImage, alt: 'RIM Holdings logo on pale blue', domain: null },
+  { id: 'blacksand', sector: 'Integrated energy', name: 'Blacksand Plc', image: blacksandImage, alt: 'Blacksand wordmark on sage', headline: 'Investment across the energy value chain.', copy: 'Our long-term interest in Blacksand Plc spans upstream production, refining, gas and global trading. Danhassan joined the company’s shareholder base through its 2008 recapitalisation.', capabilities: ['Exploration & production', 'Refining & petrochemicals', 'Gas & power', 'Trading & supply'], domain: 'blacksand.vercel.app' },
   { id: 'lombard', sector: 'Financial services', name: 'Lombard HoldCo Plc', image: lombardImage, alt: 'Lombard HoldCo Plc wordmark', headline: 'Our investments in financial services.', copy: 'We invest in financial institutions that connect businesses and households to capital, risk protection and long-term savings. Through our interest in Lombard HoldCo Plc, we participate in a diversified banking, capital markets, asset management and insurance franchise.', capabilities: ['Commercial banking', 'Capital markets', 'Asset management', 'Insurance'], domain: 'lombardholdco.vercel.app' },
 ];
 
@@ -31,6 +33,10 @@ const capabilityDetails: Record<string, string> = {
   'Freight & inland logistics': 'Inland freight services move goods between ports, distribution centres, and customers.',
   'Warehousing & distribution': 'Storage and distribution operations help businesses keep goods available across their networks.',
   'Retail & wholesale networks': 'Trading networks connect suppliers with retailers and wholesale customers across key markets.',
+  'Exploration & production': 'Blacksand develops onshore and offshore hydrocarbon resources through its upstream business.',
+  'Refining & petrochemicals': 'Its refining and petrochemical operations turn crude feedstock into fuels and industrial products.',
+  'Gas & power': 'Blacksand’s gas business supports LNG production and regional gas infrastructure.',
+  'Trading & supply': 'Its trading business connects physical energy cargoes with international customers.',
   'Commercial banking': 'Lombard Bank provides lending, deposits, transaction banking and trade finance to businesses and retail customers.',
   'Capital markets': 'Lombard Capital Markets advises on securities issuance, corporate transactions and investment banking.',
   'Asset management': 'Lombard Asset Management manages institutional, pension and private wealth portfolios.',
@@ -62,6 +68,8 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
               </div>
               {business.id === 'power' ? (
                 <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
+              ) : business.id === 'blacksand' ? (
+                <a className="action-link" href="https://blacksand.vercel.app" target="_blank" rel="noopener noreferrer">Visit Blacksand <ExternalLink size={19} /></a>
               ) : business.id === 'lombard' ? (
                 <a className="action-link" href="https://lombardholdco.vercel.app" target="_blank" rel="noopener noreferrer">Visit Lombard HoldCo <ExternalLink size={19} /></a>
               ) : business.domain ? (

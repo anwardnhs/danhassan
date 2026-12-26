@@ -6,6 +6,7 @@ import { useState } from 'react';
 import heroImage from '../images/home-city-sunrise.jpg';
 import energyImage from '../images/sae-sector.svg';
 import rimImage from '../images/rim-sector.svg';
+import blacksandImage from '../images/blacksand-brand-clean.svg';
 import lombardImage from '../images/lombard-sector.svg';
 import engineeringImage from '../images/ironwood-sector.svg';
 import propertyImage from '../images/harbor-sector.svg';
@@ -19,6 +20,7 @@ const sectors = [
   { id: 'engineering', title: 'Infrastructure & engineering', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Engineering, procurement, and construction for the systems that move our economies forward.' },
   { id: 'property', title: 'Real estate & property', image: propertyImage, description: 'Places built for what comes next.', detail: 'Commercial, residential, and logistics developments designed to create enduring value.' },
   { id: rimHolding.id, title: rimHolding.sector, image: rimImage, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
+  { id: 'blacksand', title: 'Integrated energy', image: blacksandImage, description: 'Energy across the value chain.', detail: 'Our investment in Blacksand connects exploration, refining, gas and international energy trading.' },
   { id: 'lombard', title: 'Financial services', image: lombardImage, description: 'Capital for the real economy.', detail: 'Our investments in banking, capital markets, asset management and insurance help connect African enterprise with long-term capital.' },
 ];
 const stories = [
@@ -48,10 +50,18 @@ export default function Home({ onNavigate }: CorporatePageProps) {
     </section>
     <section className="sectors-section"><div className="site-container"><div className="section-heading"><div><h2>Our investments.<br /><em>Built for the long term.</em></h2></div><SiteLink className="text-link" page="portfolio" onNavigate={onNavigate}>The full portfolio <ArrowUpRight size={18} /></SiteLink></div>
       <div className="group-sector-showcase">
-        <div className="group-sector-picker" role="group" aria-label="Select a sector">
-          {sectors.map((item, index) => <button key={item.id} type="button" aria-pressed={activeSector === index} aria-controls="group-sector-panel" onClick={() => setActiveSector(index)}><span>0{index + 1}</span>{item.title}</button>)}
+        <div className="group-sector-picker" role="tablist" aria-label="Investment sectors">
+          {sectors.map((item, index) => <button key={item.id} type="button" role="tab" id={`sector-tab-${item.id}`} aria-selected={activeSector === index} tabIndex={activeSector === index ? 0 : -1} aria-controls="group-sector-panel" onKeyDown={event => {
+            const keys: Record<string, number> = { ArrowRight: (index + 1) % sectors.length, ArrowLeft: (index + sectors.length - 1) % sectors.length, Home: 0, End: sectors.length - 1 };
+            if (event.key in keys) {
+              event.preventDefault();
+              const next = keys[event.key];
+              setActiveSector(next);
+              (event.currentTarget.parentElement?.children[next] as HTMLElement)?.focus();
+            }
+          }} onClick={() => setActiveSector(index)}><span>0{index + 1}</span>{item.title}</button>)}
         </div>
-        <div className="group-sector-panel" id="group-sector-panel">
+        <div className="group-sector-panel" id="group-sector-panel" role="tabpanel" aria-labelledby={`sector-tab-${sector.id}`} tabIndex={0}>
           <div className={`group-sector-art sector-art-${sector.id}`}><img src={sector.image} alt="" loading="lazy" /></div>
           <div className="group-sector-copy" aria-live="polite">
             <p className="group-sector-label">Portfolio · 0{activeSector + 1}</p>

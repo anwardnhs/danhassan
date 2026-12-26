@@ -5,6 +5,7 @@ import {
   historicalFinancials,
   danhassanRimEarningsTrillions,
   danhassanLombardEarningsTrillions,
+  danhassanBlacksandEarningsTrillions,
 } from "../data/financials";
 import CountUpText from "../components/CountUpText";
 import PortfolioExplorer from "../components/PortfolioExplorer";
@@ -56,7 +57,7 @@ const metrics = [
     note: "Based on existing share capital",
   },
   {
-    end: (danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions) * 1000,
+    end: (danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions) * 1000,
     prefix: "₦",
     suffix: "B",
     decimals: 1,
@@ -301,6 +302,8 @@ export default function Investors({ onNavigate }: CorporatePageProps) {
         <PageLink page="portfolio#rim" onNavigate={onNavigate}>
           Explore shipping & logistics
         </PageLink>
+        <p>Our integrated energy investment in Blacksand Plc connects the Group to exploration, refining, gas and international energy markets.</p>
+        <PageLink page="portfolio#blacksand" onNavigate={onNavigate}>Explore Blacksand</PageLink>
         <p>Our financial services investment gives the group exposure to banking, capital markets, asset management and insurance through Lombard HoldCo Plc, a long-term associate investment.</p>
         <PageLink page="portfolio#lombard" onNavigate={onNavigate}>Explore financial services</PageLink>
       </section>

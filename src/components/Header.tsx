@@ -22,6 +22,7 @@ const SEARCH_INDEX: SearchItem[] = [
   { id: 'sub-harbor', title: 'Harbor & Hedge Property', category: 'Subsidiary', description: 'Commercial offices, logistics hubs, and residential estates (www.harborhedge.com).', route: 'portfolio#property', keywords: ['harbor', 'hedge', 'real estate', 'property', 'logistics', 'commercial', 'housing'] },
 
   { id: 'sub-rim', title: 'RIM Holdings Limited', category: 'Investment', description: 'Shipping, logistics, and retail through the RIMCO and RIM Plc investment portfolio.', route: 'portfolio#rim', keywords: ['rim', 'rimco', 'rim holdings', 'rim plc', 'shipping', 'logistics', 'retail', 'overland', 'rim capital', 'supermarkets', 'wholesale', 'e-commerce'] },
+  { id: 'investment-blacksand', title: 'Blacksand Plc', category: 'Investment', description: 'Major shareholder in an integrated energy company spanning exploration, refining, gas and trading.', route: 'portfolio#blacksand', keywords: ['blacksand', 'oil', 'gas', 'upstream', 'refining', 'lng', 'trading', 'energy'] },
   { id: 'investment-lombard', title: 'Lombard HoldCo Plc', category: 'Investment', description: 'Financial services associate spanning banking, capital markets, asset management and insurance.', route: 'portfolio#lombard', keywords: ['lombard', 'financial services', 'banking', 'insurance', 'asset management', 'capital markets'] },
 
   // Financials & Performance
