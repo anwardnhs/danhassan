@@ -11,7 +11,7 @@ import Newsroom from './pages/Newsroom';
 
 const pages = { home: Home, about: About, portfolio: Portfolio, leadership: Leadership, investors: Investors, contact: Contact, newsroom: Newsroom };
 type Page = keyof typeof pages;
-const titles: Record<Page, string> = { home: 'Invested in Africa’s future', about: 'Corporate profile', portfolio: 'Our portfolio', leadership: 'Our leadership', investors: 'Investor relations', contact: 'Contact us', newsroom: 'Newsroom' };
+const titles: Record<Page, string> = { home: 'Invested in Africa’s future', about: 'Corporate profile', portfolio: 'Our investments', leadership: 'Our leadership', investors: 'Investor relations', contact: 'Contact us', newsroom: 'Newsroom' };
 function isPage(page: string): page is Page {
   return Object.prototype.hasOwnProperty.call(pages, page);
 }

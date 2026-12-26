@@ -7,12 +7,14 @@ import engineeringImage from '../images/ironwood-sector.svg';
 import propertyImage from '../images/harbor-sector.svg';
 import rimImage from '../images/rim-sector.svg';
 import { rimHolding } from '../data/rim';
+import lombardImage from '../images/lombard-sector.svg';
 
 const businesses = [
   { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'South Atlantic Energy logo on navy', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', capabilities: ['Power generation', 'Renewable energy', 'Energy infrastructure'], domain: null },
   { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', capabilities: ['Engineering & construction', 'Transmission networks', 'Industrial projects'], domain: 'ironwoodeng.com' },
   { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', capabilities: ['Commercial & residential', 'Logistics & industrial', 'Property management'], domain: 'harborhedge.com' },
   { ...rimHolding, image: rimImage, alt: 'RIM Holdings logo on pale blue', domain: null },
+  { id: 'lombard', sector: 'Financial services', name: 'Lombard HoldCo Plc', image: lombardImage, alt: 'Lombard HoldCo Plc wordmark', headline: 'Our investments in financial services.', copy: 'We invest in financial institutions that connect businesses and households to capital, risk protection and long-term savings. Through our interest in Lombard HoldCo Plc, we participate in a diversified banking, capital markets, asset management and insurance franchise.', capabilities: ['Commercial banking', 'Capital markets', 'Asset management', 'Insurance'], domain: 'lombardholdco.vercel.app' },
 ];
 
 const capabilityDetails: Record<string, string> = {
@@ -29,11 +31,15 @@ const capabilityDetails: Record<string, string> = {
   'Freight & inland logistics': 'Inland freight services move goods between ports, distribution centres, and customers.',
   'Warehousing & distribution': 'Storage and distribution operations help businesses keep goods available across their networks.',
   'Retail & wholesale networks': 'Trading networks connect suppliers with retailers and wholesale customers across key markets.',
+  'Commercial banking': 'Lombard Bank provides lending, deposits, transaction banking and trade finance to businesses and retail customers.',
+  'Capital markets': 'Lombard Capital Markets advises on securities issuance, corporate transactions and investment banking.',
+  'Asset management': 'Lombard Asset Management manages institutional, pension and private wealth portfolios.',
+  'Insurance': 'Lombard Insurance Group provides general and life assurance across commercial and individual markets.',
 };
 
 export default function Portfolio({ onNavigate }: CorporatePageProps) {
   return <div className="redesign portfolio-redesign">
-    <section className="portfolio-opening site-container"><div><h1>Different businesses.<br /><em>One shared ambition.</em></h1><p>We invest in essential sectors, building a portfolio that supports the way Africa lives, works, and grows.</p><a className="portfolio-explore" href="#businesses">Explore our businesses <ArrowDown size={19} /></a></div></section>
+    <section className="portfolio-opening site-container"><div><h1>Our investments.<br /><em>One shared ambition.</em></h1><p>We invest across energy, infrastructure, property, trade and financial services, supporting the way Africa lives, works, and grows.</p><a className="portfolio-explore" href="#businesses">Explore our investments <ArrowDown size={19} /></a></div></section>
     <div id="businesses" className="businesses-list site-container">
       {businesses.map((business, index) => (
         <section className="business-feature" id={business.id} key={business.id} aria-labelledby={`${business.id}-heading`}>
@@ -56,6 +62,8 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
               </div>
               {business.id === 'power' ? (
                 <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
+              ) : business.id === 'lombard' ? (
+                <a className="action-link" href="https://lombardholdco.vercel.app" target="_blank" rel="noopener noreferrer">Visit Lombard HoldCo <ExternalLink size={19} /></a>
               ) : business.domain ? (
                 <a className="action-link" href={`https://www.${business.domain}`} target="_blank" rel="noopener noreferrer">
                   Visit {business.domain}<ExternalLink size={19} />

@@ -301,6 +301,18 @@
 .ceo-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .ceo-copy > p { margin: 25px 0; max-width: 600px; }
 .ceo-identity { padding-top: 22px; border-top: 1px solid #1e293b30; margin-bottom: 18px; }
+.leadership-redesign .ceo-section { background: #eef0eb; padding-block: clamp(28px, 4vw, 56px); }
+.leadership-redesign .ceo-feature { grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+.leadership-redesign .ceo-portrait { height: auto; aspect-ratio: 4 / 5; }
+.leadership-redesign .ceo-copy { max-width: 740px; }
+.leadership-redesign .ceo-copy .ceo-eyebrow { margin: 0 0 12px; color: var(--green); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.leadership-redesign .ceo-copy h2 { font-size: clamp(32px, 3.5vw, 50px); line-height: 1.15; }
+.leadership-redesign .ceo-copy .ceo-title { margin: 8px 0 0; color: var(--green); font-size: 17px; }
+.leadership-redesign .ceo-copy .ceo-editorial { margin: 22px 0; font-size: 17px; line-height: 1.7; max-width: 65ch; color: var(--body); }
+@media (max-width: 700px) {
+  .leadership-redesign .ceo-feature { grid-template-columns: 1fr; gap: 22px; }
+  .leadership-redesign .ceo-portrait { width: min(100%, 250px); }
+}
 .site main .ceo-identity h3 { font-size: 25px; }
 .site main .ceo-identity p { font-size: 16px; margin-top: 5px; }
 .team-section { padding-block: 85px; }
@@ -533,6 +545,7 @@
 .home-page .sector-art-engineering { background: #eee6db; }
 .home-page .sector-art-property { background: #d9eee5; }
 .home-page .sector-art-rim { background: #e1eef3; }
+.home-page .sector-art-lombard { background: #e4eee7; }
 .home-page .sector-brand-art img { display: block; object-fit: cover; transform: none; }
 .home-page .sector-card .sector-copy { display: flex; flex: 1; flex-direction: column; padding: 24px 28px 20px; }
 .home-page .sector-card-heading { display: flex; align-items: baseline; gap: 14px; }
@@ -541,6 +554,25 @@
 .home-page .sector-copy .sector-detail { margin: 12px 0 22px 30px; max-width: 58ch; font-size: 16px; line-height: 1.6; color: var(--body); }
 .home-page .sector-card-action { margin-top: auto; padding-top: 14px; border-top: 1px solid #dce2dc; display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: 14px; }
 .home-page .sector-card:hover .sector-card-action { color: var(--green); }
+.group-sector-showcase { border: 1px solid #cdd8d0; background: #fafaf7; }
+.group-sector-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.group-sector-picker button { display: flex; align-items: baseline; gap: 9px; text-align: left; padding: 17px 14px; border: 0; border-bottom: 2px solid transparent; color: var(--body); cursor: pointer; font-size: 14px; }
+.group-sector-picker button span { font-size: 11px; color: #667b70; }
+.group-sector-picker button[aria-pressed="true"] { color: var(--ink); background: #e3ebe3; border-color: var(--green); }
+.group-sector-panel { display: grid; grid-template-columns: 1.2fr 1fr; }
+.group-sector-art { min-width: 0; }
+.group-sector-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.group-sector-copy { padding: clamp(24px, 4vw, 56px); align-self: center; }
+.group-sector-label { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
+.group-sector-copy h3 { font-family: Georgia, serif; font-size: clamp(27px, 3vw, 42px); font-weight: 400; margin: 10px 0 14px; }
+.group-sector-copy > p:not(.group-sector-label) { font-size: 17px; line-height: 1.65; color: var(--body); }
+.group-sector-copy .text-link { margin-top: 20px; }
+.home-page .news-card h3 { font-family: 'Manrope', sans-serif; font-weight: 500; letter-spacing: -.035em; line-height: 1.4; }
+@media (max-width: 800px) {
+  .group-sector-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group-sector-panel { grid-template-columns: 1fr; }
+  .group-sector-art { aspect-ratio: 1.8; }
+}
 @media (max-width: 640px) {
   .home-page .sector-grid { gap: 16px; }
   .home-page .sector-card .sector-copy { padding: 18px 18px 16px; }

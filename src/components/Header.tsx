@@ -10,7 +10,7 @@ const SEARCH_INDEX: SearchItem[] = [
   // Pages
   { id: 'p-home', title: 'Home Page', category: 'Page', description: 'Danhassan & Co holding company overview, core verticals, and group scale.', route: 'home', keywords: ['home', 'danhassan', 'main', 'landing', 'overview'] },
   { id: 'p-about', title: 'Corporate Profile', category: 'Page', description: 'Group history, operating philosophy, and six-decade track record.', route: 'about', keywords: ['about', 'history', 'corporate profile', 'philosophy', 'track record', 'overview'] },
-  { id: 'p-portfolio', title: 'Our Portfolio', category: 'Page', description: 'Portfolio companies across energy, infrastructure, property, shipping, logistics, and retail.', route: 'portfolio', keywords: ['portfolio', 'subsidiaries', 'businesses', 'operating segments', 'assets'] },
+  { id: 'p-portfolio', title: 'Our Investments', category: 'Page', description: 'Investments across energy, infrastructure, property, trade and financial services.', route: 'portfolio', keywords: ['portfolio', 'investments', 'subsidiaries', 'businesses', 'operating segments', 'assets'] },
   { id: 'p-investors', title: 'Investor Relations', category: 'Page', description: 'Financial highlights, market capitalization, credit ratings, and reports.', route: 'investors', keywords: ['investors', 'financials', 'annual report', 'market cap', 'credit rating', 'naira', 'stocks'] },
   { id: 'p-leadership', title: 'Leadership & Governance', category: 'Page', description: 'Executive leadership team, Board of Directors, and governance committees.', route: 'leadership', keywords: ['leadership', 'board', 'directors', 'governance', 'executives', 'anwar', 'abdullahi'] },
   { id: 'p-newsroom', title: 'Newsroom & Media', category: 'Page', description: 'Press releases, regulatory filings, impact reports, and media contacts.', route: 'newsroom', keywords: ['news', 'newsroom', 'press', 'media', 'announcements', 'reports'] },
@@ -22,6 +22,7 @@ const SEARCH_INDEX: SearchItem[] = [
   { id: 'sub-harbor', title: 'Harbor & Hedge Property', category: 'Subsidiary', description: 'Commercial offices, logistics hubs, and residential estates (www.harborhedge.com).', route: 'portfolio#property', keywords: ['harbor', 'hedge', 'real estate', 'property', 'logistics', 'commercial', 'housing'] },
 
   { id: 'sub-rim', title: 'RIM Holdings Limited', category: 'Investment', description: 'Shipping, logistics, and retail through the RIMCO and RIM Plc investment portfolio.', route: 'portfolio#rim', keywords: ['rim', 'rimco', 'rim holdings', 'rim plc', 'shipping', 'logistics', 'retail', 'overland', 'rim capital', 'supermarkets', 'wholesale', 'e-commerce'] },
+  { id: 'investment-lombard', title: 'Lombard HoldCo Plc', category: 'Investment', description: 'Financial services associate spanning banking, capital markets, asset management and insurance.', route: 'portfolio#lombard', keywords: ['lombard', 'financial services', 'banking', 'insurance', 'asset management', 'capital markets'] },
 
   // Financials & Performance
   { id: 'fin-market-cap', title: `Estimated Market Capitalisation — ₦${groupEstimates.marketCapTrillions.toFixed(1)} Trillion`, category: 'Financials', description: 'FY2026 valuation estimate based on the updated earnings outlook.', route: 'investors', keywords: ['market cap', 'naira', 'ngx', groupEstimates.marketCapTrillions.toFixed(1), 'valuation', 'capitalization'] },
@@ -51,7 +52,7 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
   const pendingDestination = useRef<string | null>(null);
   const openingControl = useRef<HTMLElement | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const navItems = [['home', 'Home'], ['about', 'The group'], ['portfolio', 'Our portfolio'], ['investors', 'Investors'], ['leadership', 'Leadership'], ['newsroom', 'Newsroom']];
+  const navItems = [['home', 'Home'], ['about', 'The group'], ['portfolio', 'Our investments'], ['investors', 'Investors'], ['leadership', 'Leadership'], ['newsroom', 'Newsroom']];
 
   useEffect(() => {
     const updateScroll = () => setIsScrolled(window.scrollY > 32);

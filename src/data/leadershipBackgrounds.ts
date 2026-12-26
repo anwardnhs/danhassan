@@ -1,6 +1,6 @@
 export const leadershipBackgrounds: Record<string, { background: string; appointments: string }> = {
   'Anwar Alhassan': {
-    background: 'Alhassan began in the group’s infrastructure development business, working on project appraisal and delivery before moving into group leadership. His career spans the expansion of Danhassan’s power and industrial interests and the development of its long-term investment approach.',
+    background: 'Alhassan began in Danhassan’s infrastructure development business, working on project appraisal and delivery before moving into group leadership. He guided the expansion of the group’s power and industrial interests and supported its entry into financial services through the 2008 Lombard recapitalisation.',
     appointments: 'Group Chief Executive Officer of Danhassan & Co. Chairman of the Board of Ironwood Engineering Limited. Non-Executive Director of RIM Holdings Limited and South Atlantic Energy Plc. Serves on the Strategy & Innovation Committee.',
   },
   'Femi Ayodeji': {
@@ -9,7 +9,7 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
   },
   'Kabiru Mohammed': {
     background: 'Mohammed’s career developed through investment analysis, project finance and portfolio oversight. Before becoming Group CIO, he led the evaluation of infrastructure opportunities and supported due diligence on acquisitions.',
-    appointments: 'Group Chief Investment Officer and member of the Strategy & Innovation Committee.',
+    appointments: 'Group Chief Investment Officer and member of the Strategy & Innovation Committee. Non-Executive Chairman of Lombard HoldCo Plc.',
   },
   'Dr. Rajesh Kumar': {
     background: 'Kumar trained as an engineer and began in industrial project delivery. He subsequently managed multidisciplinary teams responsible for construction, commissioning and the transition of assets into operation.',
