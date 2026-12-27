@@ -179,7 +179,15 @@ function PropertyHero({ onNav }: { onNav: (to: string) => void }) {
   const select = (i: number) => { setIndex((i + slides.length) % slides.length); setPlaying(false); };
   const active = slides[index];
   return (
-    <section className="hh-hero hh-showcase" aria-label="Property collection">
+    <section
+      className="hh-hero hh-showcase"
+      aria-label="Property collection"
+      tabIndex={-1}
+      onKeyDown={event => {
+        if (event.key === "ArrowLeft") select(index - 1);
+        if (event.key === "ArrowRight") select(index + 1);
+      }}
+    >
       <div className="hh-slide-images" aria-hidden="true">
         {slides.map((p, i) => <img key={p.id} className={i === index ? "active" : ""}
           src={harborMedia.src(p.heroImage)} srcSet={harborMedia.srcSet(p.heroImage)}
@@ -271,13 +279,14 @@ function FacilitiesEditorial({ onNav }: { onNav: (to: string) => void }) {
 }
 
 function Home({ onNav }: { onNav: (to: string) => void }) {
+  const today = new Date().toISOString().split("T")[0];
   return (
     <>
       <PropertyHero onNav={onNav} />
       <section className="hh-wrap hh-home-booking">
-        <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const d=new FormData(e.currentTarget); onNav(`contact?property=${d.get("property")}&category=Stays+%26+Suites&checkin=${d.get("checkin")}&checkout=${d.get("checkout")}&guests=${d.get("guests")}`); }}>
+        <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const d=new FormData(e.currentTarget); const checkin=String(d.get("checkin")); const checkout=String(d.get("checkout")); if (checkout < checkin) { const departure=e.currentTarget.elements.namedItem("checkout") as HTMLInputElement; departure.setCustomValidity("Check-out must be on or after check-in."); departure.reportValidity(); return; } onNav(`contact?property=${d.get("property")}&category=Stays+%26+Suites&checkin=${checkin}&checkout=${checkout}&guests=${d.get("guests")}`); }}>
           <label>Destination<select name="property">{stayProperties.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-          <label>Check-in<input type="date" name="checkin" required/></label><label>Check-out<input type="date" name="checkout" required/></label>
+          <label>Check-in<input type="date" name="checkin" required min={today} onChange={e => { const checkout=e.currentTarget.form?.elements.namedItem("checkout") as HTMLInputElement | null; if (checkout) { checkout.min=e.currentTarget.value; checkout.setCustomValidity(""); } }}/></label><label>Check-out<input type="date" name="checkout" required min={today} onChange={e => e.currentTarget.setCustomValidity("")}/></label>
           <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
           <button type="submit">Check availability <ArrowUpRight size={15}/></button>
         </form>
@@ -295,8 +304,8 @@ function Home({ onNav }: { onNav: (to: string) => void }) {
             <div className="hh-story-shade" />
             <div className="hh-story-copy">
               <p className="hh-eyebrow hh-eyebrow-light">HH Residences</p>
-              <h2 id="hh-residence-title">More room to settle in.</h2>
-              <p>Explore homes in Abuja, Casablanca, Tunis and Johannesburg, with local estate teams looking after shared spaces and day-to-day support.</p>
+              <h2 id="hh-residence-title">Residences for considered living.</h2>
+              <p>Managed homes in Abuja, Casablanca, Tunis and Johannesburg, supported by established estate teams and integrated resident services.</p>
               <NavLink className="hh-btn hh-btn-light" to="live" onNav={onNav}>Find a home <ArrowUpRight size={16} /></NavLink>
             </div>
           </div>
@@ -312,6 +321,7 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
   const [filter, setFilter] = useState<"all" | "city" | "resort">("all");
   const [region, setRegion] = useState(() => new URLSearchParams(search).get("region") || "all");
   const [query, setQuery] = useState("");
+  const today = new Date().toISOString().split("T")[0];
   const regionOf = (place: string) => /South Africa|Angola/.test(place) ? "south" : /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia|Kenya/.test(place) ? "east" : "west";
   const visible = stayProperties.filter(p => (filter === "all" || p.filter === filter) && (region === "all" || regionOf(p.place) === region) && p.name.toLowerCase().includes(query.toLowerCase()));
   return <div className="hh-directory">
@@ -322,9 +332,9 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
         </div>
     </section>
     <div className="hh-wrap hh-directory-body">
-      <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); const params = new URLSearchParams({ property: String(data.get("property")), category: "Stays & Suites", checkin: String(data.get("arrival")), checkout: String(data.get("departure")), guests: String(data.get("guests")) }); onNav(`contact?${params.toString()}`); }}>
+      <form className="hh-booking-bar" onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); const checkin=String(data.get("arrival")); const checkout=String(data.get("departure")); if (checkout < checkin) { const departure=e.currentTarget.elements.namedItem("departure") as HTMLInputElement; departure.setCustomValidity("Departure must be on or after arrival."); departure.reportValidity(); return; } const params = new URLSearchParams({ property: String(data.get("property")), category: "Stays & Suites", checkin, checkout, guests: String(data.get("guests")) }); onNav(`contact?${params.toString()}`); }}>
         <label>Destination<select name="property">{stayProperties.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-        <label>Arrival<input type="date" name="arrival" required/></label><label>Departure<input type="date" name="departure" required/></label>
+        <label>Arrival<input type="date" name="arrival" required min={today} onChange={e => { const departure=e.currentTarget.form?.elements.namedItem("departure") as HTMLInputElement | null; if (departure) { departure.min=e.currentTarget.value; departure.setCustomValidity(""); } }}/></label><label>Departure<input type="date" name="departure" required min={today} onChange={e => e.currentTarget.setCustomValidity("")}/></label>
         <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <button type="submit">Check availability <ArrowUpRight size={15}/></button>
       </form>
@@ -483,7 +493,14 @@ function PropertyDetail({
 
   return (
     <>
-      <section className="hh-detail-cover">
+      <section
+        className="hh-detail-cover"
+        tabIndex={-1}
+        onKeyDown={event => {
+          if (event.key === "ArrowLeft") onNav(`property/${previousProperty.id}`);
+          if (event.key === "ArrowRight") onNav(`property/${nextProperty.id}`);
+        }}
+      >
         <Img name={property.heroImage} alt={property.name} priority/><div className="hh-group-overlay"/>
         {propertySet.length > 1 && <>
           <NavLink className="hh-detail-nav hh-detail-nav-prev" aria-label={`Previous property: ${previousProperty.name}`} title={`Previous: ${previousProperty.name}`} to={`property/${previousProperty.id}`} onNav={onNav}><ArrowLeft size={26} strokeWidth={1.7}/><span>{previousProperty.name}</span></NavLink>
@@ -615,6 +632,14 @@ function BiographyDialog({ person, onClose }: { person: { name: string; role: st
   </div>, document.body);
 }
 
+function normalizeHarborEnquiryCategory(category: string) {
+  const normalized = category.trim().toLowerCase();
+  if (normalized.includes("reit") || normalized.includes("develop")) return "REIT & Development";
+  if (normalized.includes("residential") || normalized.includes("leasing") || normalized.includes("viewing") || normalized.includes("facilities")) return "Residential & Commercial Leasing";
+  if (normalized.includes("event") || normalized.includes("wedding")) return "Events & Weddings";
+  return "Stays & Suites";
+}
+
 function Contact({ search }: { search: string }) {
   const params = new URLSearchParams(search);
   const initialProperty = params.get("property") || "lagos";
@@ -623,13 +648,19 @@ function Contact({ search }: { search: string }) {
   const initialRoom = params.get("room") || "";
   const [status, setStatus] = useState("");
   const [reference, setReference] = useState("");
-  const [desk, setDesk] = useState(initialCategory);
   const [submittedSummary, setSubmittedSummary] = useState("");
   const categories = ["Stays & Suites","Events & Weddings","Residential & Commercial Leasing","REIT & Development"];
+  const [desk, setDesk] = useState(() => normalizeHarborEnquiryCategory(initialCategory));
 
   const propName =
     harborProperties.find((p) => p.id === initialProperty)?.name ||
     "Harbor & Hedge";
+  const [selectedProperty, setSelectedProperty] = useState(propName);
+
+  useEffect(() => {
+    setDesk(normalizeHarborEnquiryCategory(initialCategory));
+    setSelectedProperty(propName);
+  }, [initialCategory, propName]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -703,7 +734,7 @@ function Contact({ search }: { search: string }) {
           <div className="hh-form-row">
             <label>
               Property
-              <select name="property" defaultValue={propName}>
+              <select name="property" value={selectedProperty} onChange={e => setSelectedProperty(e.target.value)}>
                 {harborProperties.map((p) => (
                   <option key={p.id} value={p.name}>
                     {p.name}
@@ -772,10 +803,10 @@ function InformationPage({ page }: { page: "faq" | "terms" | "privacy" }) {
     ["How do I request a room or make a booking?", "Use the Book link to send your dates and guest details to the concierge. A team member will follow up to confirm availability and rates."],
     ["Can I change or cancel a reservation?", "Cancellation and change terms depend on the rate and property. Your confirmation from the hotel will include the applicable terms."],
   ];
-  return <main className="hh-wrap hh-info-page"><p className="hh-eyebrow">Harbor &amp; Hedge</p><h1>{title}</h1>
+  return <section className="hh-wrap hh-info-page"><p className="hh-eyebrow">Harbor &amp; Hedge</p><h1>{title}</h1>
     {page === "faq" ? <div className="hh-faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div> :
       <div className="hh-policy-copy">{page === "terms" ? <><h2>Using this website</h2><p>This website provides general information about Harbor &amp; Hedge properties, services and enquiries. Details, facilities, rates and availability may vary by property and can change. A reservation is confirmed only when the property sends written confirmation.</p><h2>Enquiries and bookings</h2><p>Submitting an enquiry does not guarantee a reservation. Property-specific booking, payment, cancellation and house rules apply and will be shared during confirmation.</p><h2>Website content</h2><p>Website text, design and images are provided for information and may not be reused without permission. Links to other websites are provided for convenience.</p><h2>Contact</h2><p>Questions about these terms can be sent to concierge@harborhedge.com.</p></> : <><h2>Information you provide</h2><p>When you send an enquiry or join our mailing list, we may receive your name, contact details, travel preferences and the information you include in your message.</p><h2>How we use it</h2><p>We use enquiry details to respond to requests and coordinate with the relevant property. Mailing-list details are used to send Harbor &amp; Hedge updates when you sign up.</p><h2>Sharing and retention</h2><p>We share relevant enquiry details with the property or team needed to respond. We retain information for as long as needed to handle the request and meet applicable record-keeping requirements.</p><h2>Your choices</h2><p>You may ask us to update or remove your mailing-list details, or ask questions about personal information, by contacting concierge@harborhedge.com.</p></>}</div>}
-  </main>;
+  </section>;
 }
 
 export default function HarborSite() {
@@ -791,7 +822,10 @@ export default function HarborSite() {
   const hasImageHero = section === "stay" || section === "developments" || section === "about" || section === "property";
 
   useEffect(() => {
-    const onPop = () => setLoc(window.location.pathname + window.location.search);
+    const onPop = () => {
+      setLoc(window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
     const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener("popstate", onPop);
@@ -801,6 +835,23 @@ export default function HarborSite() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const header = document.querySelector(".hh-header");
+      if (header && event.target instanceof Node && !header.contains(event.target)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const titles: Record<string, string> = {
@@ -908,6 +959,7 @@ export default function HarborSite() {
         <div className="hh-wrap">
           <Brand />
           <nav
+            id="hh-primary-navigation"
             className={`hh-nav ${menuOpen ? "open" : ""}`}
             aria-label="Harbor & Hedge navigation"
           >
@@ -934,6 +986,7 @@ export default function HarborSite() {
             className="hh-menu-btn"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="hh-primary-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
