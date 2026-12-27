@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type AnchorHTMLAttributes, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
 import {
@@ -54,7 +54,6 @@ function Img({
       sizes="(max-width: 760px) 100vw, 65vw"
       alt={alt}
       loading={priority ? undefined : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
     />
   );
 }
@@ -145,15 +144,16 @@ function NavLink({
   className = "",
   current,
   onNav,
-}: {
+  ...anchorProps
+}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick"> & {
   to: string;
   children: ReactNode;
-  className?: string;
   current?: boolean;
   onNav: (to: string) => void;
 }) {
   return (
     <a
+      {...anchorProps}
       className={className}
       href={href(to)}
       aria-current={current ? "page" : undefined}
@@ -472,13 +472,24 @@ function PropertyDetail({
 }) {
   const property = harborProperties.find((p) => p.id === id);
   if (!property) return <NotFound onNav={onNav} />;
+  const propertySet = property.collection === "resort"
+    ? harborProperties.filter((p) => p.collection === "resort")
+    : property.collection === "stay"
+      ? stayProperties.filter((p) => p.collection === "stay")
+      : liveProperties;
+  const propertyIndex = propertySet.findIndex((p) => p.id === property.id);
+  const previousProperty = propertySet[(propertyIndex - 1 + propertySet.length) % propertySet.length];
+  const nextProperty = propertySet[(propertyIndex + 1) % propertySet.length];
 
   return (
     <>
       <section className="hh-detail-cover">
         <Img name={property.heroImage} alt={property.name} priority/><div className="hh-group-overlay"/>
+        {propertySet.length > 1 && <>
+          <NavLink className="hh-detail-nav hh-detail-nav-prev" aria-label={`Previous property: ${previousProperty.name}`} title={`Previous: ${previousProperty.name}`} to={`property/${previousProperty.id}`} onNav={onNav}><ArrowLeft size={26} strokeWidth={1.7}/><span>{previousProperty.name}</span></NavLink>
+          <NavLink className="hh-detail-nav hh-detail-nav-next" aria-label={`Next property: ${nextProperty.name}`} title={`Next: ${nextProperty.name}`} to={`property/${nextProperty.id}`} onNav={onNav}><span>{nextProperty.name}</span><ArrowRight size={26} strokeWidth={1.7}/></NavLink>
+        </>}
         <div className="hh-wrap">
-          <NavLink className="hh-detail-back" aria-label={(property.collection === "stay" || property.collection === "resort") ? "Back to destinations" : "Back to properties"} to={(property.collection === "stay" || property.collection === "resort") ? "stay" : "live"} onNav={onNav}><ArrowLeft size={30} strokeWidth={1.7}/></NavLink>
           <p className="hh-eyebrow hh-eyebrow-light">{property.place}</p><h1>{property.name}</h1>
         </div>
       </section>

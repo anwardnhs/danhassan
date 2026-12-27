@@ -50,10 +50,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "palace-suite",
     tagline: "On the lagoon, steps from Victoria Island.",
     summary:
-      "Come to The Harbor Palace for a lagoon-side stay without leaving Victoria Island. There are 240 rooms and suites, a private jetty, a 25-metre pool and space for celebrations of up to 450 guests.",
+      "The Harbor Palace is Harbor & Hedge’s 240-room flagship waterfront hotel in Lagos, combining premium accommodation, private marine access and major conference infrastructure in Victoria Island.",
     editorial: [
-      "Arrive by car or come across the lagoon by boat. Spend the afternoon by the pool, then take dinner at The Veranda while ferries cross the channel. For a celebration or a week of meetings, five salons and the ballroom are close at hand.",
-      "Upper-floor suites look out over the water, while courtyard rooms face the pool garden. The Bar at the Jetty is an easy place to pause for coffee or a drink at sunset.",
+      "Purpose-built for diplomatic, corporate and high-profile private events, the hotel provides a grand ballroom, five event salons and a dedicated diplomatic entrance. Private jetty access offers an alternative arrival route for time-sensitive guest and executive programmes.",
+      "Lagoon-facing suites, landscaped pool gardens and a 25-metre pool establish the property as a complete city destination, with Victoria Island and Ikoyi’s commercial districts within easy reach.",
     ],
     facts: [
       ["Rooms", "240 rooms & suites"],
@@ -121,10 +121,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Low-rise grounds close to the diplomatic quarter.",
     summary:
-      "Stay close to Abuja’s ministries and diplomatic quarter, with room to slow down when the day is done. Harbor Abuja has 120 rooms and suites, garden grounds, a club lounge and a private event wing.",
+      "Harbor Abuja is a landmark city hotel in the capital, bringing 120 rooms and suites, landscaped gardens and dedicated conference facilities to the Maitama and Central Business District axis.",
     editorial: [
-      "Start the morning with breakfast in the club lounge or a walk around the lawn. After meetings, the spa, gym and quiet pool offer an easy change of pace. The separate event entrance keeps receptions apart from the guest arrival.",
-      "Nnamdi Azikiwe International Airport is usually about 40 minutes away by car. The concierge can arrange a transfer before you arrive.",
+      "Purpose-built for diplomatic, government and corporate travel, the hotel combines efficient meeting environments with considered guest amenities. A separate event entrance, private wing and landscaped lawn enable conferences and receptions to operate independently of the main arrival.",
+      "Nnamdi Azikiwe International Airport is approximately forty minutes away by road. The concierge can coordinate executive airport transfers, in-hotel dining and private functions.",
     ],
     facts: [
       ["Rooms", "120 rooms & suites"],
@@ -178,10 +178,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "A hillside hotel in the heart of southeastern Nigeria.",
     summary:
-      "Harbor Enugu has 104 rooms and suites overlooking landscaped grounds, with conference facilities and a garden terrace at the foot of the hills.",
+      "Harbor Enugu is the region’s flagship hotel in the Coal City, bringing 104 rooms and suites, executive conference facilities and extensive landscaped grounds to the hills of southeastern Nigeria.",
     editorial: [
-      "Come for meetings in Enugu or a weekend in the hills. The hotel’s terracotta stone wings open onto a landscaped arrival court, and the terrace is a welcome place for dinner after a day in the city.",
-      "A separate events wing provides space for conferences and celebrations. The concierge can arrange a car for visits to the city or a trip to Akanu Ibiam International Airport.",
+      "The property is positioned as a premium hub for corporate delegates, government engagements and regional events. Terracotta stone wings frame a landscaped arrival court, while meeting rooms and a separate event wing provide structured environments for conferences and formal celebrations.",
+      "Guest rooms overlook the gardens and Enugu hillside, with dining and outdoor functions supported by the garden terrace. Akanu Ibiam International Airport is accessible by road through the concierge’s chauffeured transfer service.",
     ],
     facts: [
       ["Rooms", "104 rooms & suites"],
@@ -216,9 +216,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "High-altitude light and open garden terraces.",
     summary:
-      "Make Westlands your base for work or a few days in Nairobi. Harbor Nairobi has 96 rooms and suites, garden-facing lounges and an easy route to Karura Forest, the business district and Wilson Airport.",
+      "Harbor Nairobi is a 96-room executive hotel in Westlands, positioned for regional headquarters, diplomatic missions and short- to medium-term corporate stays in Kenya’s commercial capital.",
     editorial: [
-      "Open the doors from the ground-floor lounge and step straight into the garden. Four meeting rooms look over the lawn, and the concierge can arrange a park visit or a transfer to Wilson Airport. Day rooms and luggage storage help with late departures.",
+      "Four daylight meeting rooms connect to landscaped grounds, providing a professional setting that remains close to the city centre and Wilson Airport. Garden-facing lounges, executive accommodation and 24-hour operational support make the hotel a practical base for delegations and senior-management travel.",
     ],
     facts: [
       ["Rooms", "96 rooms & suites"],
@@ -271,10 +271,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "A bayfront address on the Luanda waterfront.",
     summary:
-      "Harbor Luanda puts 140 rooms and suites beside Luanda Bay, close to the Marginal and the city centre. Swim between meetings, take dinner overlooking the water, or stay in for a weekend by the pool.",
+      "Harbor Luanda is a 140-room waterfront hotel in the city’s primary institutional and commercial district, with direct access to Luanda Bay, the Marginal and the central business district.",
     editorial: [
-      "The bay is part of the stay here. Many rooms look out to the water, the pool terrace sits just above the promenade, and the lobby opens onto a shaded garden. The Marginal and central business district are a short drive away.",
-      "For work trips, the hotel has private meeting rooms and a business lounge. For longer stays, the concierge can arrange airport transfers and help plan time along the waterfront.",
+      "Designed for senior executive, diplomatic and investor travel, the hotel combines private meeting facilities with bay-view accommodation and a dedicated business lounge. The waterfront setting provides a restrained departure from the pace of the central city.",
+      "The concierge coordinates airport and executive transfers, while the pool terrace and dining programme support both structured itineraries and extended stays.",
     ],
     facts: [
       ["Rooms", "140 rooms & suites"],
@@ -327,9 +327,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "Low-slung, breezy and ten minutes from the airport.",
     summary:
-      "Harbor Accra puts you in Cantonments, about ten minutes from Kotoka International Airport and close to Osu. Its 76 rooms and suites, shaded courtyard and rooftop pool make a comfortable base between city plans.",
+      "Harbor Accra is a 76-room boutique city hotel in Cantonments, positioned for corporate, diplomatic and institutional travel with direct access to Accra’s primary embassies, offices and social districts.",
     editorial: [
-      "Take breakfast in the courtyard, then head out to Osu or the coast road. Back at the hotel, the rooftop pool and bar look across the trees of Cantonments. The airport is about ten minutes away by car.",
+      "The property combines a secure residential setting with operational convenience. Kotoka International Airport is approximately ten minutes away, while boardrooms, a shaded courtyard and rooftop amenities support both private meetings and formal programmes.",
     ],
     facts: [
       ["District", "Cantonments"],
@@ -382,9 +382,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Pale limestone, cool shade and late Cairo evenings.",
     summary:
-      "Harbor Cairo’s 120 rooms and suites put you in Garden City, close to the Nile corniche and central Cairo. Come back from the museums and ministries to a pale-stone courtyard, rooftop terrace and late-opening library lounge.",
+      "Harbor Cairo is a 120-room landmark hotel in Garden City, positioned beside the Nile for executive, diplomatic and institutional stays at the centre of Egypt’s capital.",
     editorial: [
-      "Start the day in the courtyard and take your time over breakfast. At sunset, the rooftop terrace is ready for dinner; the library stays open when you would rather return later. Ask the concierge to arrange a car to the museums or Giza.",
+      "Pale-stone architecture, formal boardrooms and a late-opening library lounge create a composed environment for business and high-level engagements. The rooftop terrace and central courtyard extend the hotel’s role beyond accommodation, providing private settings for dinners, receptions and strategic meetings.",
+      "The hotel is within easy reach of the ministries, national museums and Nile institutions. The concierge can coordinate private transport for Giza, diplomatic appointments and cross-city programmes.",
     ],
     facts: [
       ["Rooms", "120 rooms & suites"],
@@ -421,9 +422,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Above the city, looking toward Entoto.",
     summary:
-      "Harbor Addis Ababa has 88 rooms and suites on the Bole diplomatic corridor, with the Entoto ridge on the horizon. It is a practical base for African Union visits, business in the capital and a quieter evening by the garden terrace.",
+      "Harbor Addis Ababa is an 88-room highland hotel on the Bole diplomatic corridor, serving African Union, government and international business delegations in Ethiopia’s capital.",
     editorial: [
-      "At 2,350 metres, evenings can turn cool, so the hearth lounge is a welcome place to settle in. The terrace faces Entoto, and a separate conference floor gives delegations room to meet without taking over the guest spaces.",
+      "The property combines summit-ready meeting facilities with an elevated guest environment overlooking Entoto. A separate conference floor enables formal delegations to operate independently, while the terrace, hearth lounge and in-house coffee programme provide appropriate settings for senior-level hospitality.",
     ],
     facts: [
       ["Rooms", "88 rooms & suites"],
@@ -460,9 +461,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Set on a quiet ridge across the city.",
     summary:
-      "Harbor Kigali is our flagship hotel in Rwanda, with 84 rooms and suites on the Nyarutarama ridge. Stay ten minutes from the Kigali Convention Centre, wake to green valley views and take the road west to our Lake Kivu resort for a few slower days.",
+      "Harbor Kigali is Harbor & Hedge’s flagship Rwanda hotel, with 84 rooms and suites on the Nyarutarama ridge and direct access to Kigali’s convention, diplomatic and commercial districts.",
     editorial: [
-      "The hotel steps down the hillside in low stone terraces, with valley-facing rooms and a pool along the slope. After a day at the convention centre, return for dinner on the terrace. If you have time, continue west to Lake Kivu for a lakeside stay.",
+      "The hotel is purpose-positioned for conferences, regional headquarters and high-level visits. Valley-facing accommodation, a terrace dining programme and a pool integrated into the hillside landscape support an exacting standard of extended corporate and diplomatic stays.",
+      "The Kigali Convention Centre is approximately ten minutes away by road. A coordinated route also connects the capital hotel with Harbor Lake Kivu Resort for meetings and retreats that combine Kigali with the lake region.",
     ],
     facts: [
       ["Rooms", "84 rooms & suites"],
@@ -499,10 +501,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "palace-suite",
     tagline: "110 rooms arranged around ochre walls and olive trees.",
     summary:
-      "Harbor Marrakech is our 110-room flagship in the Palmeraie. Spend the day between the courtyard, pool and hammam, then look toward the Atlas from the upper terrace. The Medina is about twenty minutes away by car.",
+      "Harbor Marrakech is a 110-room flagship hotel in the Palmeraie, bringing destination hospitality, formal event infrastructure and Atlas views to northern Marrakech.",
     editorial: [
-      "Choose a quiet morning in the planted courtyard or head into the Medina. Back at the hotel, the hammam and pool make an easy afternoon, and the restaurants and event salon are there for evenings spent close to home.",
-      "Menara Airport and the Medina are each around twenty minutes away by car, depending on traffic. On clear winter days, the High Atlas comes into view from the upper terraces.",
+      "A central olive court establishes a composed environment for executive retreats, private celebrations and international gatherings. The grand salon, boardroom facilities and multi-venue dining programme support both formal and leisure-led itineraries.",
+      "Menara International Airport and the Medina are approximately twenty minutes away by road. The upper terraces provide clear views toward the High Atlas, reinforcing the hotel’s position as a landmark destination within the Palmeraie.",
     ],
     facts: [
       ["Rooms", "110 rooms & suites"],
@@ -539,9 +541,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Hillside villas dropping straight to the water.",
     summary:
-      "Take a few days by the water at Harbor Lake Kivu Resort. Its 32 villas step down the eastern shore to a private pier, with a pool, hillside paths and boat trips across the bay.",
+      "Harbor Lake Kivu Resort is a 32-villa lakeside destination on Rwanda’s eastern shoreline, combining private waterfront accommodation, outdoor recreation and executive retreat facilities.",
     editorial: [
-      "Mornings begin quietly on the eastern shore. Swim before breakfast, walk the coffee plots above the bay or take the resort launch onto the lake. Kigali is the natural city stop to pair with a few nights here.",
+      "The resort is structured for considered leisure, small leadership retreats and private family programmes. Hillside villas extend toward a private pier, while a lake-edge pool, boat launch and walking routes through the coffee plots provide a range of recreational and wellness options.",
+      "Kigali is the principal city gateway for international arrivals. The resort is also positioned as a complementary stay within a wider Rwanda itinerary that includes Harbor Kigali.",
     ],
     facts: [
       ["Setting", "Eastern shoreline"],
@@ -578,10 +581,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "cape-town",
     tagline: "A landmark stay with room to breathe.",
     summary:
-      "Settle into Harbor Cape Town, a 235-room flagship with gardens, pools and space to slow down between the mountain and the Atlantic.",
+      "Harbor Cape Town is a 235-room landmark hotel in South Africa’s coastal capital, bringing extensive gardens, pool facilities and major event infrastructure to a setting between mountain and Atlantic.",
     editorial: [
-      "The estate gives you room to choose the pace of the day: take a swim, walk the gardens, or find a quiet terrace with Table Mountain in view. When you are ready to head out, the city and coast are both within easy reach.",
-      "Come for a long weekend or make the hotel your base for a longer Cape Town stay. Our concierge can help plan the days around what you want to see.",
+      "Designed for international business travel, extended stays and large-scale hospitality programmes, the estate offers broad meeting and event environments without losing the calm of a landscaped retreat.",
+      "The hotel provides direct access to Cape Town’s commercial districts, vineyards and coastal attractions. The concierge coordinates executive transport, private excursions and regional itineraries.",
     ],
     facts: [
       ["Rooms", "235 rooms & suites"],
@@ -610,10 +613,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Low-rise villas between the palms and the surf.",
     summary:
-      "On the coast at Kokrobite, west of Accra, choose a garden villa for the shade or an oceanfront villa for the Atlantic at your door. Each has its own plunge pool, with the beach grill and open-air spa close by.",
+      "Harbor Atlantic Resort is a 38-villa coastal retreat west of Accra, offering private garden and oceanfront accommodation with integrated wellness, dining and marine facilities.",
     editorial: [
-      "Start the day with a swim, take lunch at the beach grill, then leave the afternoon open. The 38 villas sit among palms along a quiet stretch of coast, so a few days here can feel properly unhurried.",
-      "Bring the family, book two villas together, or come for a long weekend with nothing much to plan.",
+      "The resort is planned for private family stays, small executive retreats and coastal leisure programmes. Every villa includes a private plunge pool, with shared facilities focused around the beach club, spa pavilion and Atlantic-facing pool.",
+      "The Kokrobite setting provides a quieter alternative to central Accra while remaining within easy reach of the city. Airport transfers and charter arrangements can be coordinated through the concierge.",
     ],
     facts: [
       ["Setting", "Direct Atlantic beach"],
@@ -666,10 +669,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Courtyard apartments with hotel-grade upkeep.",
     summary:
-      "Make Casablanca home with a private apartment, a planted courtyard outside and an estate team to take care of the day-to-day details.",
+      "HH Residences Casablanca is a managed residential community offering private apartments, landscaped courtyards and institutional-grade estate services in Casablanca.",
     editorial: [
-      "Come home to a proper kitchen, room to settle in and a deep balcony for a slower morning. The planted courts offer a quieter place to sit, while the estate team looks after the shared spaces and building care.",
-      "It is an easy fit for a longer stay in Casablanca, with secure parking and concierge support close at hand.",
+      "The residences are designed for professionals and families seeking a secure, professionally managed address for medium- to long-term occupancy. Apartment layouts, building maintenance and shared-space management are handled by an integrated on-site team.",
     ],
     facts: [
       ["City", "Casablanca, Morocco"],
@@ -697,10 +699,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "ikoyi",
     tagline: "A five-bedroom home with room to spread out.",
     summary:
-      "Settle into a spacious five-bedroom duplex in Ikoyi, with generous family living areas, shaded terraces and a private garden and pool.",
+      "HH Residences Ikoyi is a private five-bedroom duplex in Lagos’s prime residential district, combining substantial family accommodation with a private garden, pool and dedicated estate support.",
     editorial: [
-      "There is space here for everyone to find their own corner, and enough room to come together at the end of the day. Broad roof overhangs shade the terraces, while the garden and pool make outdoor time part of home.",
-      "An on-site estate team looks after the shared grounds and day-to-day upkeep, so you can spend more time enjoying the house.",
+      "The residence is positioned for senior executives and families requiring a full residential setting in Ikoyi. Broad living rooms, multiple bedrooms and shaded outdoor terraces support both private family life and formal hosting.",
     ],
     facts: [
       ["Location", "Ikoyi, Lagos"],
@@ -729,10 +730,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Quiet streets, proper shade, reliable utilities.",
     summary:
-      "Settle into a townhouse or serviced apartment in Abuja, with space to make your own and an on-site team handling security, utilities and upkeep.",
+      "HH Residences Abuja is a professionally managed residential community offering townhouses and apartments with integrated security, utilities and property-management services.",
     editorial: [
-      "Choose a townhouse for more room to spread out, or a serviced apartment for an easier weekday routine. Shaded streets and shared lawns give the estate room to breathe; reliable power, treated water and 24-hour security are managed on site.",
-      "For residents, that means less time coordinating repairs and services, and more time feeling at home.",
+      "The estate is structured for diplomatic, corporate and family residents requiring dependable infrastructure and responsive on-site management. Townhouse and apartment options accommodate both executive households and long-term leasing requirements.",
     ],
     facts: [
       ["City", "Abuja, Nigeria"],
@@ -761,10 +761,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "tunis",
     tagline: "Courtyard living by the Mediterranean.",
     summary:
-      "Settle into a bright courtyard home in La Marsa, with shaded balconies, landscaped grounds and the Mediterranean close by.",
+      "HH Residences Tunis is a low-rise residential community in La Marsa, combining Mediterranean living with landscaped courtyards and professionally managed common areas.",
     editorial: [
-      "Homes open onto planted courtyards and shaded terraces, with room to sit outside through the warmer months. The low-rise buildings keep the estate feeling residential, while a shared pool and garden paths give neighbours space to spend time outdoors.",
-      "An on-site team looks after the shared grounds and day-to-day property care, so residents can make the most of life in La Marsa.",
+      "The residences are designed for families and long-term professionals seeking privacy, outdoor space and reliable estate management near the Tunisian coast.",
     ],
     facts: [
       ["Location", "La Marsa, Tunis"],
@@ -793,10 +792,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "johannesburg-grounds",
     tagline: "Apartments, family homes and room to breathe.",
     summary:
-      "A residential estate with apartment buildings, spacious family homes, connected streets and generous green space.",
+      "HH Residences Johannesburg is a managed residential estate offering apartments, duplexes and detached family homes within a connected, park-led neighbourhood.",
     editorial: [
-      "Choose an apartment, a terrace duplex or a detached family home, including larger six-bedroom layouts. The mix gives households room to grow while keeping parks, play lawns and shared facilities within an easy walk.",
-      "Tree-lined roads connect the neighbourhood, and an estate team looks after shared grounds, access and day-to-day resident support.",
+      "The estate serves executive households and families seeking a complete residential environment with accessible recreation, managed security and professional property services.",
     ],
     facts: [
       ["Location", "Johannesburg, South Africa"],
@@ -826,10 +824,10 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lagos",
     tagline: "Daylit offices with serious engineering underneath.",
     summary:
-      "Give your team a Lagos address with flexible office floors, cafés and everyday services at street level, and a facilities team on site when work needs to keep moving.",
+      "HH Commercial District is a Grade-A Lagos office environment providing flexible floor plates, structured parking and integrated building systems for corporate and institutional occupiers.",
     editorial: [
-      "Bring your team into bright, adaptable floor plates, with room to plan the space around the way you work. At lunch, cafés and shaded plazas are just downstairs; building support, power and cooling are managed on site so your people can get on with the day.",
-      "Ask the leasing team about available space and arrange a visit to see how a floor could work for your business.",
+      "The district is designed around operational continuity. On-site facilities management, backup power, cooling and water systems support round-the-clock professional activity, while ground-floor cafés, retail and civic space create a complete workplace address.",
+      "Column-free floor plates allow occupiers to configure efficient, scalable work environments. The leasing team can coordinate floor inspections and availability.",
     ],
     facts: [
       ["City", "Lagos, Nigeria"],
@@ -858,10 +856,9 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "harbor-center-kano",
     tagline: "A place to shop, work and meet in Kano.",
     summary:
-      "Harbor Center brings shops, offices and places to eat together in one shaded Kano address, with a landscaped courtyard at its heart.",
+      "Harbor Center Kano is a mixed-use commercial destination integrating retail, offices and hospitality within a professionally managed address in Kano State.",
     editorial: [
-      "Come in for the shops, stay for a coffee, or make the offices your base for the working day. Shaded walkways and a planted courtyard make it comfortable to move between the different parts of the plaza.",
-      "If you are looking for retail or office space, contact our team to ask what is available and arrange a visit.",
+      "The development is planned to serve regional businesses, institutional tenants and everyday retail customers. Shaded pedestrian routes and a landscaped courtyard connect the commercial, office and dining components.",
     ],
     facts: [
       ["Location", "Kano State, Nigeria"],
