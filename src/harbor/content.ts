@@ -116,18 +116,18 @@ export const harborProperties: HarborProperty[] = [
     subtitle: "Capital Gardens",
     place: "Abuja, Nigeria",
     type: "City hotel",
-    heroImage: "abuja-new",
+    heroImage: "abuja-courtyard",
     galleryImage: "lobby",
     secondaryImage: "garden-suite",
     tagline: "Low-rise grounds close to the diplomatic quarter.",
     summary:
-      "Stay close to Abuja’s ministries and diplomatic quarter, with room to slow down when the day is done. Harbor Abuja has 176 rooms and suites, garden grounds, a club lounge and a private event wing.",
+      "Stay close to Abuja’s ministries and diplomatic quarter, with room to slow down when the day is done. Harbor Abuja has 120 rooms and suites, garden grounds, a club lounge and a private event wing.",
     editorial: [
       "Start the morning with breakfast in the club lounge or a walk around the lawn. After meetings, the spa, gym and quiet pool offer an easy change of pace. The separate event entrance keeps receptions apart from the guest arrival.",
       "Nnamdi Azikiwe International Airport is usually about 40 minutes away by car. The concierge can arrange a transfer before you arrive.",
     ],
     facts: [
-      ["Rooms", "176 rooms & suites"],
+      ["Rooms", "120 rooms & suites"],
       ["District", "Maitama edge"],
       ["Events", "Private wing & main lawn"],
       ["Transfers", "Chauffeured airport cars"],
@@ -166,6 +166,44 @@ export const harborProperties: HarborProperty[] = [
     ],
   },
   {
+    id: "enugu",
+    collection: "stay",
+    filter: "city",
+    name: "Harbor Enugu",
+    subtitle: "Ogui Hills",
+    place: "Enugu, Nigeria",
+    type: "Highland city hotel",
+    heroImage: "abuja-new",
+    galleryImage: "abuja-new",
+    secondaryImage: "garden-suite",
+    tagline: "A hillside hotel in the heart of southeastern Nigeria.",
+    summary:
+      "Harbor Enugu has 104 rooms and suites overlooking landscaped grounds, with conference facilities and a garden terrace at the foot of the hills.",
+    editorial: [
+      "Come for meetings in Enugu or a weekend in the hills. The hotel’s terracotta stone wings open onto a landscaped arrival court, and the terrace is a welcome place for dinner after a day in the city.",
+      "A separate events wing provides space for conferences and celebrations. The concierge can arrange a car for visits to the city or a trip to Akanu Ibiam International Airport.",
+    ],
+    facts: [
+      ["Rooms", "104 rooms & suites"],
+      ["Setting", "Enugu hillside gardens"],
+      ["Events", "Conference rooms & reception terrace"],
+      ["Transfers", "Akanu Ibiam Airport by car"],
+    ],
+    highlights: [
+      "Guest rooms overlooking the gardens and hills",
+      "Conference rooms with a separate events entrance",
+      "Outdoor dining terrace and landscaped courtyard",
+      "Pool, fitness room and lounge",
+    ],
+    rooms: [
+      { name: "Hillside King", size: "42 sq m", view: "Garden & hills", description: "A spacious king room with a desk, warm stone finishes and a shaded balcony." },
+      { name: "Enugu Suite", size: "82 sq m", view: "Hillside gardens", description: "A separate sitting room and generous dining area for longer stays or private meetings." },
+    ],
+    dining: [
+      { name: "The Terrace", style: "Eastern Nigerian & grill", description: "Local soups, grilled fish and seasonal produce served beside the garden court." },
+    ],
+  },
+  {
     id: "nairobi",
     collection: "stay",
     filter: "city",
@@ -178,12 +216,12 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "High-altitude light and open garden terraces.",
     summary:
-      "Make Westlands your base for work or a few days in Nairobi. Harbor Nairobi has 168 rooms, garden-facing lounges and an easy route to Karura Forest, the business district and Wilson Airport.",
+      "Make Westlands your base for work or a few days in Nairobi. Harbor Nairobi has 96 rooms and suites, garden-facing lounges and an easy route to Karura Forest, the business district and Wilson Airport.",
     editorial: [
       "Open the doors from the ground-floor lounge and step straight into the garden. Four meeting rooms look over the lawn, and the concierge can arrange a park visit or a transfer to Wilson Airport. Day rooms and luggage storage help with late departures.",
     ],
     facts: [
-      ["Rooms", "168 rooms & suites"],
+      ["Rooms", "96 rooms & suites"],
       ["District", "Westlands"],
       ["Nearby", "Karura Forest & city centre"],
       ["Airport", "Wilson Airport transfers"],
@@ -233,13 +271,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "A bayfront address on the Luanda waterfront.",
     summary:
-      "Harbor Luanda puts 198 rooms and suites beside Luanda Bay, close to the Marginal and the city centre. Swim between meetings, take dinner overlooking the water, or stay in for a weekend by the pool.",
+      "Harbor Luanda puts 140 rooms and suites beside Luanda Bay, close to the Marginal and the city centre. Swim between meetings, take dinner overlooking the water, or stay in for a weekend by the pool.",
     editorial: [
       "The bay is part of the stay here. Many rooms look out to the water, the pool terrace sits just above the promenade, and the lobby opens onto a shaded garden. The Marginal and central business district are a short drive away.",
       "For work trips, the hotel has private meeting rooms and a business lounge. For longer stays, the concierge can arrange airport transfers and help plan time along the waterfront.",
     ],
     facts: [
-      ["Rooms", "198 rooms & suites"],
+      ["Rooms", "140 rooms & suites"],
       ["Setting", "Luanda Bay waterfront"],
       ["Meetings", "Private rooms & business lounge"],
       ["At the hotel", "Pool terrace & bay-view dining"],
@@ -289,14 +327,14 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "suite",
     tagline: "Low-slung, breezy and ten minutes from the airport.",
     summary:
-      "Harbor Accra puts you in Cantonments, about ten minutes from Kotoka International Airport and close to Osu. Its 112 rooms, shaded courtyard and rooftop pool make a comfortable base between city plans.",
+      "Harbor Accra puts you in Cantonments, about ten minutes from Kotoka International Airport and close to Osu. Its 76 rooms and suites, shaded courtyard and rooftop pool make a comfortable base between city plans.",
     editorial: [
       "Take breakfast in the courtyard, then head out to Osu or the coast road. Back at the hotel, the rooftop pool and bar look across the trees of Cantonments. The airport is about ten minutes away by car.",
     ],
     facts: [
       ["District", "Cantonments"],
       ["Airport", "10 minutes to Kotoka"],
-      ["Rooms", "112 rooms & lofts"],
+      ["Rooms", "76 rooms & lofts"],
       ["Rooftop", "Pool & evening bar"],
     ],
     highlights: [
@@ -344,12 +382,12 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Pale limestone, cool shade and late Cairo evenings.",
     summary:
-      "Harbor Cairo’s 156 rooms put you in Garden City, close to the Nile corniche and central Cairo. Come back from the museums and ministries to a pale-stone courtyard, rooftop terrace and late-opening library lounge.",
+      "Harbor Cairo’s 120 rooms and suites put you in Garden City, close to the Nile corniche and central Cairo. Come back from the museums and ministries to a pale-stone courtyard, rooftop terrace and late-opening library lounge.",
     editorial: [
       "Start the day in the courtyard and take your time over breakfast. At sunset, the rooftop terrace is ready for dinner; the library stays open when you would rather return later. Ask the concierge to arrange a car to the museums or Giza.",
     ],
     facts: [
-      ["Rooms", "156 rooms & suites"],
+      ["Rooms", "120 rooms & suites"],
       ["Quarter", "Garden City, near the Nile"],
       ["Dining", "Terrace & late-night lounge"],
       ["Meetings", "Boardrooms & salon"],
@@ -383,12 +421,12 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "lobby",
     tagline: "Above the city, looking toward Entoto.",
     summary:
-      "Harbor Addis Ababa has 126 rooms on the Bole diplomatic corridor, with the Entoto ridge on the horizon. It is a practical base for African Union visits, business in the capital and a quieter evening by the garden terrace.",
+      "Harbor Addis Ababa has 88 rooms and suites on the Bole diplomatic corridor, with the Entoto ridge on the horizon. It is a practical base for African Union visits, business in the capital and a quieter evening by the garden terrace.",
     editorial: [
       "At 2,350 metres, evenings can turn cool, so the hearth lounge is a welcome place to settle in. The terrace faces Entoto, and a separate conference floor gives delegations room to meet without taking over the guest spaces.",
     ],
     facts: [
-      ["Rooms", "126 rooms & suites"],
+      ["Rooms", "88 rooms & suites"],
       ["District", "Bole diplomatic corridor"],
       ["Dining", "Roastery & dining room"],
       ["Events", "Summit-ready floor"],
@@ -422,12 +460,12 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Set on a quiet ridge across the city.",
     summary:
-      "Harbor Kigali is our flagship hotel in Rwanda, with 144 rooms on the Nyarutarama ridge. Stay ten minutes from the Kigali Convention Centre, wake to green valley views and take the road west to our Lake Kivu resort for a few slower days.",
+      "Harbor Kigali is our flagship hotel in Rwanda, with 84 rooms and suites on the Nyarutarama ridge. Stay ten minutes from the Kigali Convention Centre, wake to green valley views and take the road west to our Lake Kivu resort for a few slower days.",
     editorial: [
       "The hotel steps down the hillside in low stone terraces, with valley-facing rooms and a pool along the slope. After a day at the convention centre, return for dinner on the terrace. If you have time, continue west to Lake Kivu for a lakeside stay.",
     ],
     facts: [
-      ["Rooms", "144 rooms & suites"],
+      ["Rooms", "84 rooms & suites"],
       ["Location", "Nyarutarama ridge"],
       ["Convention centre", "10 minutes by car"],
       ["Nearby stay", "Harbor Lake Kivu Resort"],
@@ -459,15 +497,15 @@ export const harborProperties: HarborProperty[] = [
     heroImage: "marrakech",
     galleryImage: "lobby",
     secondaryImage: "palace-suite",
-    tagline: "180 rooms arranged around ochre walls and olive trees.",
+    tagline: "110 rooms arranged around ochre walls and olive trees.",
     summary:
-      "Harbor Marrakech is our 180-room flagship in the Palmeraie. Spend the day between the courtyard, pool and hammam, then look toward the Atlas from the upper terrace. The Medina is about twenty minutes away by car.",
+      "Harbor Marrakech is our 110-room flagship in the Palmeraie. Spend the day between the courtyard, pool and hammam, then look toward the Atlas from the upper terrace. The Medina is about twenty minutes away by car.",
     editorial: [
       "Choose a quiet morning in the planted courtyard or head into the Medina. Back at the hotel, the hammam and pool make an easy afternoon, and the restaurants and event salon are there for evenings spent close to home.",
       "Menara Airport and the Medina are each around twenty minutes away by car, depending on traffic. On clear winter days, the High Atlas comes into view from the upper terraces.",
     ],
     facts: [
-      ["Rooms", "180 rooms & suites"],
+      ["Rooms", "110 rooms & suites"],
       ["Setting", "Atlas foothills"],
       ["Wellness", "Traditional hammam & pool"],
       ["Events", "Courtyard & grand salon"],
@@ -501,13 +539,13 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Hillside villas dropping straight to the water.",
     summary:
-      "Take a few days by the water at Harbor Lake Kivu Resort. Its 64 villas step down the eastern shore to a private pier, with a pool, hillside paths and boat trips across the bay.",
+      "Take a few days by the water at Harbor Lake Kivu Resort. Its 32 villas step down the eastern shore to a private pier, with a pool, hillside paths and boat trips across the bay.",
     editorial: [
       "Mornings begin quietly on the eastern shore. Swim before breakfast, walk the coffee plots above the bay or take the resort launch onto the lake. Kigali is the natural city stop to pair with a few nights here.",
     ],
     facts: [
       ["Setting", "Eastern shoreline"],
-      ["Accommodation", "64 lakeside villas"],
+      ["Accommodation", "32 lakeside villas"],
       ["Water", "Pier, kayaks & boat launch"],
       ["Arrival", "Road or helicopter pad"],
     ],
@@ -564,22 +602,22 @@ export const harborProperties: HarborProperty[] = [
     collection: "resort",
     filter: "resort",
     name: "Harbor Atlantic Resort",
-    subtitle: "West African Coast",
-    place: "West African Coast",
+    subtitle: "Kokrobite",
+    place: "Kokrobite, Ghana",
     type: "Beach resort",
     heroImage: "atlantic-new",
     galleryImage: "atlantic-new",
     secondaryImage: "garden-suite",
     tagline: "Low-rise villas between the palms and the surf.",
     summary:
-      "Choose a garden villa for the shade or an oceanfront villa for the Atlantic at your door. Each has its own plunge pool, with the beach grill and open-air spa close by.",
+      "On the coast at Kokrobite, west of Accra, choose a garden villa for the shade or an oceanfront villa for the Atlantic at your door. Each has its own plunge pool, with the beach grill and open-air spa close by.",
     editorial: [
-      "Start the day with a swim, take lunch at the beach grill, then leave the afternoon open. The 92 villas sit among palms along a quiet stretch of coast, so a few days here can feel properly unhurried.",
+      "Start the day with a swim, take lunch at the beach grill, then leave the afternoon open. The 38 villas sit among palms along a quiet stretch of coast, so a few days here can feel properly unhurried.",
       "Bring the family, book two villas together, or come for a long weekend with nothing much to plan.",
     ],
     facts: [
       ["Setting", "Direct Atlantic beach"],
-      ["Villas", "92 garden & oceanfront villas"],
+      ["Villas", "38 garden & oceanfront villas"],
       ["Dining", "Beach grill & bar"],
       ["Wellness", "Open-air spa pavilion"],
     ],

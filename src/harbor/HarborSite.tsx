@@ -393,6 +393,61 @@ function Investments({ onNav }: { onNav: (to: string) => void }) {
   </div>;
 }
 
+const hotelSpaces: Record<string, string> = {
+  restaurant: "Restaurant", lobby: "Lobby & reception", terrace: "Dining terrace",
+  suite: "Suite lounge", boardroom: "Boardroom", spa: "Spa pool",
+  bar: "Evening bar", ballroom: "Ballroom", corridor: "Guest floor corridor",
+};
+
+const hotelSpaceSelections: Record<string, string[]> = {
+  lagos: ["lobby", "restaurant", "ballroom", "suite", "bar"],
+  abuja: ["boardroom", "lobby", "restaurant", "spa", "corridor"],
+  enugu: ["terrace", "lobby", "ballroom", "suite", "restaurant"],
+  nairobi: ["lobby", "corridor", "boardroom", "restaurant", "spa"],
+  luanda: ["restaurant", "lobby", "terrace", "suite", "boardroom"],
+  accra: ["terrace", "restaurant", "lobby", "bar", "corridor"],
+  cairo: ["spa", "lobby", "suite", "restaurant", "corridor"],
+  "addis-ababa": ["boardroom", "restaurant", "lobby", "suite"],
+  kigali: ["terrace", "suite", "restaurant", "spa", "lobby"],
+  marrakech: ["spa", "restaurant", "terrace", "suite", "bar"],
+  kivu: ["terrace", "spa", "restaurant", "suite"],
+  "cape-town": ["lobby", "suite", "restaurant", "spa", "ballroom"],
+  atlantic: ["terrace", "restaurant", "bar", "spa"],
+};
+
+function getPropertySpaces(property: HarborProperty) {
+  return hotelSpaceSelections[property.id]?.map((key, index) => ({
+    image: `interior-${key}`, label: hotelSpaces[key], feature: index === 0,
+  }));
+}
+
+function PropertySpaces({ property }: { property: HarborProperty }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const spaces = getPropertySpaces(property);
+  useEffect(() => {
+    if (selected !== null && !dialog.current?.open) dialog.current?.showModal();
+  }, [selected]);
+  if (!spaces) return null;
+  return <section className="hh-wrap hh-space-section" aria-label={`${property.name} interiors`}>
+    <div className="hh-space-heading"><h2>Inside the hotel</h2></div>
+    <div className="hh-space-grid">{spaces.map((space, index) =>
+      <button type="button" className={`hh-space-tile${space.feature ? " hh-space-feature" : ""}`} key={space.image} onClick={() => setSelected(index)} aria-label={`View ${space.label}`}>
+        <Img name={space.image} alt={`${property.name} ${space.label.toLowerCase()}`}/><span>{space.label}<ArrowUpRight size={16}/></span>
+      </button>)}</div>
+    <dialog ref={dialog} className="hh-space-dialog" aria-label="Hotel interior image" onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      {selected !== null && <div className="hh-space-viewer">
+        <button className="hh-space-close" type="button" onClick={() => dialog.current?.close()} aria-label="Close image"><X size={22}/></button>
+        <Img name={spaces[selected].image} alt={spaces[selected].label}/>
+        <div className="hh-space-controls"><span>{spaces[selected].label} · {selected + 1} / {spaces.length}</span>
+          <button type="button" onClick={() => setSelected((selected + spaces.length - 1) % spaces.length)} aria-label="Previous image"><ArrowLeft size={20}/></button>
+          <button type="button" onClick={() => setSelected((selected + 1) % spaces.length)} aria-label="Next image"><ArrowRight size={20}/></button>
+        </div>
+      </div>}
+    </dialog>
+  </section>;
+}
+
 function PropertyDetail({
   id,
   onNav,
@@ -423,25 +478,29 @@ function PropertyDetail({
         </div>
       </section>
 
-      <section className="hh-split hh-property-editorial">
+      {!getPropertySpaces(property) && <section className="hh-split hh-property-editorial">
         <div className="hh-split-media"><Img name={property.galleryImage} alt={`${property.name} and its surroundings`} /></div>
         <div className="hh-split-copy"><p className="hh-eyebrow">{property.collection === "live" ? "Life here" : "Your stay"}</p><h2>{property.collection !== "live" ? `Stay in ${property.subtitle}.` : property.filter === "commercial" ? `A place to work in ${property.subtitle}.` : `A home in ${property.place.split(",")[0]}.`}</h2><p>{property.editorial[0]}</p></div>
-      </section>
-
-      <section className="hh-wrap hh-property-details">
+      </section>}
+      <PropertySpaces key={property.id} property={property}/>
+      {!getPropertySpaces(property) && <section className="hh-wrap hh-property-details">
         <div className="hh-property-facts">
           <div><p className="hh-eyebrow">At a glance</p><div className="hh-facts-grid">{property.facts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></div>
           <div><p className="hh-eyebrow">What you’ll find here</p><ul className="hh-highlight-list">{property.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
         </div>
-      </section>
+      </section>}
 
-      {property.rooms?.length ? <section className="hh-wrap hh-property-rooms">
+      {getPropertySpaces(property) && property.rooms?.length ? <section className="hh-wrap hh-property-rooms">
+        <div className="hh-property-section-head"><h2>Rooms &amp; suites</h2>
+          <NavLink className="hh-link" to={`contact?property=${property.id}&category=Stays+%26+Suites`} onNav={onNav}>Contact the property <ArrowUpRight size={15}/></NavLink>
+        </div>
+      </section> : property.rooms?.length ? <section className="hh-wrap hh-property-rooms">
         <div className="hh-property-section-head"><div><p className="hh-eyebrow">Accommodation</p><h2>Choose the room that suits your stay.</h2></div>
           <NavLink className="hh-link" to={`contact?property=${property.id}&category=Stays+%26+Suites`} onNav={onNav}>Ask the property team <ArrowUpRight size={15}/></NavLink></div>
         <div className="hh-room-grid">{property.rooms.map(room => <article className="hh-room-card" key={room.name}><p className="hh-room-meta">{room.size} <span>·</span> {room.view}</p><h3>{room.name}</h3><p>{room.description}</p><NavLink className="hh-link" to={`contact?property=${property.id}&category=Stays+%26+Suites&room=${encodeURIComponent(room.name)}`} onNav={onNav}>Ask about this room <ArrowUpRight size={15}/></NavLink></article>)}</div>
       </section> : null}
 
-      {property.dining?.length ? <section className="hh-wrap hh-property-dining"><div className="hh-property-section-head"><div><p className="hh-eyebrow">Dining</p><h2>When you’d like to eat in.</h2></div></div>
+      {!getPropertySpaces(property) && property.dining?.length ? <section className="hh-wrap hh-property-dining"><div className="hh-property-section-head"><div><p className="hh-eyebrow">Dining</p><h2>When you’d like to eat in.</h2></div></div>
         <div className="hh-dining-grid">{property.dining.map(venue => <article className="hh-dining-card" key={venue.name}><p className="hh-eyebrow">{venue.style}</p><h3>{venue.name}</h3><p>{venue.description}</p></article>)}</div>
       </section> : null}
 
