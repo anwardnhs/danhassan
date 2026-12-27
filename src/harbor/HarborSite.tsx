@@ -393,31 +393,41 @@ function Investments({ onNav }: { onNav: (to: string) => void }) {
   </div>;
 }
 
-const hotelSpaces: Record<string, string> = {
-  restaurant: "Restaurant", lobby: "Lobby & reception", terrace: "Dining terrace",
-  suite: "Suite lounge", boardroom: "Boardroom", spa: "Spa pool",
-  bar: "Evening bar", ballroom: "Ballroom", corridor: "Guest floor corridor",
+const hotelSpaces: Record<string, { image: string; label: string }> = {
+  restaurant: { image: "interior-restaurant", label: "Restaurant" },
+  lobby: { image: "interior-lobby", label: "Lobby & reception" },
+  terrace: { image: "interior-terrace", label: "Dining terrace" },
+  suite: { image: "interior-suite", label: "Suite lounge" },
+  boardroom: { image: "interior-boardroom", label: "Boardroom" },
+  spa: { image: "interior-spa", label: "Spa pool" },
+  bar: { image: "interior-bar", label: "Evening bar" },
+  ballroom: { image: "interior-ballroom", label: "Ballroom" },
+  corridor: { image: "interior-corridor", label: "Guest floor corridor" },
+  classicLobby: { image: "lobby", label: "Lobby lounge" },
+  waterfrontSuite: { image: "suite", label: "Waterfront suite" },
+  gardenRoom: { image: "garden-suite", label: "Garden room" },
+  palaceSuite: { image: "palace-suite", label: "Duplex suite" },
 };
 
 const hotelSpaceSelections: Record<string, string[]> = {
-  lagos: ["lobby", "restaurant", "ballroom", "suite", "bar"],
-  abuja: ["boardroom", "lobby", "restaurant", "spa", "corridor"],
-  enugu: ["terrace", "lobby", "ballroom", "suite", "restaurant"],
-  nairobi: ["lobby", "corridor", "boardroom", "restaurant", "spa"],
-  luanda: ["restaurant", "lobby", "terrace", "suite", "boardroom"],
-  accra: ["terrace", "restaurant", "lobby", "bar", "corridor"],
-  cairo: ["spa", "lobby", "suite", "restaurant", "corridor"],
-  "addis-ababa": ["boardroom", "restaurant", "lobby", "suite"],
-  kigali: ["terrace", "suite", "restaurant", "spa", "lobby"],
-  marrakech: ["spa", "restaurant", "terrace", "suite", "bar"],
-  kivu: ["terrace", "spa", "restaurant", "suite"],
-  "cape-town": ["lobby", "suite", "restaurant", "spa", "ballroom"],
-  atlantic: ["terrace", "restaurant", "bar", "spa"],
+  lagos: ["palaceSuite", "restaurant", "ballroom", "classicLobby", "bar"],
+  abuja: ["boardroom", "classicLobby", "gardenRoom", "spa", "corridor"],
+  enugu: ["terrace", "gardenRoom", "ballroom", "classicLobby", "restaurant"],
+  nairobi: ["gardenRoom", "corridor", "boardroom", "restaurant", "classicLobby"],
+  luanda: ["waterfrontSuite", "lobby", "terrace", "restaurant", "boardroom"],
+  accra: ["classicLobby", "terrace", "gardenRoom", "bar", "restaurant"],
+  cairo: ["spa", "palaceSuite", "lobby", "restaurant", "corridor"],
+  "addis-ababa": ["boardroom", "restaurant", "classicLobby", "gardenRoom"],
+  kigali: ["gardenRoom", "terrace", "waterfrontSuite", "spa", "lobby"],
+  marrakech: ["spa", "restaurant", "terrace", "palaceSuite", "bar"],
+  kivu: ["gardenRoom", "terrace", "spa", "restaurant"],
+  "cape-town": ["lobby", "waterfrontSuite", "restaurant", "spa", "ballroom"],
+  atlantic: ["terrace", "gardenRoom", "bar", "restaurant"],
 };
 
 function getPropertySpaces(property: HarborProperty) {
   return hotelSpaceSelections[property.id]?.map((key, index) => ({
-    image: `interior-${key}`, label: hotelSpaces[key], feature: index === 0,
+    ...hotelSpaces[key], feature: index === 0,
   }));
 }
 
