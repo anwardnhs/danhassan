@@ -296,7 +296,7 @@ function Home({ onNav }: { onNav: (to: string) => void }) {
             <div className="hh-story-copy">
               <p className="hh-eyebrow hh-eyebrow-light">HH Residences</p>
               <h2 id="hh-residence-title">More room to settle in.</h2>
-              <p>Explore homes in Abuja and Casablanca, with estate teams on hand for the things you would rather not manage yourself.</p>
+              <p>Explore homes in Abuja, Casablanca, Tunis and Johannesburg, with local estate teams looking after shared spaces and day-to-day support.</p>
               <NavLink className="hh-btn hh-btn-light" to="live" onNav={onNav}>Find a home <ArrowUpRight size={16} /></NavLink>
             </div>
           </div>
@@ -348,14 +348,18 @@ function Live({ onNav }: { onNav: (to: string) => void }) {
   const visible = liveProperties.filter(p => filter === "All" || (filter === "Residential" ? p.filter === "residential" : p.filter === "commercial"));
   return <div className="hh-wrap hh-editorial-page">
     <section className="hh-editorial-intro"><div><h1>Homes &amp; <em>offices.</em></h1></div>
-      <p>Looking for a home or a place to work? Browse our Abuja and Casablanca residences and Lagos offices, then arrange a visit with the local team.</p></section>
+      <p>Looking for a home or a place to work? Explore residences in Abuja, Casablanca, Tunis and Johannesburg, or Lagos offices, then arrange a visit with the local team.</p></section>
     <div className="hh-filter-pills hh-live-filters">{["All","Residential","Commercial"].map(label=><button key={label} type="button" aria-pressed={filter===label} onClick={()=>setFilter(label)}>{label}</button>)}</div>
     <div className="hh-property-rows">{visible.map((p,i) =>
       <article className="hh-property-row" key={p.id}>
         <NavLink to={"property/"+p.id} onNav={onNav} className="hh-row-image"><Img name={p.heroImage} alt={p.name}/></NavLink>
-        <div><p className="hh-eyebrow">0{i+1} · {p.place}</p><h2>{p.name}</h2><p>{p.summary}</p><SavePropertyButton property={p}/>
-          <NavLink className="hh-link" to={"property/"+p.id} onNav={onNav}>View property <ArrowUpRight size={15}/></NavLink>
-          <NavLink className="hh-link" to={`contact?property=${p.id}&category=Viewing+request`} onNav={onNav}>Schedule a viewing <ArrowUpRight size={15}/></NavLink></div>
+        <div><p className="hh-eyebrow">0{i+1} · {p.place}</p><h2>{p.name}</h2><p>{p.summary}</p>
+          <div className="hh-property-row-actions">
+            <SavePropertyButton property={p} className="hh-row-save" />
+            <NavLink className="hh-row-action-link" to={"property/"+p.id} onNav={onNav}>View property <ArrowUpRight size={15}/></NavLink>
+            <NavLink className="hh-row-action-link hh-row-action-primary" to={`contact?property=${p.id}&category=Viewing+request`} onNav={onNav}>Schedule a viewing <ArrowUpRight size={15}/></NavLink>
+          </div>
+        </div>
       </article>)}</div>
     <SavedShortlist onNav={onNav}/>
   </div>;
@@ -383,7 +387,7 @@ function Investments({ onNav }: { onNav: (to: string) => void }) {
       <Img name="commercial-new" alt="HH Commercial District offices" priority/>
     </section>
     <section className="hh-wrap hh-invest-areas"><h2>What the portfolio holds</h2>
-      <div>{[["Hotels & resorts","Places to stay, from city hotels to the shores of Lake Kivu and the Atlantic.","stay"],["Workspaces","Lagos offices with flexible floors, everyday services and on-site facilities support.","property/commercial"],["Homes","Residential communities in Abuja and Casablanca, looked after by local teams.","property/residences"]].map(([title,copy,route],i) =>
+      <div>{[["Hotels & resorts","Places to stay, from city hotels to the shores of Lake Kivu and the Atlantic.","stay"],["Workspaces","Lagos offices with flexible floors, everyday services and on-site facilities support.","property/commercial"],["Homes","Residential communities in Abuja, Casablanca, Tunis and Johannesburg, cared for by local teams.","property/residences"]].map(([title,copy,route],i) =>
         <article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p><NavLink className="hh-link" to={route} onNav={onNav}>See the properties <ArrowUpRight size={15}/></NavLink></article>)}</div>
     </section>
   </div>;
@@ -420,7 +424,7 @@ function PropertyDetail({
       </section>
 
       <section className="hh-split hh-property-editorial">
-        <div className="hh-split-media"><Img name={property.galleryImage} alt={`${property.name} interiors`} /></div>
+        <div className="hh-split-media"><Img name={property.galleryImage} alt={`${property.name} and its surroundings`} /></div>
         <div className="hh-split-copy"><p className="hh-eyebrow">{property.collection === "live" ? "Life here" : "Your stay"}</p><h2>{property.collection !== "live" ? `Stay in ${property.subtitle}.` : property.filter === "commercial" ? `A place to work in ${property.subtitle}.` : `A home in ${property.place.split(",")[0]}.`}</h2><p>{property.editorial[0]}</p></div>
       </section>
 
@@ -699,6 +703,7 @@ export default function HarborSite() {
   const [rawPath, rawSearch = ""] = loc.split("?");
   const cleanPath = rawPath.replace(/^\/harbor\/?/, "").replace(/\/$/, "");
   const [section, detail] = cleanPath.split("/");
+  const hasImageHero = section === "stay" || section === "developments" || section === "about" || section === "property";
 
   useEffect(() => {
     const onPop = () => setLoc(window.location.pathname + window.location.search);
@@ -813,7 +818,7 @@ export default function HarborSite() {
   else if (section === "faq" || section === "terms" || section === "privacy") content = <InformationPage page={section} />;
 
   return (
-    <div className={`harbor-site ${!section ? "hh-home" : "hh-inner"}`}>
+    <div className={`harbor-site ${!section ? "hh-home" : "hh-inner"} ${hasImageHero ? "hh-image-hero-page" : ""}`}>
       <header className={`hh-header ${scrolled ? "hh-header-scrolled" : ""}`}>
         <div className="hh-wrap">
           <Brand />

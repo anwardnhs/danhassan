@@ -21,7 +21,7 @@ const sectors = [
   { id: 'engineering', title: 'Infrastructure & engineering', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Engineering, procurement, and construction for the systems that move our economies forward.' },
   { id: 'property', title: 'Real estate & property', image: propertyImage, description: 'Places built for what comes next.', detail: 'Commercial, residential, and logistics developments designed to create enduring value.' },
   { id: rimHolding.id, title: rimHolding.sector, image: rimImage, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
-  { id: 'blacksand', title: 'Integrated energy', image: blacksandImage, description: 'Energy across the value chain.', detail: 'Blacksand Plc operates across exploration, refining, gas and international energy trading.' },
+  { id: 'blacksand', title: 'Energy', image: blacksandImage, description: 'Energy for markets near and far.', detail: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.' },
   { id: 'lombard', title: 'Financial services', image: lombardImage, description: 'Capital for the real economy.', detail: 'Our investments in banking, capital markets, asset management and insurance help connect African enterprise with long-term capital.' },
   { id: 'commons', title: 'Technology & digital services', image: commonsImage, description: 'Backing the digital economy.', detail: 'Commons supports institutions with cloud infrastructure, enterprise software and data services across African markets.' },
 ];

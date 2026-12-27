@@ -1538,3 +1538,39 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Image-led interior pages use the same over-hero header as the homepage. */
+.hh-inner.hh-image-hero-page .hh-header {
+  margin-bottom: -84px;
+  background: linear-gradient(180deg, rgba(45, 34, 28, .78), rgba(45, 34, 28, .12));
+  color: var(--hh-white);
+  border-bottom-color: transparent;
+}
+.hh-inner.hh-image-hero-page .hh-header .hh-brand-crest { color: var(--hh-bronze-light); }
+.hh-inner.hh-image-hero-page .hh-header:not(.hh-header-scrolled) .hh-nav a:hover,
+.hh-inner.hh-image-hero-page .hh-header:not(.hh-header-scrolled) .hh-nav a[aria-current="page"] { border-bottom-color: var(--hh-bronze-light); }
+.hh-inner.hh-image-hero-page .hh-header.hh-header-scrolled {
+  margin-bottom: -84px;
+  background: var(--hh-paper);
+  color: var(--hh-deep);
+  border-bottom-color: var(--hh-line);
+}
+.hh-inner.hh-image-hero-page .hh-header.hh-header-scrolled .hh-brand-crest { color: var(--hh-bronze); }
+@media (max-width: 600px) {
+  .hh-inner.hh-image-hero-page .hh-header,
+  .hh-inner.hh-image-hero-page .hh-header.hh-header-scrolled { margin-bottom: -72px; }
+}
+
+.hh-property-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
+.hh-property-row-actions .hh-save-toggle { position: static; flex: 0 0 42px; width: 42px; height: 42px; margin: 0 4px 0 0; border-color: var(--hh-camel); color: var(--hh-coffee); background: transparent; backdrop-filter: none; }
+.hh-property-row-actions .hh-save-toggle.is-saved { color: var(--hh-coffee); background: var(--hh-paper); }
+.hh-row-action-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--hh-camel); color: var(--hh-ink); font-size: 11px; font-weight: 600; letter-spacing: .09em; line-height: 1.3; text-transform: uppercase; }
+.hh-row-action-link svg { flex: 0 0 auto; }
+.hh-row-action-link:hover { background: var(--hh-paper); }
+.hh-row-action-primary { background: var(--hh-forest); border-color: var(--hh-forest); color: var(--hh-white); }
+.hh-row-action-primary:hover { background: var(--hh-coffee); border-color: var(--hh-coffee); }
+@media (max-width: 600px) {
+  .hh-property-row-actions { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
+  .hh-property-row-actions .hh-save-toggle { grid-row: 1 / span 2; align-self: start; }
+  .hh-row-action-link { width: 100%; }
+}
