@@ -407,6 +407,11 @@ const hotelSpaces: Record<string, { image: string; label: string }> = {
   waterfrontSuite: { image: "suite", label: "Waterfront suite" },
   gardenRoom: { image: "garden-suite", label: "Garden room" },
   palaceSuite: { image: "palace-suite", label: "Duplex suite" },
+  resortSpa: { image: "resort-spa", label: "Open-air spa" },
+  resortBeachDining: { image: "resort-beach-dining", label: "Beachfront dining" },
+  resortOceanSuite: { image: "resort-ocean-suite", label: "Oceanfront villa" },
+  resortLakeLounge: { image: "resort-lake-lounge", label: "Lakeside villa lounge" },
+  resortLakeLobby: { image: "resort-lake-lobby", label: "Lake Kivu arrival lounge" },
 };
 
 const hotelSpaceSelections: Record<string, string[]> = {
@@ -420,9 +425,9 @@ const hotelSpaceSelections: Record<string, string[]> = {
   "addis-ababa": ["boardroom", "restaurant", "classicLobby", "gardenRoom"],
   kigali: ["gardenRoom", "terrace", "waterfrontSuite", "spa", "lobby"],
   marrakech: ["spa", "restaurant", "terrace", "palaceSuite", "bar"],
-  kivu: ["gardenRoom", "terrace", "spa", "restaurant"],
+  kivu: ["resortLakeLounge", "resortLakeLobby", "resortSpa", "gardenRoom", "restaurant"],
   "cape-town": ["lobby", "waterfrontSuite", "restaurant", "spa", "ballroom"],
-  atlantic: ["terrace", "gardenRoom", "bar", "restaurant"],
+  atlantic: ["resortBeachDining", "resortOceanSuite", "resortSpa", "terrace", "bar"],
 };
 
 function getPropertySpaces(property: HarborProperty) {
@@ -440,7 +445,7 @@ function PropertySpaces({ property }: { property: HarborProperty }) {
   }, [selected]);
   if (!spaces) return null;
   return <section className="hh-wrap hh-space-section" aria-label={`${property.name} interiors`}>
-    <div className="hh-space-heading"><h2>Inside the hotel</h2></div>
+    <div className="hh-space-heading"><h2>{property.collection === "resort" ? "Inside the resort" : "Inside the hotel"}</h2></div>
     <div className="hh-space-grid">{spaces.map((space, index) =>
       <button type="button" className={`hh-space-tile${space.feature ? " hh-space-feature" : ""}`} key={space.image} onClick={() => setSelected(index)} aria-label={`View ${space.label}`}>
         <Img name={space.image} alt={`${property.name} ${space.label.toLowerCase()}`}/><span>{space.label}<ArrowUpRight size={16}/></span>
