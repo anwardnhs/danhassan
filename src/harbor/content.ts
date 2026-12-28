@@ -604,7 +604,7 @@ export const harborProperties: HarborProperty[] = [
     id: "atlantic",
     collection: "resort",
     filter: "resort",
-    name: "Harbor Atlantic Resort",
+    name: "Harbor Kokrobite Resort",
     subtitle: "Kokrobite",
     place: "Kokrobite, Ghana",
     type: "Beach resort",
@@ -613,7 +613,7 @@ export const harborProperties: HarborProperty[] = [
     secondaryImage: "garden-suite",
     tagline: "Low-rise villas between the palms and the surf.",
     summary:
-      "Harbor Atlantic Resort is a 38-villa coastal retreat west of Accra, offering private garden and oceanfront accommodation with integrated wellness, dining and marine facilities.",
+      "Harbor Kokrobite Resort is a 38-villa coastal retreat west of Accra, offering private garden and oceanfront accommodation with integrated wellness, dining and marine facilities.",
     editorial: [
       "The resort is planned for private family stays, small executive retreats and coastal leisure programmes. Every villa includes a private plunge pool, with shared facilities focused around the beach club, spa pavilion and Atlantic-facing pool.",
       "The Kokrobite setting provides a quieter alternative to central Accra while remaining within easy reach of the city. Airport transfers and charter arrangements can be coordinated through the concierge.",

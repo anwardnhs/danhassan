@@ -670,10 +670,9 @@ function PropertyDetail({
   const property = harborProperties.find((p) => p.id === id);
   if (!property) return <NotFound onNav={onNav} />;
   const galleryItems = getPropertyGallery(property);
-  const propertySet = property.collection === "resort"
-    ? harborProperties.filter((p) => p.collection === "resort")
-    : property.collection === "stay"
-      ? stayProperties.filter((p) => p.collection === "stay")
+  const propertySet =
+    property.collection === "stay" || property.collection === "resort"
+      ? stayProperties
       : liveProperties;
   const propertyIndex = propertySet.findIndex((p) => p.id === property.id);
   const previousProperty = propertySet[(propertyIndex - 1 + propertySet.length) % propertySet.length];
