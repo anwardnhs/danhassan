@@ -1614,8 +1614,8 @@
 .hh-row-action-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--hh-camel); color: var(--hh-ink); font-size: 11px; font-weight: 600; letter-spacing: .09em; line-height: 1.3; text-transform: uppercase; }
 .hh-row-action-link svg { flex: 0 0 auto; }
 .hh-row-action-link:hover { background: var(--hh-paper); }
-.hh-row-action-primary { background: var(--hh-forest); border-color: var(--hh-forest); color: var(--hh-white); }
-.hh-row-action-primary:hover { background: var(--hh-coffee); border-color: var(--hh-coffee); }
+.harbor-site .hh-row-action-primary { background: var(--hh-forest); border-color: var(--hh-forest); color: #f4e8dc; }
+.harbor-site .hh-row-action-primary:hover { background: var(--hh-coffee); border-color: var(--hh-coffee); color: #f4e8dc; }
 @media (max-width: 600px) {
   .hh-property-row-actions { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
   .hh-property-row-actions .hh-save-toggle { grid-row: 1 / span 2; align-self: start; }

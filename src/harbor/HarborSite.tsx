@@ -15,10 +15,14 @@ import "./harbor.css";
 
 const base = "/harbor";
 const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base);
+const danhassanUrl =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? `${window.location.origin}/portfolio#property`
+    : "https://danhassan.vercel.app/portfolio#property";
 
 const navItems = [
   ["stay", "Stay"],
-  ["live", "Live"],
+  ["live", "Live & Work"],
   ["developments", "Develop"],
   ["investments", "Invest"],
 ];
@@ -914,7 +918,7 @@ function Contact({ search }: { search: string }) {
             <p className="hh-eyebrow" style={{ marginBottom: 8 }}>
               Parent group
             </p>
-            <a className="hh-link" href="/portfolio#property">
+            <a className="hh-link" href={danhassanUrl}>
               Danhassan &amp; Co. <ArrowUpRight size={14} />
             </a>
           </div>
@@ -1057,7 +1061,7 @@ export default function HarborSite() {
     const titles: Record<string, string> = {
       "": "Harbor & Hedge — Hotels, Residences & Estates",
       stay: "Stay | Harbor & Hedge",
-      live: "Live | Harbor & Hedge",
+      live: "Live & Work | Harbor & Hedge",
       developments: "Developments | Harbor & Hedge",
       investments: "Investments | Harbor & Hedge",
       about: "The Group | Harbor & Hedge",
@@ -1212,7 +1216,7 @@ export default function HarborSite() {
             <nav aria-label="Company" className="hh-footer-col"><p className="hh-footer-title">Company</p>
               <NavLink to="about" onNav={navigate}>About the group</NavLink>
               <NavLink to="leadership" onNav={navigate}>Leadership</NavLink>
-              <a href="/portfolio#property">Danhassan &amp; Co. <ArrowUpRight size={13}/></a>
+              <a href={danhassanUrl}>Danhassan &amp; Co. <ArrowUpRight size={13}/></a>
             </nav>
             <div className="hh-footer-col"><p className="hh-footer-title">Concierge</p>
               <p>The Harbor Palace<br/>Lagos, Nigeria</p>

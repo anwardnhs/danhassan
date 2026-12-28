@@ -722,7 +722,7 @@ export const harborProperties: HarborProperty[] = [
     id: "residences",
     collection: "live",
     filter: "residential",
-    name: "HH Residences",
+    name: "HH Residences Abuja",
     subtitle: "Private Living",
     place: "Abuja, Nigeria",
     type: "Residential community",
