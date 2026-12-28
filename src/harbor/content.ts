@@ -681,7 +681,8 @@ export const harborProperties: HarborProperty[] = [
     ],
     highlights: [
       "Deep shaded balconies on every residence",
-      "Secure underground parking and concierge",
+      "Secure underground parking",
+      "Dedicated concierge",
       "Landscaped courtyard walking paths",
       "Long-term professional building care",
     ],

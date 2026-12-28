@@ -1621,3 +1621,444 @@
   .hh-property-row-actions .hh-save-toggle { grid-row: 1 / span 2; align-self: start; }
   .hh-row-action-link { width: 100%; }
 }
+
+/* Full-screen exterior & interior gallery with pan/zoom */
+.hh-detail-cover .hh-detail-cover-inner {
+  display: block;
+  text-align: center;
+  padding-inline: clamp(72px, 9vw, 130px);
+}
+.hh-hero-gallery-btn {
+  position: absolute;
+  right: clamp(20px, 4vw, 64px);
+  bottom: clamp(18px, 3vw, 32px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(17, 34, 28, 0.58);
+  backdrop-filter: blur(10px);
+  color: var(--hh-white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hh-hero-gallery-btn:hover {
+  background: var(--hh-white);
+  border-color: var(--hh-white);
+  color: var(--hh-deep);
+}
+@media (max-width: 760px) {
+  .hh-detail-cover .hh-detail-cover-inner {
+    padding-inline: 58px;
+    padding-bottom: 58px;
+  }
+  .hh-hero-gallery-btn {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 18px;
+    white-space: nowrap;
+  }
+}
+.hh-gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hh-space-section {
+  padding-top: clamp(56px, 6vw, 92px);
+  scroll-margin-top: 120px;
+}
+.hh-gallery-dialog {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100svh;
+  max-height: 100svh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: "Inter", "Poppins", system-ui, -apple-system, sans-serif;
+}
+.hh-gallery-dialog::backdrop {
+  background: #000000;
+}
+.hh-gallery-viewer {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.hh-gallery-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hh-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hh-gallery-caption small {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.hh-gallery-caption strong {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hh-gallery-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hh-gallery-tools button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #ffffff;
+}
+.hh-gallery-tools button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.hh-gallery-tools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hh-gallery-tools .hh-gallery-close {
+  border-color: rgba(255, 255, 255, 0.5);
+  margin-left: 6px;
+}
+.hh-zoom-readout {
+  font-size: 12px;
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+.hh-gallery-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 72px;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+}
+.hh-gallery-stage.is-zoomed {
+  cursor: grab;
+}
+.hh-gallery-stage.is-zoomed:active {
+  cursor: grabbing;
+}
+.hh-gallery-stage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 170px);
+  object-fit: contain;
+  transition: transform 0.16s ease-out;
+}
+.hh-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+}
+.hh-gallery-nav:hover {
+  background: #ffffff;
+  color: #000000;
+}
+.hh-gallery-prev { left: 16px; }
+.hh-gallery-next { right: 16px; }
+.hh-gallery-hint {
+  display: none;
+}
+.hh-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 16px;
+  overflow-x: auto;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hh-gallery-thumbs button {
+  flex: 0 0 72px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: transparent;
+  opacity: 0.5;
+  overflow: hidden;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.hh-gallery-thumbs button.active,
+.hh-gallery-thumbs button:hover {
+  opacity: 1;
+  border-color: #ffffff;
+}
+.hh-gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .hh-gallery-topbar { padding: 12px 14px; }
+  .hh-gallery-stage { padding: 12px 12px 34px; }
+  .hh-gallery-nav { width: 38px; height: 38px; }
+  .hh-gallery-prev { left: 8px; }
+  .hh-gallery-next { right: 8px; }
+  .hh-gallery-thumbs { justify-content: flex-start; padding: 10px 14px 14px; }
+}
+
+/* ── Requested UI/layout refinements ── */
+
+/* 1. Consistent borderless header across all pages */
+.hh-header,
+.hh-home .hh-header,
+.hh-home .hh-header.hh-header-scrolled,
+.hh-inner .hh-header,
+.hh-inner.hh-image-hero-page .hh-header,
+.hh-inner.hh-image-hero-page .hh-header.hh-header-scrolled {
+  border-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+/* 2. Footer: 4 equal link columns beside brand + compact bottom bar preferences */
+.hh-footer-main {
+  display: grid !important;
+  grid-template-columns: minmax(220px, 1.35fr) repeat(4, minmax(0, 1fr)) !important;
+  gap: 32px !important;
+  align-items: start;
+}
+.hh-footer-bottom {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+}
+.hh-footer-bottom .hh-guest-preferences {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.hh-footer-bottom .hh-guest-preferences label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hh-footer-bottom .hh-guest-preferences select {
+  font-size: 12px;
+  padding: 5px 8px;
+  min-width: 0;
+}
+@media (max-width: 1080px) {
+  .hh-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  .hh-footer-main {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 3. Developments accordion: thin plus/minus instead of browser ▼ marker */
+.hh-process-steps summary {
+  list-style: none;
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+.hh-process-steps summary::-webkit-details-marker {
+  display: none;
+}
+.hh-process-steps summary::marker {
+  content: "";
+}
+.hh-process-steps summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--hh-bronze);
+}
+.hh-process-steps details[open] summary::after {
+  content: "−";
+}
+
+/* 4. About page copy measure, balance & paragraph spacing */
+.hh-group-story h2 {
+  text-wrap: balance;
+}
+.hh-about-story-copy p:not(.hh-eyebrow) {
+  font-size: clamp(18px, 1.3vw, 20px) !important;
+  max-width: 60ch !important;
+  line-height: 1.65 !important;
+}
+.hh-about-story-copy p + p {
+  margin-top: 16px;
+}
+
+/* 5. Featured CEO portrait & top-aligned copy */
+.hh-ceo-profile {
+  align-items: start !important;
+}
+.hh-ceo-photo {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.hh-ceo-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.hh-ceo-summary {
+  max-width: 52ch;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--hh-muted);
+  margin: 14px 0 22px;
+}
+
+/* 6. Unified clickable leadership & board cards */
+.hh-executive-group h3 {
+  font-size: clamp(30px, 2.8vw, 40px) !important;
+  margin-bottom: 24px;
+}
+.hh-executive-grid,
+.hh-board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px 32px !important;
+}
+.hh-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hh-line);
+  padding: 22px 0 10px;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.hh-person-card:hover {
+  border-top-color: var(--hh-bronze);
+}
+.hh-person-card h4,
+.hh-person-card h3 {
+  font-size: clamp(21px, 1.8vw, 26px) !important;
+  line-height: 1.25;
+  margin: 8px 0 14px;
+  overflow-wrap: break-word;
+}
+.hh-person-card .hh-bio-link,
+.hh-ceo-text .hh-bio-link {
+  font-size: 12px !important;
+  letter-spacing: 0.14em;
+}
+@media (max-width: 960px) {
+  .hh-executive-grid,
+  .hh-board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  .hh-executive-grid,
+  .hh-board-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 7. Services carousel: 5 columns only on very wide screens, horizontal scroll otherwise */
+.hh-services-carousel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hh-bronze) transparent;
+}
+.hh-services-carousel::-webkit-scrollbar {
+  height: 5px;
+}
+.hh-services-carousel::-webkit-scrollbar-thumb {
+  background: var(--hh-bronze);
+  border-radius: 999px;
+}
+@media (min-width: 1480px) {
+  .hh-services-carousel {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    overflow: visible !important;
+  }
+}
+
+/* 8. "At a glance" readability, alignment, and feature dividers */
+.hh-property-facts {
+  align-items: start !important;
+}
+.hh-facts-grid span {
+  font-size: 12.5px !important;
+  color: #5f462c !important;
+}
+.hh-highlight-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.hh-highlight-list li {
+  border-top: 1px solid var(--hh-line);
+  padding-block: 12px;
+  margin: 0;
+}
+.hh-highlight-list li:last-child {
+  border-bottom: 1px solid var(--hh-line);
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Mail, MapPin, Menu, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Images, Mail, MapPin, Menu, Pause, Play, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
   developmentStages,
   harborBoard,
@@ -216,15 +216,15 @@ function PropertyHero({ onNav }: { onNav: (to: string) => void }) {
 }
 
 const services = [
-  { title: "Hotels & resorts", image: "lobby", label: "Hospitality", route: "stay", action: "Explore hotels",
+  { title: "Hotels & resorts", image: "abuja-new", label: "Hospitality", route: "stay", action: "Explore hotels",
     copy: "Choose a city base for work or a few nights away, or take the slower route to the coast and lake." },
   { title: "Residential properties", image: "estate-new", label: "Residential", route: "live", action: "Explore properties",
     copy: "Find a home in Abuja or Casablanca, with an on-site team to look after the shared spaces and everyday details." },
-  { title: "Commercial real estate", image: "commercial-new", label: "Workspaces", route: "property/commercial", action: "View commercial district",
+  { title: "Commercial real estate", image: "commercial-new", label: "Workspaces", route: "property/commercial", action: "Explore commercial",
     copy: "Bring your business to bright, flexible offices with cafés, shaded plazas and building support close by." },
-  { title: "Land & development", image: "estate-new", label: "Development", route: "developments", action: "Explore development",
+  { title: "Land & development", image: "development", label: "Development", route: "developments", action: "Explore developments",
     copy: "We choose sites for the lives and businesses they can support, then take each project from first plans to opening day." },
-  { title: "Real estate investment", image: "palace-estate", label: "Investment", route: "investments", action: "Explore the REIT",
+  { title: "Real estate investment", image: "mixed-use", label: "Investment", route: "investments", action: "Explore the REIT",
     copy: "See the hotels, homes and workspaces behind Harbor & Hedge’s long-term property portfolio." }
 ];
 
@@ -446,30 +446,216 @@ function getPropertySpaces(property: HarborProperty) {
   }));
 }
 
-function PropertySpaces({ property }: { property: HarborProperty }) {
-  const [selected, setSelected] = useState<number | null>(null);
+type GalleryItem = {
+  image: string;
+  label: string;
+  category: "Exterior" | "Interior";
+  feature?: boolean;
+};
+
+function getPropertyGallery(property: HarborProperty): GalleryItem[] {
+  const seen = new Set<string>();
+  const items: GalleryItem[] = [];
+  const push = (image: string, label: string, category: "Exterior" | "Interior") => {
+    if (!image || seen.has(image)) return;
+    seen.add(image);
+    items.push({ image, label, category });
+  };
+  push(property.heroImage, property.id === "lagos" ? "From the lagoon" : "Aerial view", "Exterior");
+  push(property.galleryImage, property.collection === "live" ? "Grounds & architecture" : "Arrival & grounds", "Exterior");
+  const spaces = hotelSpaceSelections[property.id]?.map((key) => hotelSpaces[key]) || [];
+  spaces.forEach((space) => {
+    if (space) push(space.image, space.label, "Interior");
+  });
+  if (!spaces.length && property.secondaryImage) {
+    push(property.secondaryImage, "Interior view", "Interior");
+  }
+  return items.map((item, index) => ({ ...item, feature: index === 0 }));
+}
+
+function PropertyGalleryDialog({
+  property,
+  items,
+  selected,
+  onSelect,
+  onClose,
+}: {
+  property: HarborProperty;
+  items: GalleryItem[];
+  selected: number | null;
+  onSelect: (index: number) => void;
+  onClose: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const spaces = getPropertySpaces(property);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{ active: boolean; x: number; y: number; ox: number; oy: number }>({
+    active: false,
+    x: 0,
+    y: 0,
+    ox: 0,
+    oy: 0,
+  });
+
   useEffect(() => {
-    if (selected !== null && !dialog.current?.open) dialog.current?.showModal();
+    if (selected !== null) {
+      if (!dialog.current?.open) dialog.current?.showModal();
+    } else if (dialog.current?.open) {
+      dialog.current.close();
+    }
   }, [selected]);
-  if (!spaces) return null;
-  return <section className="hh-wrap hh-space-section" aria-label={`${property.name} interiors`}>
-    <div className="hh-space-heading"><h2>{property.collection === "resort" ? "Inside the resort" : "Inside the hotel"}</h2></div>
-    <div className="hh-space-grid">{spaces.map((space, index) =>
-      <button type="button" className={`hh-space-tile${space.feature ? " hh-space-feature" : ""}`} key={space.image} onClick={() => setSelected(index)} aria-label={`View ${space.label}`}>
+
+  useEffect(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, [selected]);
+
+  const clampZoom = (next: number) => {
+    const clamped = Math.min(2.6, Math.max(1, Number(next.toFixed(2))));
+    if (clamped === 1) setPan({ x: 0, y: 0 });
+    return clamped;
+  };
+
+  const step = (delta: number) => {
+    if (selected === null) return;
+    onSelect((selected + delta + items.length) % items.length);
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (zoom <= 1) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragRef.current = { active: true, x: event.clientX, y: event.clientY, ox: pan.x, oy: pan.y };
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const limit = (zoom - 1) * 320;
+    const nx = Math.max(-limit, Math.min(limit, dragRef.current.ox + (event.clientX - dragRef.current.x)));
+    const ny = Math.max(-limit, Math.min(limit, dragRef.current.oy + (event.clientY - dragRef.current.y)));
+    setPan({ x: nx, y: ny });
+  };
+
+  const onPointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  const active = selected !== null ? items[selected] : null;
+
+  return (
+    <dialog
+      ref={dialog}
+      className="hh-space-dialog hh-gallery-dialog"
+      aria-label={`${property.name} photo viewer`}
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+        if (event.key === "+" || event.key === "=") { event.preventDefault(); setZoom((z) => clampZoom(z + 0.4)); }
+        if (event.key === "-") { event.preventDefault(); setZoom((z) => clampZoom(z - 0.4)); }
+        if (event.key === "0") { event.preventDefault(); setZoom(1); setPan({ x: 0, y: 0 }); }
+      }}
+    >
+      {active && selected !== null && (
+        <div className="hh-gallery-viewer">
+          <div className="hh-gallery-topbar">
+            <div className="hh-gallery-caption">
+              <small>{active.category} · {selected + 1} / {items.length}</small>
+              <strong>{property.name} - {active.label}</strong>
+            </div>
+            <div className="hh-gallery-tools">
+              <button type="button" onClick={() => setZoom((z) => clampZoom(z - 0.4))} disabled={zoom <= 1} aria-label="Zoom out"><ZoomOut size={18} /></button>
+              <span className="hh-zoom-readout">{Math.round(zoom * 100)}%</span>
+              <button type="button" onClick={() => setZoom((z) => clampZoom(z + 0.4))} disabled={zoom >= 2.6} aria-label="Zoom in"><ZoomIn size={18} /></button>
+              {zoom > 1 && <button type="button" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }} aria-label="Reset view"><RotateCcw size={17} /></button>}
+              <button type="button" className="hh-gallery-close" onClick={onClose} aria-label="Close gallery"><X size={21} /></button>
+            </div>
+          </div>
+
+          <div
+            className={`hh-gallery-stage${zoom > 1 ? " is-zoomed" : ""}`}
+            onDoubleClick={() => setZoom((z) => (z > 1 ? clampZoom(1) : clampZoom(2)))}
+            onWheel={(event) => {
+              if (!event.ctrlKey && Math.abs(event.deltaY) < 4) return;
+              event.preventDefault();
+              setZoom((z) => clampZoom(z + (event.deltaY < 0 ? 0.2 : -0.2)));
+            }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+          >
+            <img
+              src={harborMedia.src(active.image)}
+              srcSet={harborMedia.srcSet(active.image)}
+              sizes="100vw"
+              alt={`${property.name} ${active.label.toLowerCase()}`}
+              draggable={false}
+              style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+            />
+            {items.length > 1 && <>
+              <button type="button" className="hh-gallery-nav hh-gallery-prev" onClick={() => step(-1)} aria-label="Previous image"><ArrowLeft size={22} /></button>
+              <button type="button" className="hh-gallery-nav hh-gallery-next" onClick={() => step(1)} aria-label="Next image"><ArrowRight size={22} /></button>
+            </>}
+            <p className="hh-gallery-hint">{zoom > 1 ? "Drag to look around · Double-click to reset" : "Double-click or use + to zoom and look around"}</p>
+          </div>
+
+          {items.length > 1 && (
+            <div className="hh-gallery-thumbs" role="group" aria-label="Select photo">
+              {items.map((item, index) => (
+                <button
+                  key={`${item.image}-${index}`}
+                  type="button"
+                  className={index === selected ? "active" : ""}
+                  aria-current={index === selected ? "true" : undefined}
+                  aria-label={`View ${item.label}`}
+                  onClick={() => onSelect(index)}
+                >
+                  <img src={harborMedia.src(item.image)} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+function PropertySpaces({
+  property,
+  items,
+  onOpen,
+}: {
+  property: HarborProperty;
+  items: GalleryItem[];
+  onOpen: (index: number) => void;
+}) {
+  const [filter, setFilter] = useState<"All" | "Exterior" | "Interior">("All");
+  const hasBoth = items.some((item) => item.category === "Exterior") && items.some((item) => item.category === "Interior");
+  const visible = items
+    .map((item, originalIndex) => ({ ...item, originalIndex }))
+    .filter((item) => filter === "All" || item.category === filter);
+
+  return <section className="hh-wrap hh-space-section" aria-label={`${property.name} gallery`}>
+    <div className="hh-space-heading hh-gallery-heading">
+      <div>
+        <h2>{property.collection === "resort" ? "The resort & its interiors" : property.collection === "live" ? "The property & its interiors" : "The hotel & its interiors"}</h2>
+      </div>
+      {hasBoth && (
+        <div className="hh-filter-pills" role="group" aria-label="Filter photos">
+          {(["All", "Exterior", "Interior"] as const).map((cat) => (
+            <button key={cat} type="button" aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>
+          ))}
+        </div>
+      )}
+    </div>
+    <div className="hh-space-grid">{visible.map((space, index) =>
+      <button type="button" className={`hh-space-tile${index === 0 ? " hh-space-feature" : ""}`} key={`${space.image}-${space.originalIndex}`} onClick={() => onOpen(space.originalIndex)} aria-label={`Inspect ${space.label} full screen`}>
         <Img name={space.image} alt={`${property.name} ${space.label.toLowerCase()}`}/><span>{space.label}<ArrowUpRight size={16}/></span>
       </button>)}</div>
-    <dialog ref={dialog} className="hh-space-dialog" aria-label="Hotel interior image" onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      {selected !== null && <div className="hh-space-viewer">
-        <button className="hh-space-close" type="button" onClick={() => dialog.current?.close()} aria-label="Close image"><X size={22}/></button>
-        <Img name={spaces[selected].image} alt={spaces[selected].label}/>
-        <div className="hh-space-controls"><span>{spaces[selected].label} · {selected + 1} / {spaces.length}</span>
-          <button type="button" onClick={() => setSelected((selected + spaces.length - 1) % spaces.length)} aria-label="Previous image"><ArrowLeft size={20}/></button>
-          <button type="button" onClick={() => setSelected((selected + 1) % spaces.length)} aria-label="Next image"><ArrowRight size={20}/></button>
-        </div>
-      </div>}
-    </dialog>
   </section>;
 }
 
@@ -480,8 +666,10 @@ function PropertyDetail({
   id: string;
   onNav: (to: string) => void;
 }) {
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const property = harborProperties.find((p) => p.id === id);
   if (!property) return <NotFound onNav={onNav} />;
+  const galleryItems = getPropertyGallery(property);
   const propertySet = property.collection === "resort"
     ? harborProperties.filter((p) => p.collection === "resort")
     : property.collection === "stay"
@@ -506,9 +694,14 @@ function PropertyDetail({
           <NavLink className="hh-detail-nav hh-detail-nav-prev" aria-label={`Previous property: ${previousProperty.name}`} title={`Previous: ${previousProperty.name}`} to={`property/${previousProperty.id}`} onNav={onNav}><ArrowLeft size={26} strokeWidth={1.7}/><span>{previousProperty.name}</span></NavLink>
           <NavLink className="hh-detail-nav hh-detail-nav-next" aria-label={`Next property: ${nextProperty.name}`} title={`Next: ${nextProperty.name}`} to={`property/${nextProperty.id}`} onNav={onNav}><span>{nextProperty.name}</span><ArrowRight size={26} strokeWidth={1.7}/></NavLink>
         </>}
-        <div className="hh-wrap">
-          <p className="hh-eyebrow hh-eyebrow-light">{property.place}</p><h1>{property.name}</h1>
+        <div className="hh-wrap hh-detail-cover-inner">
+          <p className="hh-eyebrow hh-eyebrow-light">{property.place}</p>
+          <h1>{property.name}</h1>
         </div>
+        <button type="button" className="hh-hero-gallery-btn" onClick={() => setGalleryIndex(0)} aria-label={`View all ${galleryItems.length} photos of ${property.name}`}>
+          <Images size={15} aria-hidden="true" />
+          <span>View gallery ({galleryItems.length})</span>
+        </button>
       </section>
       <section className="hh-wrap hh-detail-overview">
         <div><p className="hh-eyebrow">{property.type}</p><h2>{property.subtitle}</h2>
@@ -525,7 +718,14 @@ function PropertyDetail({
         <div className="hh-split-media"><Img name={property.galleryImage} alt={`${property.name} and its surroundings`} /></div>
         <div className="hh-split-copy"><p className="hh-eyebrow">{property.collection === "live" ? "Life here" : "Your stay"}</p><h2>{property.collection !== "live" ? `Stay in ${property.subtitle}.` : property.filter === "commercial" ? `A place to work in ${property.subtitle}.` : `A home in ${property.place.split(",")[0]}.`}</h2><p>{property.editorial[0]}</p></div>
       </section>}
-      <PropertySpaces key={property.id} property={property}/>
+      <PropertySpaces key={property.id} property={property} items={galleryItems} onOpen={setGalleryIndex} />
+      <PropertyGalleryDialog
+        property={property}
+        items={galleryItems}
+        selected={galleryIndex}
+        onSelect={setGalleryIndex}
+        onClose={() => setGalleryIndex(null)}
+      />
       {!getPropertySpaces(property) && <section className="hh-wrap hh-property-details">
         <div className="hh-property-facts">
           <div><p className="hh-eyebrow">At a glance</p><div className="hh-facts-grid">{property.facts.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></div>
@@ -567,7 +767,8 @@ function About({ onNav }: { onNav: (to: string) => void }) {
       </section>
       <section className="hh-wrap hh-group-story">
         <div><p className="hh-eyebrow">A Danhassan &amp; Co. company</p><h2>From first plans<br/>to the welcome at the door.</h2></div>
-        <div><p>Harbor &amp; Hedge Properties Limited is one of Africa’s largest hospitality and real estate companies. Formed from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations across the continent. Its businesses include Harbor Hotels &amp; Resorts, HH Residences, HH Commercial and HH Properties. Harbor &amp; Hedge REIT is the company’s investment platform for selected income-producing assets.</p>
+        <div className="hh-about-story-copy"><p>Harbor &amp; Hedge Properties Limited is a hospitality and real estate company operating across Africa. Formed from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations.</p>
+          <p>Its businesses include Harbor Hotels &amp; Resorts, HH Residences, HH Commercial and HH Properties. Harbor &amp; Hedge REIT is the company’s investment platform for selected income-producing assets.</p>
           <NavLink className="hh-link" to="leadership" onNav={onNav}>Meet the people behind it <ArrowUpRight size={15} /></NavLink>
         </div>
       </section>
@@ -596,22 +797,23 @@ function Leadership() {
       {activeTab === "executive" ? <section id="hh-panel-executive" role="tabpanel" aria-labelledby="hh-tab-executive" className="hh-executive-panel">
         <section className="hh-ceo-profile">
           <div className="hh-ceo-photo"><img src={harborMedia.folakePortrait} alt="Arc. Folake Williams" /></div>
-          <div><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
+          <div className="hh-ceo-text"><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
             <p className="hh-role">Managing Director &amp; CEO</p>
+            <p className="hh-ceo-summary">Leads development, investment, hospitality operations, residential communities and commercial real estate across Harbor &amp; Hedge’s African portfolio.</p>
             <button className="hh-link hh-bio-link" type="button" onClick={() => {
               const folake = harborBoard.find(member => member.name === "Arc. Folake Williams");
               if (folake) setBioPerson(folake);
-            }}>Read full bio <ArrowUpRight size={16}/></button>
+            }}>Read full bio <ArrowUpRight size={14}/></button>
           </div>
         </section>
         <section className="hh-executive-team">
-          {harborExecutiveGroups.map(group => <section className="hh-executive-group" key={group.title}><h3>{group.title}</h3><div className={`hh-executive-grid hh-executive-grid--${group.members.length === 4 ? "four" : "three"}`}>{group.members.map(member => <article key={member.name}><p className="hh-eyebrow">{member.role}</p><h4>{member.name}</h4><button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson(member)}>Read bio <ArrowUpRight size={16}/></button></article>)}</div></section>)}
+          {harborExecutiveGroups.map(group => <section className="hh-executive-group" key={group.title}><h3>{group.title}</h3><div className={`hh-executive-grid hh-executive-grid--${group.members.length === 4 ? "four" : "three"}`}>{group.members.map(member => <button type="button" className="hh-person-card" key={member.name} onClick={() => setBioPerson(member)}><span className="hh-eyebrow">{member.role}</span><h4>{member.name}</h4><span className="hh-link hh-bio-link">Read bio <ArrowUpRight size={13}/></span></button>)}</div></section>)}
         </section>
       </section> : <section id="hh-panel-board" role="tabpanel" aria-labelledby="hh-tab-board" className="hh-board-section">
-        <div className="hh-board-grid">{harborBoard.map(member => <article className="hh-board-card" key={member.name}>
-          <p className="hh-eyebrow">{member.role}</p><h3>{member.name}</h3>
-          <button className="hh-link hh-bio-link" type="button" onClick={() => setBioPerson(member)}>Read bio <ArrowUpRight size={16}/></button>
-        </article>)}</div>
+        <div className="hh-board-grid">{harborBoard.map(member => <button type="button" className="hh-person-card hh-board-card" key={member.name} onClick={() => setBioPerson(member)}>
+          <span className="hh-eyebrow">{member.role}</span><h3>{member.name}</h3>
+          <span className="hh-link hh-bio-link">Read bio <ArrowUpRight size={13}/></span>
+        </button>)}</div>
       </section>}
       {bioPerson && <BiographyDialog person={bioPerson} onClose={() => setBioPerson(null)} />}
     </div>
@@ -999,7 +1201,6 @@ export default function HarborSite() {
       <footer className="hh-footer hh-footer-new">
         <div className="hh-wrap">
           <NewsletterSignup />
-          <GuestPreferences />
           <div className="hh-footer-main">
             <div className="hh-footer-identity"><Brand /><p>Hotels, homes and places to work.</p>
               <NavLink className="hh-footer-contact" to="contact" onNav={navigate}>Contact &amp; enquiries <ArrowUpRight size={16}/></NavLink>
@@ -1025,7 +1226,9 @@ export default function HarborSite() {
               <NavLink to="privacy" onNav={navigate}>Privacy notice</NavLink>
             </nav>
           </div>
-          <div className="hh-footer-bottom"><p>© {new Date().getFullYear()} Harbor &amp; Hedge Properties Limited</p>
+          <div className="hh-footer-bottom">
+            <p>© {new Date().getFullYear()} Harbor &amp; Hedge Properties Limited</p>
+            <GuestPreferences />
             <button type="button" onClick={() => window.scrollTo({top: 0, behavior: "smooth"})}>Back to top ↑</button>
           </div>
         </div>
