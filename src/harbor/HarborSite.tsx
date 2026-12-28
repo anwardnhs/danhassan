@@ -1059,7 +1059,7 @@ export default function HarborSite() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      "": "Harbor & Hedge — Hotels, Residences & Estates",
+      "": "Harbor & Hedge | Hotels, Residences & Estates",
       stay: "Stay | Harbor & Hedge",
       live: "Live & Work | Harbor & Hedge",
       developments: "Developments | Harbor & Hedge",

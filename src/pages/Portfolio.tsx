@@ -10,12 +10,12 @@ import lombardImage from '../images/lombard-sector-portfolio.svg';
 import commonsImage from '../images/commons-sector-portfolio.svg';
 
 const businesses = [
-  { id: 'power', sector: 'Power & energy', name: 'South Atlantic Energy Plc', image: damImage, alt: 'South Atlantic Energy logo on navy', headline: 'Powering what comes next.', copy: 'We develop and operate generation facilities across hydroelectric, thermal, and renewable energy. Reliable supply supports the homes, businesses, and industries driving regional growth.', domain: null },
-  { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', domain: 'ironwoodeng.com' },
-  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage commercial, industrial, and residential property. Our focus is on sustainable communities, productive business hubs, and long-term value for the people who use them.', domain: null },
+  { id: 'power', sector: 'Power', name: 'South Atlantic Energy Plc', image: damImage, alt: 'South Atlantic Energy logo on navy', headline: 'Powering what comes next.', copy: 'South Atlantic Energy develops and operates generation, transmission and distribution infrastructure, including hydroelectric, thermal and renewable power facilities across West Africa.', domain: null },
+  { id: 'engineering', sector: 'Infrastructure & engineering', name: 'Ironwood Engineering Limited', image: engineeringImage, alt: 'Ironwood Engineering logo on ivory', headline: 'Connecting people. Enabling industry.', copy: 'Engineering, procurement, and construction for critical infrastructure. From high-voltage transmission to roads, bridges, and industrial facilities, we build for reliability and regional connectivity.', domain: null },
+  { id: 'property', sector: 'Real estate & property', name: 'Harbor & Hedge Properties', image: propertyImage, alt: 'Harbor & Hedge Properties logo on sage', headline: 'Places with a future.', copy: 'We develop and manage hotels, residences, commercial property and logistics facilities. Harbor & Hedge creates sustainable destinations for guests, residents and businesses.', domain: null },
   { ...rimHolding, image: rimImage, alt: 'RIM Holdings logo on pale blue', domain: null },
-  { id: 'blacksand', sector: 'Energy', name: 'Blacksand Plc', image: blacksandImage, alt: 'Blacksand wordmark', headline: 'Energy for markets near and far.', copy: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.', domain: 'blacksand.vercel.app' },
-  { id: 'lombard', sector: 'Financial services', name: 'Lombard HoldCo Plc', image: lombardImage, alt: 'Lombard HoldCo Plc wordmark', headline: 'Our investments in financial services.', copy: 'We invest in financial institutions that connect businesses and households to capital, risk protection and long-term savings. Through our interest in Lombard HoldCo Plc, we participate in a diversified banking, capital markets, asset management and insurance franchise.', domain: 'lombardholdco.vercel.app' },
+  { id: 'blacksand', sector: 'Oil & gas', name: 'Blacksand Plc', image: blacksandImage, alt: 'Blacksand wordmark', headline: 'Energy for markets near and far.', copy: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.', domain: 'blacksand.vercel.app' },
+  { id: 'lombard', sector: 'Financial services', name: 'Lombard HoldCo Plc', image: lombardImage, alt: 'Lombard HoldCo Plc wordmark', headline: 'Capital for businesses and households.', copy: 'We invest in financial institutions that connect businesses and households to capital, risk protection and long-term savings. Through our interest in Lombard HoldCo Plc, we participate in a diversified banking, capital markets, asset management and insurance franchise.', domain: 'lombardholdco.vercel.app' },
   { id: 'commons', sector: 'Technology & digital services', name: 'Commons Plc', image: commonsImage, alt: 'Commons wordmark', headline: 'Infrastructure for the digital economy.', copy: 'Cloud platforms, data services and enterprise software help institutions manage increasingly complex operations. Our investment in Commons supports the development of these capabilities across African markets.', domain: 'foundry-se.vercel.app' },
 ];
 
@@ -38,6 +38,8 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
               <p>{business.copy}</p>
               {business.id === 'power' ? (
                 <a className="action-link" href="https://saenergy.vercel.app">Visit South Atlantic Energy <ArrowUpRight size={19} /></a>
+              ) : business.id === 'engineering' ? (
+                <a className="action-link" href="https://www.ironwoodeng.com" target="_blank" rel="noopener noreferrer">Visit Ironwood Engineering <ExternalLink size={19} /></a>
               ) : business.id === 'property' ? (
                 <a className="action-link" href="https://harborhedge.vercel.app">Visit Harbor & Hedge <ArrowUpRight size={19} /></a>
               ) : business.id === 'blacksand' ? (
@@ -48,11 +50,11 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
                 <a className="action-link" href="https://foundry-se.vercel.app" target="_blank" rel="noopener noreferrer">Visit Commons <ExternalLink size={19} /></a>
               ) : business.domain ? (
                 <a className="action-link" href={`https://www.${business.domain}`} target="_blank" rel="noopener noreferrer">
-                  Visit {business.domain}<ExternalLink size={19} />
+                  Visit {business.name}<ExternalLink size={19} />
                 </a>
               ) : (
                 <a className="action-link" href="/rim">
-                  Visit rimholdco.com <ArrowUpRight size={19} />
+                  Visit RIM Holdings <ArrowUpRight size={19} />
                 </a>
               )}
             </div>

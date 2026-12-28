@@ -17,11 +17,11 @@ import tradingImage from '../images/trading.jpg';
 import retailImage from '../images/rim-retail.jpg';
 
 const sectors = [
-  { id: 'power', title: 'Power & energy', image: energyImage, description: 'Reliable power. Lasting progress.', detail: 'Thermal and renewable generation supporting homes, industry, and opportunity across West Africa.' },
+  { id: 'power', title: 'Power', image: energyImage, description: 'Reliable power. Lasting progress.', detail: 'Generation, transmission and distribution infrastructure supporting homes, industry and opportunity across West Africa.' },
   { id: 'engineering', title: 'Infrastructure & engineering', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Engineering, procurement, and construction for the systems that move our economies forward.' },
-  { id: 'property', title: 'Real estate & property', image: propertyImage, description: 'Places built for what comes next.', detail: 'Commercial, residential, and logistics developments designed to create enduring value.' },
+  { id: 'property', title: 'Real estate & property', image: propertyImage, description: 'Hotels, homes and workspaces.', detail: 'Harbor & Hedge develops and manages hotels, residences, commercial property and logistics hubs designed to create enduring value.' },
   { id: rimHolding.id, title: rimHolding.sector, image: rimImage, description: rimHolding.headline, detail: 'Shipping, port services, and inland freight connecting producers and businesses to the markets they serve.' },
-  { id: 'blacksand', title: 'Energy', image: blacksandImage, description: 'Energy for markets near and far.', detail: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.' },
+  { id: 'blacksand', title: 'Oil & gas', image: blacksandImage, description: 'Energy for markets near and far.', detail: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.' },
   { id: 'lombard', title: 'Financial services', image: lombardImage, description: 'Capital for the real economy.', detail: 'Our investments in banking, capital markets, asset management and insurance help connect African enterprise with long-term capital.' },
   { id: 'commons', title: 'Technology & digital services', image: commonsImage, description: 'Backing the digital economy.', detail: 'Commons supports institutions with cloud infrastructure, enterprise software and data services across African markets.' },
 ];
@@ -36,7 +36,7 @@ export default function Home({ onNavigate }: CorporatePageProps) {
   const sector = sectors[activeSector];
   return <div className="home-page">
     <section className="home-hero">
-      <img className="hero-photograph" src={heroImage} alt="A city skyline and harbour in warm sunrise light, with mountains beyond" fetchPriority="high" />
+      <img className="hero-photograph" src={heroImage} alt="A city skyline and harbour in warm sunrise light, with mountains beyond" />
       <div className="hero-shade" />
       <div className="site-container hero-content">
 

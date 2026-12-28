@@ -194,7 +194,6 @@ function Home() {
           className="sae-hero-media"
           src={saeMedia.gridHero}
           alt="High-voltage electricity transmission towers aligned across a dusk horizon"
-          fetchPriority="high"
         />
         <div className="sae-hero-scrim" />
         <svg className="sae-hero-grid-motion" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

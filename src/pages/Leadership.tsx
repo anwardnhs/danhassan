@@ -47,7 +47,7 @@ export default function Leadership({ onNavigate }: CorporatePageProps) {
     <section className="people-opening site-container"><h1>Experience that leads.<br /><em>People who build.</em></h1><p>Meet the people guiding our businesses, shaping our decisions, and building lasting value across the group.</p></section>
     <section id="group-ceo" className="ceo-section">
       <div className="site-container ceo-feature">
-        <div className="ceo-portrait"><img src={ceo.image} alt={ceo.name} fetchPriority="high" /></div>
+        <div className="ceo-portrait"><img src={ceo.image} alt={ceo.name} /></div>
         <div className="ceo-copy">
           <p className="ceo-eyebrow">Group leadership</p>
           <h2>{ceo.name}</h2>

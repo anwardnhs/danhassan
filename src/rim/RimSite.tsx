@@ -190,7 +190,6 @@ function Home() {
         <img
           src={heroImage}
           alt="A container ship crossing deep blue water, seen from above"
-          fetchPriority="high"
         />
         <div className="rim-hero-wash" />
         <div className="rim-wrap rim-hero-content">

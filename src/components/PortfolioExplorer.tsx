@@ -18,6 +18,7 @@ export default function PortfolioExplorer({ onNavigate }: CorporatePageProps) {
         <button aria-pressed={metric === 'income'} onClick={() => setMetric('income')}>Net income</button>
         <button aria-pressed={metric === 'revenue'} onClick={() => setMetric('revenue')}>Revenue</button>
       </div>
+      {metric === 'revenue' && <p className="explorer-revenue-note">Revenue reflects consolidated businesses only.</p>}
       <div className="explorer-chart">
         <div className="explorer-total"><span>Group {metric} estimate</span><strong>{money(total)}</strong></div>
         <div className="explorer-split">
@@ -31,13 +32,13 @@ export default function PortfolioExplorer({ onNavigate }: CorporatePageProps) {
         <div className="explorer-list" role="group" aria-label="Select a holding">
           {portfolioHoldings.map((holding, i) => <button key={holding.id} aria-pressed={selected === i} onClick={() => setSelected(i)}>
             <span className="explorer-dot" style={{ background: colours[i] }} /><span>{holding.name}</span>
-            <strong>{total ? (holding[metric] / total * 100).toFixed(1) : '0'}%</strong>
+            <strong>{metric === 'revenue' && holding.revenue === 0 ? 'Not consolidated' : `${total ? (holding[metric] / total * 100).toFixed(1) : '0'}%`}</strong>
           </button>)}
         </div>
         <div className="explorer-detail" aria-live="polite">
           <p className="explorer-kicker">Holding details</p><h3>{active.name}</h3><p>{active.description}</p>
           <dl><div><dt>Ownership</dt><dd>{active.ownership}</dd></div><div><dt>Structure</dt><dd>{active.listing}</dd></div>
-            <div><dt>{metric === 'income' ? 'Net income contribution' : 'Consolidated revenue'}</dt><dd>{money(active[metric])}</dd></div></dl>
+            <div><dt>{metric === 'income' ? 'Net income contribution' : 'Consolidated revenue'}</dt><dd>{metric === 'revenue' && active.revenue === 0 ? 'Not consolidated' : money(active[metric])}</dd></div></dl>
           <PageLink page={`portfolio#${active.id}`} onNavigate={onNavigate}>View business</PageLink>
         </div>
       </div>
