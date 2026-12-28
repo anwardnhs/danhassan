@@ -1944,15 +1944,21 @@
   margin-top: 16px;
 }
 
-/* 5. Featured CEO portrait & top-aligned copy */
+/* 5. Featured CEO circular spotlight */
 .hh-ceo-profile {
-  align-items: start !important;
+  display: grid !important;
+  grid-template-columns: 168px minmax(0, 1fr) !important;
+  gap: 32px !important;
+  align-items: center !important;
+  padding-block: 36px !important;
 }
 .hh-ceo-photo {
-  width: 320px;
+  width: 168px !important;
+  height: 168px !important;
   max-width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
 }
 .hh-ceo-photo img {
   width: 100%;
@@ -1960,12 +1966,38 @@
   object-fit: cover;
   object-position: top;
 }
-.hh-ceo-summary {
-  max-width: 52ch;
-  font-size: 16.5px;
-  line-height: 1.65;
-  color: var(--hh-muted);
-  margin: 14px 0 22px;
+.hh-ceo-text h2 {
+  margin: 6px 0 6px;
+}
+.hh-ceo-text .hh-role {
+  margin-bottom: 14px;
+}
+@media (max-width: 560px) {
+  .hh-ceo-profile {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    text-align: left;
+  }
+  .hh-ceo-photo {
+    width: 132px !important;
+    height: 132px !important;
+  }
+}
+
+/* Bio modal typography & readability */
+.hh-bio-dialog h2,
+#hh-bio-name {
+  font-family: var(--hh-serif) !important;
+  font-size: clamp(28px, 3vw, 34px) !important;
+  font-weight: 400 !important;
+  line-height: 1.18 !important;
+  color: var(--hh-deep) !important;
+  margin: 10px 0 18px !important;
+}
+.hh-bio-dialog > p:last-child {
+  color: #24211e !important;
+  font-size: 16px !important;
+  line-height: 1.72 !important;
 }
 
 /* 6. Unified clickable leadership & board cards */

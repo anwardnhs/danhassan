@@ -968,7 +968,7 @@ export const harborExecutiveGroups = [
     title: "Business leaders",
     members: [
       { name: "Efe Osemwota", role: "CEO, Harbor Hotels & Resorts", bio: "Efe built his career in hotel operations, leading openings and property teams across West and East Africa. He now runs Harbor’s hotel portfolio, from preparing a new property for its first guests to keeping service, rooms and facilities on track every day." },
-      { name: "Amara Okafor", role: "CEO, HH Properties", bio: "Amara came up through residential development and community management, leading home handovers and resident services across several estates. As CEO of HH Properties, she oversees the real estate businesses, including HH Residences and HH Commercial, from development and leasing through to the management of occupied homes and workplaces." },
+      { name: "Amara Okafor", role: "CEO, HH Properties", bio: "Amara came up through residential development and community management, leading home handovers and resident services across several estates. As CEO of HH Properties, she oversees the group's residential business, including HH Residences, from development and leasing through to the management of occupied homes." },
       { name: "Sani Bello", role: "CEO, HH Commercial", bio: "Sani spent a decade in commercial leasing and tenant delivery, working with businesses choosing office and retail space and staying close through fit-out and opening. At Harbor, he leads leasing and the building services that help tenants get on with work." },
     ],
   },

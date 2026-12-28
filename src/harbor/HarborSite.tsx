@@ -798,7 +798,6 @@ function Leadership() {
           <div className="hh-ceo-photo"><img src={harborMedia.folakePortrait} alt="Arc. Folake Williams" /></div>
           <div className="hh-ceo-text"><p className="hh-eyebrow">Executive leadership</p><h2>Arc. Folake Williams</h2>
             <p className="hh-role">Managing Director &amp; CEO</p>
-            <p className="hh-ceo-summary">Leads development, investment, hospitality operations, residential communities and commercial real estate across Harbor &amp; Hedge’s African portfolio.</p>
             <button className="hh-link hh-bio-link" type="button" onClick={() => {
               const folake = harborBoard.find(member => member.name === "Arc. Folake Williams");
               if (folake) setBioPerson(folake);
