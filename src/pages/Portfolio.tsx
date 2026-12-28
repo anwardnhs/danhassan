@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
 import { NextChapter, type CorporatePageProps } from '../components/CorporateLayout';
 import damImage from '../images/sae-sector-portfolio.svg';
 import engineeringImage from '../images/ironwood-sector-portfolio.svg';
@@ -20,10 +21,27 @@ const businesses = [
 ];
 
 export default function Portfolio({ onNavigate }: CorporatePageProps) {
+  const [activeFilter, setActiveFilter] = useState('all');
+  const filters = [
+    ['all', 'All investments'],
+    ['energy', 'Energy'],
+    ['power', 'Power'],
+    ['engineering', 'Infrastructure'],
+    ['property', 'Hotels & property'],
+    ['rim', 'Shipping & retail'],
+    ['blacksand', 'Oil & gas'],
+    ['lombard', 'Financial services'],
+    ['commons', 'Technology'],
+  ];
+  const visibleBusinesses = businesses.map((business, index) => ({ business, index }))
+    .filter(({ business }) => activeFilter === 'all' || business.id === activeFilter || (activeFilter === 'energy' && ['power', 'blacksand'].includes(business.id)));
   return <div className="redesign portfolio-redesign">
     <section className="portfolio-opening site-container"><div><h1>Our investments.<br /><em>One shared ambition.</em></h1><p>We invest in the businesses that power economies, connect markets and support the institutions Africa relies on.</p><a className="portfolio-explore" href="#businesses">Explore our investments <ArrowDown size={19} /></a></div></section>
+    <nav className="portfolio-filters site-container" aria-label="Filter investments">
+      {filters.map(([id, label]) => <button key={id} type="button" aria-pressed={activeFilter === id} onClick={() => setActiveFilter(id)}>{label}</button>)}
+    </nav>
     <div id="businesses" className="businesses-list site-container">
-      {businesses.map((business, index) => (
+      {visibleBusinesses.map(({ business, index }) => (
         <section className="business-feature" id={business.id} key={business.id} aria-labelledby={`${business.id}-heading`}>
           <div className="business-feature-heading">
             <span>0{index + 1}</span>

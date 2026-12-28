@@ -88,6 +88,11 @@
 .portfolio-total > span { font-size: 18px; color: var(--body); display: block; margin: 8px 0 28px; }
 .portfolio-total a { display: inline-flex; align-items: center; gap: 22px; font-size: 16px; }
 .business-feature { padding-block: 64px; border-bottom: 1px solid var(--line); }
+.portfolio-filters { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; padding-block: 14px; overflow-x: auto; background: rgba(250,249,246,.96); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.portfolio-filters button { flex: 0 0 auto; min-height: 42px; padding: 0 17px; border: 1px solid #d7ddd8; border-radius: 999px; background: transparent; color: var(--body); font: inherit; font-size: 14px; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
+.portfolio-filters button:hover { border-color: var(--green); color: var(--green); }
+.portfolio-filters button[aria-pressed="true"] { border-color: #183d32; background: #183d32; color: #fff; }
+.portfolio-filters button:focus-visible { outline: 2px solid #39775e; outline-offset: 3px; }
 .business-feature:last-child { border: 0; }
 .business-feature-heading { display: flex; gap: 24px; align-items: baseline; margin-bottom: 30px; }
 .business-feature-heading > span { font-size: 17px; color: var(--green); }
@@ -247,6 +252,8 @@
   .portfolio-opening > div:first-child > p { margin-top: 22px; }
   .portfolio-total > span { font-size: 17px; }
   .business-feature { padding-block: 40px; }
+  .portfolio-filters { top: 64px; width: 100%; padding-inline: 18px; }
+  .portfolio-filters button { min-height: 40px; padding-inline: 14px; }
   .site main .business-feature-heading h2 { font-size: 29px; }
   .business-feature-heading { gap: 16px; }
   .business-feature-image { height: 320px; }
