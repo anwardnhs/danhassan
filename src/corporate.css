@@ -88,11 +88,31 @@
 .portfolio-total > span { font-size: 18px; color: var(--body); display: block; margin: 8px 0 28px; }
 .portfolio-total a { display: inline-flex; align-items: center; gap: 22px; font-size: 16px; }
 .business-feature { padding-block: 64px; border-bottom: 1px solid var(--line); }
-.portfolio-filters { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; padding-block: 14px; overflow-x: auto; background: rgba(250,249,246,.96); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+.portfolio-filters { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; padding-block: 14px; overflow-x: auto; background: rgba(250,249,246,.96); scrollbar-width: thin; }
 .portfolio-filters button { flex: 0 0 auto; min-height: 42px; padding: 0 17px; border: 1px solid #d7ddd8; border-radius: 999px; background: transparent; color: var(--body); font: inherit; font-size: 14px; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
 .portfolio-filters button:hover { border-color: var(--green); color: var(--green); }
 .portfolio-filters button[aria-pressed="true"] { border-color: #183d32; background: #183d32; color: #fff; }
 .portfolio-filters button:focus-visible { outline: 2px solid #39775e; outline-offset: 3px; }
+.businesses-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-top: 8px; }
+.investment-overview-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 300px; padding: 24px; border: 1px solid #e0e4e0; border-radius: 12px; background: #fff; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.investment-overview-card:hover { transform: translateY(-3px); border-color: #9db6a9; box-shadow: 0 12px 32px rgba(25,53,42,.08); }
+.investment-overview-sector, .investment-kicker { margin: 0 0 10px; color: var(--green); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+.investment-overview-type { margin: 0 0 24px; color: var(--green); font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.investment-overview-logo { display: block; width: min(100%, 220px); height: 116px; margin: 0 auto 22px; object-fit: contain; }
+.investment-overview-card h2 { max-width: 100%; margin: auto 0 0; padding-right: 42px; font-size: 20px; font-weight: 500; line-height: 1.35; }
+.investment-overview-link { position: absolute; right: 22px; bottom: 22px; display: inline-grid; width: 40px; height: 32px; place-items: center; border: 1px solid var(--green); border-radius: 999px; color: var(--ink); }
+.investment-visit { display: inline-flex; align-items: center; gap: 10px; padding: 12px 0; color: var(--ink); font-size: 14px; white-space: nowrap; }
+.investment-overview-link:hover, .investment-visit:hover { color: var(--green); }
+.investment-detail-hero { padding-block: 34px clamp(58px, 9vw, 120px); }
+.investment-back { display: inline-flex; align-items: center; gap: 9px; margin-bottom: clamp(42px, 7vw, 92px); color: var(--body); font-size: 14px; }
+.investment-detail-brand { width: min(100%, 360px); height: 126px; display: grid; place-items: center; margin-bottom: 32px; background: #fff; }
+.investment-detail-brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.investment-detail-hero h1 { max-width: 900px; margin: 0; font-family: Georgia, serif; font-size: clamp(46px, 8vw, 100px); font-weight: 400; line-height: .98; letter-spacing: -.045em; }
+.investment-lede { max-width: 760px; margin: 26px 0 24px; color: var(--body); font-size: clamp(18px, 2vw, 23px); line-height: 1.6; }
+.investment-editorial { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; padding-block: 60px 100px; border-top: 1px solid var(--line); }
+.investment-editorial article { padding-top: 12px; }
+.investment-editorial h2 { max-width: 16ch; margin: 14px 0 18px; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 36px); font-weight: 400; line-height: 1.15; }
+.investment-editorial article > p:last-child { color: var(--body); font-size: 16px; line-height: 1.75; }
 .business-feature:last-child { border: 0; }
 .business-feature-heading { display: flex; gap: 24px; align-items: baseline; margin-bottom: 30px; }
 .business-feature-heading > span { font-size: 17px; color: var(--green); }
@@ -254,6 +274,13 @@
   .business-feature { padding-block: 40px; }
   .portfolio-filters { top: 64px; width: 100%; padding-inline: 18px; }
   .portfolio-filters button { min-height: 40px; padding-inline: 14px; }
+  .businesses-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .investment-overview-card { min-height: 260px; padding: 18px; }
+  .investment-overview-logo { height: 90px; }
+  .investment-overview-card h2 { font-size: 17px; }
+  .investment-overview-link { right: 14px; bottom: 14px; }
+  .investment-editorial { grid-template-columns: 1fr; gap: 28px; padding-block: 40px 64px; }
+  .investment-detail-brand { height: 96px; }
   .site main .business-feature-heading h2 { font-size: 29px; }
   .business-feature-heading { gap: 16px; }
   .business-feature-image { height: 320px; }
@@ -295,6 +322,7 @@
   .investor-contacts a { font-size: 16px; }
   .resource-dialog .action-link { font-size: 15px; gap: 16px; }
 }
+@media (max-width: 480px) { .businesses-list { grid-template-columns: 1fr; } }
 
 /* Keep the hero in one flow: heading, copy, action, then the inset caption row. */
 .home-hero { display: flex; flex-direction: column; height: auto; min-height: clamp(650px, calc(100svh - 88px), 850px); }
@@ -740,4 +768,403 @@
 @media (max-width: 640px) {
   .explorer-heading { align-items: start; flex-direction: column; }
   .explorer-list { grid-template-columns: 1fr; }
+}
+
+/* ── PIF-style Portfolio Cards & Direct Investment Detail ── */
+.pif-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 12px 84px;
+}
+.pif-portfolio-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 330px;
+  padding: 28px 28px 26px;
+  background: #ffffff;
+  border: 1px solid #e4e6e1;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pif-portfolio-card:hover {
+  transform: translateY(-3px);
+  border-color: #9db6a9;
+  box-shadow: 0 14px 32px rgba(24, 44, 59, 0.06);
+}
+.pif-card-tier {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b6d65;
+}
+.pif-card-mark {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  margin-block: 24px;
+}
+.pif-card-mark img {
+  display: block;
+  max-width: 78%;
+  max-height: 112px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.pif-card-mark.is-icon img {
+  width: 76px;
+  height: 76px;
+  max-width: 76px;
+  max-height: 76px;
+  mix-blend-mode: normal;
+}
+.pif-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pif-card-footer h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.pif-card-arrow {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid #c9d5ce;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.pif-portfolio-card:hover .pif-card-arrow {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+@media (max-width: 960px) {
+  .pif-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .pif-portfolio-grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 56px;
+  }
+  .pif-portfolio-card {
+    min-height: 270px;
+  }
+}
+
+/* Investment detail page */
+.inv-detail {
+  padding-bottom: 64px;
+}
+.inv-editorial {
+  background: var(--paper);
+}
+.inv-hero {
+  padding-block: 28px 64px;
+  border-bottom: 1px solid #dde3de;
+}
+.inv-hero-inner {
+  position: relative;
+}
+.inv-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(200px, 0.65fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 44px;
+}
+.inv-sector {
+  margin: 0 0 18px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.inv-hero h1 {
+  margin: 0 0 18px;
+  max-width: 800px;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.inv-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: stretch;
+  justify-content: flex-end;
+}
+.inv-lead {
+  max-width: 58ch;
+  margin: 0 0 24px;
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.65;
+  color: #36474e;
+}
+.inv-hero-mark {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  width: 100%;
+  border-left: 1px solid #dde3de;
+}
+.inv-hero-mark img {
+  display: block;
+  max-width: min(100%, 280px);
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.inv-hero-mark.is-icon img {
+  width: 112px;
+  height: 112px;
+  max-width: 112px;
+  max-height: 112px;
+  mix-blend-mode: normal;
+}
+.inv-hero-side .investment-visit {
+  margin-top: 8px;
+  margin-right: 8px;
+  font-size: 15px;
+}
+.inv-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  min-height: 430px;
+  margin-block: 64px;
+  background: #edf0ec;
+}
+.inv-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  max-height: 540px;
+  object-fit: cover;
+}
+.inv-photo figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 32px 32px;
+  border-left: 1px solid #dde3de;
+}
+.inv-photo figcaption span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.inv-photo figcaption p {
+  max-width: 17ch;
+  margin: 32px 0 0;
+  color: var(--ink);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.inv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 8px;
+  align-items: start;
+}
+.inv-label {
+  margin: 0 0 18px;
+  padding-top: 18px;
+  border-top: 1px solid #1e293b55;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.inv-block p:not(.inv-label) {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.inv-impact p:not(.inv-label) {
+  color: var(--ink);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+.inv-facts {
+  margin: 0;
+  border-top: 1px solid #dde3de;
+}
+.inv-facts > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #dde3de;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.inv-facts dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b6d65;
+}
+.inv-facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .inv-hero-grid,
+  .inv-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .inv-hero-side {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .inv-hero-mark {
+    justify-content: start;
+    min-height: 0;
+    border-left: 0;
+  }
+  .inv-photo {
+    grid-template-columns: 1fr;
+  }
+  .inv-photo img {
+    min-height: 280px;
+  }
+  .inv-photo figcaption {
+    min-height: 180px;
+    border-left: 0;
+    border-top: 1px solid #dde3de;
+  }
+}
+
+/* ── Filter spacing, circular back icon & 2-col impact detail ── */
+.portfolio-filters {
+  position: static !important;
+  top: auto !important;
+  background: transparent !important;
+  padding-block: 16px 28px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid #e4e8e3;
+}
+.inv-back-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid #cdd6d0;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.inv-back-icon:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+.pif-card-mark.is-icon img[src*="blacksand-icon"],
+.inv-hero-mark.is-icon img[src*="blacksand-icon"] {
+  border-radius: 12px;
+}
+.inv-body {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 56px !important;
+}
+@media (max-width: 900px) {
+  .inv-body {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+}
+
+/* ── Smaller card names & clean spacing without top tier label ── */
+.pif-portfolio-card {
+  min-height: 280px !important;
+  justify-content: center !important;
+  gap: 28px;
+}
+.pif-card-mark {
+  margin-block: 12px 0 !important;
+}
+.pif-card-footer {
+  margin-top: auto;
+}
+.pif-card-footer h2 {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* ── Single company spotlight controls on homepage ── */
+.spotlight-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+  margin-top: 8px;
+  border-top: 1px solid #e0e5e1;
+  flex-wrap: wrap;
+}
+.spotlight-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.spotlight-nav button {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid #c9d4ce;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.spotlight-nav button:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+.spotlight-nav span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #536660;
+  font-variant-numeric: tabular-nums;
 }

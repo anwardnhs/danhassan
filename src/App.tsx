@@ -8,17 +8,19 @@ import Leadership from './pages/Leadership';
 import Investors from './pages/Investors';
 import Contact from './pages/Contact';
 import Newsroom from './pages/Newsroom';
+import InvestmentDetail from './pages/InvestmentDetail';
 
-const pages = { home: Home, about: About, portfolio: Portfolio, leadership: Leadership, investors: Investors, contact: Contact, newsroom: Newsroom };
+const pages = { home: Home, about: About, portfolio: Portfolio, investment: InvestmentDetail, leadership: Leadership, investors: Investors, contact: Contact, newsroom: Newsroom };
 type Page = keyof typeof pages;
-const titles: Record<Page, string> = { home: 'Invested in Africa’s future', about: 'Corporate profile', portfolio: 'Our investments', leadership: 'Our leadership', investors: 'Investor relations', contact: 'Contact us', newsroom: 'Newsroom' };
+const titles: Record<Page, string> = { home: 'Invested in Africa’s future', about: 'Corporate profile', portfolio: 'Our investments', investment: 'Investment profile', leadership: 'Our leadership', investors: 'Investor relations', contact: 'Contact us', newsroom: 'Newsroom' };
 function isPage(page: string): page is Page {
   return Object.prototype.hasOwnProperty.call(pages, page);
 }
 
 function getLocation() {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-  return { page: isPage(path) ? path : 'home' as Page, hash: window.location.hash };
+  const investmentMatch = path.match(/^investment\/([a-z0-9-]+)$/);
+  return { page: investmentMatch ? 'investment' as Page : isPage(path) ? path : 'home' as Page, section: investmentMatch?.[1] ?? '', hash: window.location.hash };
 }
 export default function App() {
   const [location, setLocation] = useState(getLocation);
@@ -46,11 +48,13 @@ export default function App() {
   }, [location, currentPage, hash]);
   const onNavigate = (destination: string) => {
     const [page, fragment] = destination.split('#', 2);
-    if (!isPage(page)) return;
+    const investmentMatch = destination.match(/^investment\/([a-z0-9-]+)$/);
+    if (!isPage(page) && !investmentMatch) return;
     const nextHash = fragment ? `#${fragment}` : '';
-    const url = (page === 'home' ? '/' : `/${page}`) + nextHash;
+    const nextPage = investmentMatch ? 'investment' : page;
+    const url = investmentMatch ? `/investment/${investmentMatch[1]}${nextHash}` : (page === 'home' ? '/' : `/${page}`) + nextHash;
     if (url !== window.location.pathname + window.location.hash) window.history.pushState({}, '', url);
-    setLocation({ page, hash: nextHash });
+    setLocation({ page: nextPage as Page, section: investmentMatch?.[1] ?? '', hash: nextHash });
   };
   const PageComponent = pages[currentPage];
   return (
@@ -58,7 +62,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header currentPage={currentPage} onNavigate={onNavigate} />
       <main id="main-content" tabIndex={-1} ref={mainRef} key={currentPage}>
-        <PageComponent onNavigate={onNavigate} section={hash.slice(1)} />
+        <PageComponent onNavigate={onNavigate} section={currentPage === 'investment' ? location.section : hash.slice(1)} />
       </main>
       <Footer onNavigate={onNavigate} />
     </div>

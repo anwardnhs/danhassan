@@ -1,0 +1,211 @@
+import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { SiteLink, type CorporatePageProps } from '../components/CorporateLayout';
+import saeIcon from '../images/sae-icon.svg';
+import ironwoodMark from '../images/ironwood-mark.svg';
+import harborMark from '../images/harbor-mark.svg';
+import commonsIcon from '../images/commons-icon.svg';
+import blacksandIcon from '../images/blacksand-icon.png';
+import lombardImage from '../images/lombard-sector-portfolio.svg';
+import saeGridImage from '../images/sae-grid.jpg';
+import ironwoodImage from '../images/group-road-network.jpg';
+import rimImage from '../images/rim-port-cranes.jpg';
+import lombardImagePhoto from '../images/signing.jpg';
+import blacksandRefineryImage from '../images/blacksand-refinery.jpg';
+import harborAbujaImage from '../images/harbor-abuja-courtyard.jpg';
+import commonsDatacenterImage from '../images/commons-datacenter.jpg';
+
+const profiles = [
+  {
+    id: 'power',
+    name: 'South Atlantic Energy',
+    image: saeIcon,
+    iconOnly: true,
+    sector: 'Power',
+    photo: saeGridImage,
+    photoAlt: 'Electric transmission infrastructure',
+    photoCaption: 'Grid infrastructure supporting reliable power delivery',
+    lead: 'South Atlantic Energy generates and supplies electricity across West Africa from gas, hydro and solar power.',
+    operations:
+      'SAE owns and runs gas turbines, hydro stations, solar fields and power lines serving national grids and industrial customers.',
+    impact:
+      'Our investment in the power sector supports essential infrastructure, long-term productive capacity and recurring demand across African economies.',
+    url: 'https://saenergy.vercel.app',
+    link: 'Visit South Atlantic Energy',
+  },
+  {
+    id: 'engineering',
+    name: 'Ironwood Engineering',
+    image: ironwoodMark,
+    iconOnly: true,
+    sector: 'Infrastructure',
+    photo: ironwoodImage,
+    photoAlt: 'Infrastructure development across a regional road network',
+    photoCaption: 'Civil and power infrastructure designed for everyday use',
+    lead: 'Ironwood builds roads, bridges, power networks and industrial facilities across West Africa.',
+    operations:
+      'Ironwood takes projects from early design through construction, handling civil works, substations, transmission lines and commercial builds.',
+    impact:
+      'Our investment in infrastructure creates real assets, strengthens Danhassan operating businesses and supports economic growth through better physical connectivity.',
+    url: 'https://www.ironwoodeng.com',
+    link: 'Visit Ironwood Engineering',
+  },
+  {
+    id: 'property',
+    name: 'Harbor & Hedge Properties',
+    image: harborMark,
+    iconOnly: true,
+    sector: 'Real estate',
+    photo: harborAbujaImage,
+    photoAlt: 'Harbor and Hedge hotel courtyard and residence',
+    photoCaption: 'Places to stay, live and work across Africa',
+    lead: 'Harbor & Hedge develops, owns and runs hotels, resorts, residences and offices across Africa.',
+    operations:
+      'Harbor & Hedge operates hotels and resorts across Africa, alongside homes and commercial offices in selected markets.',
+    impact:
+      'Our real estate and hospitality investment combines durable hard assets with recurring income, regional diversification and brand-led operating value.',
+    url: 'https://harborhedge.vercel.app',
+    link: 'Visit Harbor & Hedge',
+  },
+  {
+    id: 'rim',
+    name: 'RIM Holdings',
+    image: '/rim-mark.png',
+    iconOnly: true,
+    sector: 'Shipping and retail',
+    photo: rimImage,
+    photoAlt: 'Container port and shipping infrastructure',
+    photoCaption: 'Port, warehousing and distribution working as one system',
+    lead: 'RIM Holdings runs shipping, warehousing, wholesale and retail businesses across the region.',
+    operations:
+      'RIM connects coastal shipping and port terminals (RIMCO) with inland freight, Overland warehouses, supermarkets and RIM.com.',
+    impact:
+      'Our investment in logistics and retail gives Danhassan exposure to essential consumption, regional trade and the infrastructure that connects supply to demand.',
+    url: '/rim',
+    link: 'Visit RIM Holdings',
+  },
+  {
+    id: 'blacksand',
+    name: 'Blacksand',
+    image: blacksandIcon,
+    iconOnly: true,
+    sector: 'Oil and gas',
+    photo: blacksandRefineryImage,
+    photoAlt: 'Industrial refinery illuminated at dusk',
+    photoCaption: 'Fuel, gas and energy products for African markets',
+    lead: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.',
+    operations:
+      'Blacksand operates across upstream production, refining, gas supply, fuel distribution and energy trading.',
+    impact:
+      'Our investment in energy production and trading provides exposure to essential commodities, integrated operating capabilities and long-duration cash-flow potential.',
+    url: 'https://blacksand.vercel.app',
+    link: 'Visit Blacksand',
+  },
+  {
+    id: 'lombard',
+    name: 'Lombard HoldCo',
+    image: lombardImage,
+    iconOnly: false,
+    sector: 'Financial services',
+    photo: lombardImagePhoto,
+    photoAlt: 'Business leaders concluding a financial agreement',
+    photoCaption: 'Banking, investment and insurance for growth',
+    lead: 'Lombard brings together banking, capital markets, asset management and insurance for people and businesses.',
+    operations:
+      'Lombard offers commercial banking, lending, savings products, investment management and insurance through its operating subsidiaries.',
+    impact:
+      'Our financial services investment expands access to capital, savings and risk protection while creating a scalable platform for participation in African growth.',
+    url: 'https://lombardholdco.vercel.app',
+    link: 'Visit Lombard HoldCo',
+  },
+  {
+    id: 'commons',
+    name: 'Commons',
+    image: commonsIcon,
+    iconOnly: true,
+    sector: 'Technology',
+    photo: commonsDatacenterImage,
+    photoAlt: 'Secure technology infrastructure inside a data centre',
+    photoCaption: 'Secure data and enterprise platforms built for scale',
+    lead: 'Commons provides cloud platforms, enterprise software and data services across African markets.',
+    operations:
+      'Commons builds and runs the cloud systems, data tools and enterprise software used by banks, corporates and public agencies.',
+    impact:
+      'Our investment in digital infrastructure supports productivity, secure connectivity and scalable enterprise technology across fast-growing African markets.',
+    url: 'https://foundry-se.vercel.app',
+    link: 'Visit Commons',
+  },
+];
+
+export default function InvestmentDetail({ section, onNavigate }: CorporatePageProps) {
+  const profile = profiles.find((item) => item.id === section);
+  if (!profile) {
+    return (
+      <main className="inv-detail site-container">
+        <SiteLink page="portfolio" onNavigate={onNavigate} className="inv-back-icon" aria-label="Back to investments">
+          <ArrowLeft size={19} />
+        </SiteLink>
+        <h1>Investment profile not found</h1>
+      </main>
+    );
+  }
+
+  const internal = profile.url.startsWith('/');
+
+  return (
+    <div className="inv-detail inv-editorial">
+      <section className="inv-hero">
+        <div className="inv-hero-inner site-container">
+          <SiteLink page="portfolio" onNavigate={onNavigate} className="inv-back-icon" aria-label="Back to investments" title="Back to investments">
+            <ArrowLeft size={19} />
+          </SiteLink>
+
+          <div className="inv-hero-grid">
+            <div className="inv-hero-copy">
+              <p className="inv-sector">{profile.sector}</p>
+              <h1>{profile.name}</h1>
+            </div>
+
+            <div className="inv-hero-side">
+              <div className={`inv-hero-mark${profile.iconOnly ? ' is-icon' : ''}`}>
+                <img src={profile.image} alt={profile.name} />
+              </div>
+              {internal ? (
+                <a className="investment-visit" href={profile.url}>
+                  {profile.link} <ArrowUpRight size={17} />
+                </a>
+              ) : (
+                <a
+                  className="investment-visit"
+                  href={profile.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {profile.link} <ExternalLink size={17} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <figure className="inv-photo site-container">
+        <img src={profile.photo} alt={profile.photoAlt} />
+        <figcaption>
+          <span>Investment in focus</span>
+          <p>{profile.photoCaption}</p>
+        </figcaption>
+      </figure>
+
+      <section className="inv-body site-container" aria-label={`${profile.name} overview`}>
+        <article className="inv-block">
+          <p className="inv-label">What it does</p>
+          <p>{profile.operations}</p>
+        </article>
+        <article className="inv-block inv-impact">
+          <p className="inv-label">Investment thesis</p>
+          <p>{profile.impact}</p>
+        </article>
+      </section>
+    </div>
+  );
+}
