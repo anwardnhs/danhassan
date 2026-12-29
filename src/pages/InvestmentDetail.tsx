@@ -51,7 +51,7 @@ const profiles = [
   },
   {
     id: 'property',
-    name: 'Harbor & Hedge Properties',
+    name: 'Harbor & Hedge',
     image: harborMark,
     iconOnly: true,
     sector: 'Real estate',

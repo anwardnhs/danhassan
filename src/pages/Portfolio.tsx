@@ -31,7 +31,7 @@ const businesses = [
     id: 'property',
     tier: 'Core subsidiary',
     sector: 'Real estate & hotels',
-    name: 'Harbor & Hedge Properties',
+    name: 'Harbor & Hedge',
     image: harborMark,
     iconOnly: true,
     alt: 'Harbor & Hedge icon',

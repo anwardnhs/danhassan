@@ -770,7 +770,7 @@ function About({ onNav }: { onNav: (to: string) => void }) {
       </section>
       <section className="hh-wrap hh-group-story">
         <div><p className="hh-eyebrow">A Danhassan &amp; Co. company</p><h2>From first plans<br/>to the welcome at the door.</h2></div>
-        <div className="hh-about-story-copy"><p>Harbor &amp; Hedge Properties Limited is a hospitality and real estate company operating across Africa. Formed from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations.</p>
+        <div className="hh-about-story-copy"><p>Harbor &amp; Hedge Limited is a hospitality and real estate company operating across Africa. Formed from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations.</p>
           <p>Its businesses include Harbor Hotels &amp; Resorts, HH Residences, HH Commercial and HH Properties. Harbor &amp; Hedge REIT is the company’s investment platform for selected income-producing assets.</p>
           <NavLink className="hh-link" to="leadership" onNav={onNav}>Meet the people behind it <ArrowUpRight size={15} /></NavLink>
         </div>
