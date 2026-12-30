@@ -26,7 +26,7 @@ const profiles = [
     photoCaption: 'Power generation and transmission for African economies',
     lead: 'South Atlantic Energy (SAE) develops, owns and operates power generation and transmission infrastructure across Africa.',
     operations:
-      'SAE owns and runs gas turbines, hydro stations, solar fields and power lines serving national grids and industrial customers.',
+      'SAE Provides electricity to industrial, commercial and residential customers through its power plants and transmission networks.',
     impact:
       'Our investment in the power sector supports essential infrastructure, long-term productive capacity and recurring demand across African economies.',
     url: 'https://saenergy.vercel.app',
@@ -40,10 +40,10 @@ const profiles = [
     sector: 'Infrastructure',
     photo: ironwoodImage,
     photoAlt: 'Infrastructure development across a regional road network',
-    photoCaption: 'Civil and power infrastructure designed for everyday use',
+    photoCaption: 'Building roads, bridges and industrial facilities across Africa',
     lead: 'Ironwood builds roads, bridges, power networks and industrial facilities across West Africa.',
     operations:
-      'Ironwood takes projects from early design through construction, handling civil works, substations, transmission lines and commercial builds.',
+      'Ironwood provides engineering, construction and project management services for public and private infrastructure projects.  ',
     impact:
       'Our investment in infrastructure creates real assets, strengthens Danhassan operating businesses and supports economic growth through better physical connectivity.',
     url: 'https://www.ironwoodeng.com',
@@ -60,7 +60,7 @@ const profiles = [
     photoCaption: 'Places to stay, live and work across Africa',
     lead: 'Harbor & Hedge develops, owns and runs hotels, resorts, residences and offices across Africa.',
     operations:
-      'Harbor & Hedge operates hotels and resorts across Africa, alongside homes and commercial offices in selected markets.',
+      'Harbor & Hedge provides real estate development, property management and hospitality services across the region. ',
     impact:
       'Our real estate and hospitality investment combines durable hard assets with recurring income, regional diversification and brand-led operating value.',
     url: 'https://harborhedge.vercel.app',
@@ -74,10 +74,10 @@ const profiles = [
     sector: 'Shipping and retail',
     photo: rimImage,
     photoAlt: 'Container port and shipping infrastructure',
-    photoCaption: 'Port, warehousing and distribution working as one system',
+    photoCaption: 'Shipping, logistics and retail for African trade',
     lead: 'RIM Holdings runs shipping, warehousing, wholesale and retail businesses across the region.',
     operations:
-      'RIM connects coastal shipping and port terminals (RIMCO) with inland freight, Overland warehouses, supermarkets and RIM.com.',
+      'RIM Holdings provides shipping, logistics and retail services that connect African producers to regional and international markets.',
     impact:
       'Our investment in logistics and retail gives Danhassan exposure to essential consumption, regional trade and the infrastructure that connects supply to demand.',
     url: '/rim',
@@ -91,10 +91,10 @@ const profiles = [
     sector: 'Oil and gas',
     photo: blacksandRefineryImage,
     photoAlt: 'Industrial refinery illuminated at dusk',
-    photoCaption: 'Fuel, gas and energy products for African markets',
+    photoCaption: 'Oil and gas production, refining and trading in Nigeria and international markets',
     lead: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.',
     operations:
-      'Blacksand operates across upstream production, refining, gas supply, fuel distribution and energy trading.',
+      'Blacksand manages oil and gas exploration, production, refining and trading operations across Nigeria and international markets.',
     impact:
       'Our investment in energy production and trading provides exposure to essential commodities, integrated operating capabilities and long-duration cash-flow potential.',
     url: 'https://blacksand.vercel.app',
@@ -111,7 +111,7 @@ const profiles = [
     photoCaption: 'Banking, investment and insurance for growth',
     lead: 'Lombard brings together banking, capital markets, asset management and insurance for people and businesses.',
     operations:
-      'Lombard offers commercial banking, lending, savings products, investment management and insurance through its operating subsidiaries.',
+      'Lombard provides banking, investment and insurance services that support the financial needs of individuals, businesses and institutions across Africa.',
     impact:
       'Our financial services investment expands access to capital, savings and risk protection while creating a scalable platform for participation in African growth.',
     url: 'https://lombardholdco.vercel.app',
@@ -125,10 +125,10 @@ const profiles = [
     sector: 'Technology',
     photo: commonsDatacenterImage,
     photoAlt: 'Secure technology infrastructure inside a data centre',
-    photoCaption: 'Secure data and enterprise platforms built for scale',
+    photoCaption: 'Cloud infrastructure, enterprise software and data services for African institutions',
     lead: 'Commons provides cloud platforms, enterprise software and data services across African markets.',
     operations:
-      'Commons builds and runs the cloud systems, data tools and enterprise software used by banks, corporates and public agencies.',
+      'Commons provides cloud infrastructure, enterprise software and data services that support the technology needs of African institutions.  ',
     impact:
       'Our investment in digital infrastructure supports productivity, secure connectivity and scalable enterprise technology across fast-growing African markets.',
     url: 'https://foundry-se.vercel.app',
