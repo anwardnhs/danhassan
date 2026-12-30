@@ -23,8 +23,8 @@ const profiles = [
     sector: 'Power',
     photo: saeGridImage,
     photoAlt: 'Electric transmission infrastructure',
-    photoCaption: 'Grid infrastructure supporting reliable power delivery',
-    lead: 'South Atlantic Energy generates and supplies electricity across West Africa from gas, hydro and solar power.',
+    photoCaption: 'Power generation and transmission for African economies',
+    lead: 'South Atlantic Energy (SAE) develops, owns and operates power generation and transmission infrastructure across Africa.',
     operations:
       'SAE owns and runs gas turbines, hydro stations, solar fields and power lines serving national grids and industrial customers.',
     impact:
