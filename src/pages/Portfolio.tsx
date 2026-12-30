@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NextChapter, SiteLink, type CorporatePageProps } from '../components/CorporateLayout';
 import saeIcon from '../images/sae-icon.svg';
 import ironwoodMark from '../images/ironwood-mark.svg';
@@ -17,6 +17,15 @@ const businesses = [
     image: saeIcon,
     iconOnly: true,
     alt: 'South Atlantic Energy icon',
+  },
+  {
+    id: 'blacksand',
+    tier: 'Strategic portfolio',
+    sector: 'Oil & gas',
+    name: 'Blacksand',
+    image: blacksandIcon,
+    iconOnly: true,
+    alt: 'Blacksand icon',
   },
   {
     id: 'engineering',
@@ -46,15 +55,6 @@ const businesses = [
     alt: 'RIM Holdings icon',
   },
   {
-    id: 'blacksand',
-    tier: 'Strategic portfolio',
-    sector: 'Oil & gas',
-    name: 'Blacksand',
-    image: blacksandIcon,
-    iconOnly: true,
-    alt: 'Blacksand icon',
-  },
-  {
     id: 'lombard',
     tier: 'Strategic portfolio',
     sector: 'Financial services',
@@ -74,16 +74,27 @@ const businesses = [
   },
 ];
 
-export default function Portfolio({ onNavigate }: CorporatePageProps) {
-  const [activeFilter, setActiveFilter] = useState('all');
+export default function Portfolio({ onNavigate, section }: CorporatePageProps) {
+  const [activeFilter, setActiveFilter] = useState(
+    section === 'power' || section === 'blacksand' ? 'power' :
+    section === 'engineering' || section === 'property' || section === 'rim' ||
+    section === 'lombard' || section === 'commons' ? section : 'all',
+  );
+
+  useEffect(() => {
+    setActiveFilter(
+      section === 'power' || section === 'blacksand' ? 'power' :
+      section === 'engineering' || section === 'property' || section === 'rim' ||
+      section === 'lombard' || section === 'commons' ? section : 'all',
+    );
+  }, [section]);
+
   const filters = [
     ['all', 'All investments'],
-    ['energy', 'Energy'],
-    ['power', 'Power'],
+    ['power', 'Energy'],
     ['engineering', 'Infrastructure'],
     ['property', 'Hotels & property'],
     ['rim', 'Shipping & retail'],
-    ['blacksand', 'Oil & gas'],
     ['lombard', 'Financial services'],
     ['commons', 'Technology'],
   ];
@@ -92,7 +103,7 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
     (business) =>
       activeFilter === 'all' ||
       business.id === activeFilter ||
-      (activeFilter === 'energy' && ['power', 'blacksand'].includes(business.id)),
+      (activeFilter === 'power' && ['power', 'blacksand'].includes(business.id)),
   );
 
   return (
@@ -126,6 +137,7 @@ export default function Portfolio({ onNavigate }: CorporatePageProps) {
         {visibleBusinesses.map((business) => (
           <SiteLink
             key={business.id}
+            id={business.id}
             page={`investment/${business.id}`}
             onNavigate={onNavigate}
             className="pif-portfolio-card"

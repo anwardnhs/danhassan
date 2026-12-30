@@ -45,10 +45,10 @@ export default function Leadership() {
       bio: 'Chief Akintiola Adetokunbo, OFR, is a distinguished business leader with expertise in strategic planning and stakeholder engagement. He contributes valuable insights to Blacksand\'s board deliberations.'
     },
     {
-      name: 'Harry Johnston',
+      name: 'Henry O. Akinola',
       role: 'Independent Director',
       image: '/images/harry.png',
-      bio: 'Harry Johnston provides international perspective to the board with his background in global energy markets and regulatory affairs. He focuses on sustainable business practices and long-term value creation.'
+      bio: 'Henry O. Akinola provides international perspective to the board with his background in global energy markets and regulatory affairs. He focuses on sustainable business practices and long-term value creation.'
     },
     {
       name: 'Zainab Audu-Nunghe',
@@ -57,10 +57,10 @@ export default function Leadership() {
       bio: 'Zainab Audu-Nunghe is an expert in corporate social responsibility and community relations. Her contributions help align Blacksand\'s operations with sustainable development goals.'
     },
     {
-      name: 'HRH Khalid Bin Rashid Al-Thani II',
+      name: 'HRH Khalid Bin Al-Thani II',
       role: 'Non-Executive Director',
       image: '/images/HRH.png',
-      bio: 'HRH Khalid Bin Rashid Al-Thani II brings royal leadership and diplomatic experience to the board. His international connections strengthen Blacksand\'s global partnerships and strategic initiatives.'
+      bio: 'HRH Khalid Bin Al-Thani II brings royal leadership and diplomatic experience to the board. His international connections strengthen Blacksand\'s global partnerships and strategic initiatives.'
     },
     {
       name: 'Hassana Julde',
@@ -90,10 +90,10 @@ export default function Leadership() {
       bio: 'Femi Ayodeji is the Group Chief Financial Officer, managing financial strategy and investor relations. He has a strong background in energy finance and has been instrumental in Blacksand\'s capital markets activities.'
     },
     {
-      name: 'James Roberts',
+      name: 'Leonard O. Eze',
       role: 'Executive Vice President, Strategy & Corporate Development',
       image: '/images/james.png',
-      bio: 'James Roberts leads strategic planning and business development. His expertise in market analysis and strategic partnerships has expanded Blacksand\'s global footprint and diversified its energy portfolio.'
+      bio: 'Leonard O. Eze leads strategic planning and business development. His expertise in market analysis and strategic partnerships has expanded Blacksand\'s global footprint and diversified its energy portfolio.'
     },
     {
       name: 'Faruk Lawal',
@@ -103,13 +103,13 @@ export default function Leadership() {
     },
     {
       name: 'Chinwe Azinne',
-      role: 'Chief Communications & Corporate Affairs Officer',
+      role: 'Executive Vice President, Corporate Communications & Stakeholder Engagement  ',
       image: '/images/chinwe.png',
       bio: 'Chinwe Azinne oversees corporate communications and stakeholder engagement. She manages Blacksand\'s brand reputation and ensures transparent communication with all stakeholders.'
     },
     {
       name: 'Amina Diop',
-      role: 'Chief Legal Officer & General Counsel',
+      role: 'General Counsel',
       image: '/images/diop.png',
       bio: 'Amina Diop leads the legal department, providing counsel on corporate governance, contracts, and regulatory matters. Her expertise ensures compliance and protects Blacksand\'s interests globally.'
     },

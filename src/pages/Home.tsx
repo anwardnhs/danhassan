@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroImage from '../images/home-city-sunrise.jpg';
 import energyImage from '../images/sae-sector-portfolio.svg';
 import rimImage from '../images/rim-sector-portfolio.svg';
-import blacksandImage from '../images/blacksand-brand-clean-portfolio.svg';
 import lombardImage from '../images/lombard-sector-portfolio.svg';
 import commonsImage from '../images/commons-sector-portfolio.svg';
 import engineeringImage from '../images/ironwood-sector-portfolio.svg';
@@ -17,13 +16,12 @@ import tradingImage from '../images/trading.jpg';
 import retailImage from '../images/rim-retail.jpg';
 
 const sectors = [
-  { id: 'power', title: 'South Atlantic Energy', sector: 'Power', image: energyImage, description: 'Reliable power. Lasting progress.', detail: 'SAE generates and delivers electricity across West Africa from gas, hydro and solar power.' },
-  { id: 'engineering', title: 'Ironwood Engineering', sector: 'Infrastructure', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Ironwood builds roads, bridges, power lines and industrial facilities across the region.' },
-  { id: 'property', title: 'Harbor & Hedge', sector: 'Real estate & hotels', image: propertyImage, description: 'Hotels, homes and workspaces.', detail: 'Harbor & Hedge develops and operates hotels and resorts across Africa, along with homes and offices in major markets.' },
-  { id: rimHolding.id, title: 'RIM Holdings', image: rimImage, description: rimHolding.headline, detail: 'RIM connects coastal shipping, warehouses, supermarkets and online retail across the region.' },
-  { id: 'blacksand', title: 'Blacksand', image: blacksandImage, description: 'Energy for markets near and far.', detail: 'Blacksand produces oil and gas, refines fuels and trades energy products in Nigeria and international markets.' },
-  { id: 'lombard', title: 'Lombard HoldCo', image: lombardImage, description: 'Capital for the real economy.', detail: 'Lombard runs banking, investment, asset management and insurance businesses for households and companies.' },
-  { id: 'commons', title: 'Commons', image: commonsImage, description: 'Backing the digital economy.', detail: 'Commons builds cloud platforms, software and data services used by organisations across Africa.' },
+  { number: '01', id: 'power', title: 'South Atlantic Energy', sector: 'Power', image: energyImage, description: 'Reliable power. Lasting progress.', detail: 'SAE generates and delivers electricity across West Africa from gas, hydro and solar power.' },
+  { number: '02', id: 'engineering', title: 'Ironwood Engineering', sector: 'Infrastructure', image: engineeringImage, description: 'Connecting ambition to possibility.', detail: 'Ironwood builds roads, bridges, power lines and industrial facilities across the region.' },
+  { number: '03', id: 'property', title: 'Harbor & Hedge', sector: 'Real estate & hotels', image: propertyImage, description: 'Hotels, homes and workspaces.', detail: 'Harbor & Hedge develops and operates hotels and resorts across Africa, along with homes and offices in major markets.' },
+  { number: '04', id: rimHolding.id, title: 'RIM Holdings', image: rimImage, description: rimHolding.headline, detail: 'RIM connects coastal shipping, warehouses, supermarkets and online retail across the region.' },
+  { number: '05', id: 'lombard', title: 'Lombard HoldCo', image: lombardImage, description: 'Capital for the real economy.', detail: 'Lombard runs banking, investment, asset management and insurance businesses for households and companies.' },
+  { number: '06', id: 'commons', title: 'Commons', image: commonsImage, description: 'Backing the digital economy.', detail: 'Commons builds cloud platforms, software and data services used by organisations across Africa.' },
 ];
 const stories = [
   { ...featuredStory, id: 'featured-announcement', image: portImage },
@@ -64,7 +62,7 @@ export default function Home({ onNavigate }: CorporatePageProps) {
         <div className="spotlight-controls">
           <div className="spotlight-nav">
             <button type="button" aria-label="Previous company" onClick={() => step(-1)}><ArrowLeft size={18} /></button>
-            <span>{String(activeIndex + 1).padStart(2, '0')} / {String(sectors.length).padStart(2, '0')}</span>
+            <span>{company.number} / {String(sectors.length).padStart(2, '0')}</span>
             <button type="button" aria-label="Next company" onClick={() => step(1)}><ArrowRight size={18} /></button>
           </div>
           <SiteLink className="text-link" page="portfolio" onNavigate={onNavigate}>View all investments <ArrowUpRight size={18} /></SiteLink>
