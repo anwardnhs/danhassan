@@ -2,7 +2,12 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "saenergy.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "saenergy.vercel.app"
+        }
+      ],
       "destination": "/sae",
       "permanent": false
     },
@@ -11,29 +16,60 @@
       "has": [
         {
           "type": "host",
-          "value": "rimholdco.vercel.app"
+          "value": "harborhedge.vercel.app"
         }
       ],
-      "destination": "/rim",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "harborhedge.vercel.app" }],
       "destination": "/harbor",
       "permanent": false
     }
   ],
   "rewrites": [
-    { "source": "/harbor", "destination": "/index.html" },
-    { "source": "/harbor/:path*", "destination": "/index.html" },
-    { "source": "/sae", "destination": "/index.html" },
-    { "source": "/sae/:path*", "destination": "/index.html" },
-    { "source": "/company", "destination": "/index.html" },
-    { "source": "/company/:path*", "destination": "/index.html" },
-    { "source": "/investors/:path*", "destination": "/index.html" },
-    { "source": "/investment/:path*", "destination": "/index.html" },
-    { "source": "/newsroom/:path*", "destination": "/index.html" },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "rimholdco.vercel.app"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/harbor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/harbor/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sae",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sae/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/company",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/company/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/investors/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/investment/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newsroom/:path*",
+      "destination": "/index.html"
+    },
     {
       "source": "/about",
       "destination": "/index.html"

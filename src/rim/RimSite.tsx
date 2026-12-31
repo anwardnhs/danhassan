@@ -1,4 +1,6 @@
 import {
+  createContext,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -32,8 +34,13 @@ import portImage from "../images/rim-port-cranes.jpg";
 import peopleImage from "../images/people.jpg";
 import "./rim.css";
 
-const base = "/rim";
-const href = (page = "") => `${base}${page ? `/${page}` : ""}`;
+const isRimDomain = window.location.hostname === "rimholdco.vercel.app";
+const base = isRimDomain ? "" : "/rim";
+const href = (page = "") => (page ? `${base}/${page}` : base || "/");
+const danhassanHref = isRimDomain
+  ? "https://danhassan.vercel.app/portfolio#rim"
+  : "/portfolio#rim";
+const NavigateContext = createContext<(url: string) => void>(() => {});
 const navigation = [
   ["about", "The group"],
   ["portfolio", "Our portfolio"],
@@ -60,8 +67,25 @@ function Link({
   children: ReactNode;
   className?: string;
 }) {
+  const navigate = useContext(NavigateContext);
   return (
-    <a className={className} href={href(page)}>
+    <a
+      className={className}
+      href={href(page)}
+      onClick={(event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        navigate(href(page));
+      }}
+    >
       {children}
     </a>
   );
@@ -492,8 +516,11 @@ function Portfolio({ businessId }: { businessId?: string }) {
     </>
   );
 }
-function Leadership() {
+function Leadership({ hash = "" }: { hash?: string }) {
   const [tab, setTab] = useState("board");
+  useEffect(() => {
+    if (hash === "#board") setTab("board");
+  }, [hash]);
   const members = tab === "board" ? rimBoard : rimExecutives;
   const initials = (name: string) =>
     name
@@ -641,7 +668,7 @@ function Governance() {
             Each company has its own operating leadership, with board oversight
             and reporting appropriate to its business.
           </p>
-          <a className="rim-action" href="/portfolio#rim">
+          <a className="rim-action" href={danhassanHref}>
             Explore the portfolio
             <ArrowUpRight size={20} />
           </a>
@@ -915,9 +942,51 @@ export default function RimSite() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  const path = window.location.pathname
+  const [route, setRoute] = useState(
+    () =>
+      window.location.pathname +
+      window.location.search +
+      window.location.hash,
+  );
+  const [routePath, routeRest = ""] = route.split("?");
+  const [searchPart = "", hashPart = ""] = routeRest.split("#");
+  const hash = hashPart ? `#${hashPart}` : route.includes("#") && !routeRest ? route.slice(route.indexOf("#")) : "";
+  const search = searchPart ? `?${searchPart}` : "";
+  const path = routePath
+    .split("#")[0]
     .replace(/^\/rim\/?/, "")
     .replace(/\/$/, "");
+  const navigate = (url: string) => {
+    window.history.pushState({}, "", url);
+    setRoute(url);
+    setMenuOpen(false);
+  };
+  useEffect(() => {
+    const onPopState = () =>
+      setRoute(
+        window.location.pathname +
+          window.location.search +
+          window.location.hash,
+      );
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+  const firstRoute = useRef(true);
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        requestAnimationFrame(() =>
+          target.scrollIntoView({ behavior: "instant" }),
+        );
+        firstRoute.current = false;
+        return;
+      }
+    }
+    if (!firstRoute.current)
+      window.scrollTo({ top: 0, behavior: "instant" });
+    firstRoute.current = false;
+  }, [route, hash]);
   const [page, detail] = path.split("/");
   const validPage =
     Object.prototype.hasOwnProperty.call(titles, page) &&
@@ -947,17 +1016,32 @@ export default function RimSite() {
         link.setAttribute("type", "image/svg+xml");
         link.removeAttribute("sizes");
       });
+    const canonical = `https://rimholdco.vercel.app${path ? `/${path}` : "/"}`;
+    let canonicalTag = document.head.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.rel = "canonical";
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.href = canonical;
+    let ogUrl = document.head.querySelector<HTMLMetaElement>(
+      'meta[property="og:url"]',
+    );
+    if (!ogUrl) {
+      ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute("content", canonical);
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [page, detail]);
+  }, [page, detail, path]);
   useEffect(() => {
-    const target =
-      window.location.hash &&
-      document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
@@ -1003,10 +1087,10 @@ export default function RimSite() {
         "": <Home />,
         about: <About />,
         portfolio: <Portfolio />,
-        leadership: <Leadership />,
+        leadership: <Leadership hash={hash} />,
         governance: <Governance />,
         perspectives: <Perspectives />,
-        contact: <Contact />,
+        contact: <Contact key={search} />,
       } as Record<string, ReactNode>
     )[page];
   if (validPage && page === "portfolio" && detail)
@@ -1014,6 +1098,7 @@ export default function RimSite() {
   if (validPage && page === "perspectives" && detail)
     content = <Perspectives articleId={detail} />;
   return (
+    <NavigateContext.Provider value={navigate}>
     <div
       className={`rim-site ${page === "" ? "rim-home" : "rim-inner"}`}
       id="rim-top"
@@ -1100,7 +1185,7 @@ export default function RimSite() {
               <Link page="perspectives">
                 Perspectives <ArrowUpRight size={16} />
               </Link>
-              <a href="/portfolio#rim">
+              <a href={danhassanHref}>
                 Danhassan &amp; Co., largest shareholder <ArrowUpRight size={16} />
               </a>
             </div>
@@ -1115,5 +1200,6 @@ export default function RimSite() {
         </div>
       </footer>
     </div>
+    </NavigateContext.Provider>
   );
 }

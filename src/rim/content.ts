@@ -177,11 +177,6 @@ export const rimBoard = [
     bio: "Leads investment strategy and the development of the holding company, with responsibility for execution and long-term performance.",
   },
   {
-    name: "Anwar Alhassan",
-    role: "Non-Executive Director",
-    bio: "Brings experience in investment and infrastructure to board deliberations on strategy, capital allocation, and governance.",
-  },
-  {
     name: "Ovie Ejere",
     role: "Non-Executive Director",
     bio: "Contributes operating experience in maritime services, port development, and inland freight networks.",

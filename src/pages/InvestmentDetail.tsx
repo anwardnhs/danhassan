@@ -114,7 +114,7 @@ const profiles = [
       'Broad Street provides banking, investment and insurance services that support the financial needs of individuals, businesses and institutions across Africa.',
     impact:
       'Our financial services investment expands access to capital, savings and risk protection while creating a scalable platform for participation in African growth.',
-    url: 'https://lombardholdco.vercel.app',
+    url: 'https://broadstreetng.vercel.app/',
     link: 'Visit Broad Street',
   },
   {

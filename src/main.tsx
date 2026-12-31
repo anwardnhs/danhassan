@@ -8,12 +8,17 @@ const isHarborSite =
   window.location.hostname === "harborhedge.vercel.app" ||
   /^\/harbor(?:\/|$)/.test(window.location.pathname);
 const RimSite = lazy(() => import("./rim/RimSite"));
-const isRimSite = /^\/rim(?:\/|$)/.test(window.location.pathname);
+const isRimSite =
+  window.location.hostname === "rimholdco.vercel.app" ||
+  /^\/rim(?:\/|$)/.test(window.location.pathname);
 const isSaeSite = /^\/sae(?:\/|$)/.test(window.location.pathname);
 
 const root = createRoot(document.getElementById("root")!);
 
-Promise.all([import("./index.css"), import("./corporate.css")]).then(() => {
+const parentStyles = isRimSite
+  ? Promise.resolve()
+  : Promise.all([import("./index.css"), import("./corporate.css")]);
+parentStyles.then(() => {
     root.render(
       <StrictMode>
         {isHarborSite ? (
