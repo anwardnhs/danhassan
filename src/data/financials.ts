@@ -33,7 +33,7 @@ export const danhassanRimEarningsTrillions =
 
 // Illustrative full-year share of Broad Street Financial Group's ₦360B FY2025 profit.
 export const blacksandInterest = 0.165;
-export const blacksandNetIncomeTrillions = 6.5 * 1500 / 1000;
+export const blacksandNetIncomeTrillions = 2.2 * 1500 / 1000;
 export const danhassanBlacksandEarningsTrillions = blacksandNetIncomeTrillions * blacksandInterest;
 export const broadStreetInterest = 0.186;
 export const broadStreetMarketCapTrillions = 6.5;
