@@ -20,6 +20,7 @@ import {
   saeExecutives,
 } from "./content";
 import "./sae.css";
+import UniverseRibbon from "../components/UniverseRibbon";
 import PowerNetwork from "./PowerNetwork";
 import atlanticBrand from "../images/atlantic-generation-sae-brand.svg";
 import satcoBrand from "../images/satco-sae-brand.svg";
@@ -694,7 +695,7 @@ function Contact() {
     const data = new FormData(event.currentTarget);
     const topic = String(data.get("topic") || "General enquiry");
     const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nOrganisation: ${data.get("organisation")}\nTopic: ${topic}\n\n${data.get("message")}`;
-    window.location.href = `mailto:enquiries@southatlanticenergy.co?subject=${encodeURIComponent(`${topic} — ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:enquiries@southatlanticenergy.co?subject=${encodeURIComponent(`${topic}: ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
     setStatus(
       "Your email draft has been prepared. If no mail client opened, contact enquiries@southatlanticenergy.co directly.",
     );
@@ -863,6 +864,7 @@ export default function SaeSite() {
       <a className="sae-skip" href="#sae-main">
         Skip to content
       </a>
+      <UniverseRibbon current="sae" />
       <header className={`sae-header ${scrolled ? "sae-header-scrolled" : ""}`}>
         <div className="sae-wrap">
           <Brand />

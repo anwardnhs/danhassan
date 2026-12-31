@@ -4,12 +4,12 @@ import saeIcon from '../images/sae-icon.svg';
 import ironwoodMark from '../images/ironwood-mark.svg';
 import harborMark from '../images/harbor-mark.svg';
 import commonsIcon from '../images/commons-icon.svg';
-import blacksandIcon from '../images/blacksand-icon.png';
-import lombardImage from '../images/lombard-sector-portfolio.svg';
+import blacksandIcon from '../images/blacksand-mark.png';
+import broadStreetImage from '../images/broad-street-mark.png';
 import saeGridImage from '../images/sae-grid.jpg';
 import ironwoodImage from '../images/group-road-network.jpg';
 import rimImage from '../images/rim-port-cranes.jpg';
-import lombardImagePhoto from '../images/signing.jpg';
+import broadStreetImagePhoto from '../images/signing.jpg';
 import blacksandRefineryImage from '../images/blacksand-refinery.jpg';
 import harborAbujaImage from '../images/harbor-abuja-courtyard.jpg';
 import commonsDatacenterImage from '../images/commons-datacenter.jpg';
@@ -24,7 +24,7 @@ const profiles = [
     photo: saeGridImage,
     photoAlt: 'Electric transmission infrastructure',
     photoCaption: 'Power generation and transmission for African economies',
-    lead: 'South Atlantic Energy (SAE) develops, owns and operates power generation and transmission infrastructure across Africa.',
+    lead: 'South Atlantic Energy (SAE) develops and operates power generation and transmission infrastructure across Africa.',
     operations:
       'SAE Provides electricity to industrial, commercial and residential customers through its power plants and transmission networks.',
     impact:
@@ -58,7 +58,7 @@ const profiles = [
     photo: harborAbujaImage,
     photoAlt: 'Harbor and Hedge hotel courtyard and residence',
     photoCaption: 'Places to stay, live and work across Africa',
-    lead: 'Harbor & Hedge develops, owns and runs hotels, resorts, residences and offices across Africa.',
+    lead: 'Harbor & Hedge develops and runs hotels, resorts, residences and offices across Africa.',
     operations:
       'Harbor & Hedge provides real estate development, property management and hospitality services across the region. ',
     impact:
@@ -79,7 +79,7 @@ const profiles = [
     operations:
       'RIM Holdings provides shipping, logistics and retail services that connect African producers to regional and international markets.',
     impact:
-      'Our investment in logistics and retail gives Danhassan exposure to essential consumption, regional trade and the infrastructure that connects supply to demand.',
+      'Danhassan is the largest shareholder in RIM Holdings, an independent company it neither founded nor controls, with board representation. The stake gives exposure to essential consumption, regional trade and the infrastructure that connects supply to demand; earnings are recognised as associate income, not consolidated revenue.',
     url: '/rim',
     link: 'Visit RIM Holdings',
   },
@@ -96,26 +96,26 @@ const profiles = [
     operations:
       'Blacksand manages oil and gas exploration, production, refining and trading operations across Nigeria and international markets.',
     impact:
-      'Our investment in energy production and trading provides exposure to essential commodities, integrated operating capabilities and long-duration cash-flow potential.',
+      'Danhassan holds a strategic minority stake in Blacksand Plc, an independent listed company founded in Kano in 1952 and led by its own chief executive, represented on its board by CFO Femi Ayodeji as shareholder-representative Non-Executive Director. The investment provides exposure to essential commodities and long-duration cash-flow potential; earnings are recognised as associate income, not consolidated revenue.',
     url: 'https://blacksand.vercel.app',
     link: 'Visit Blacksand',
   },
   {
-    id: 'lombard',
-    name: 'Lombard HoldCo',
-    image: lombardImage,
+    id: 'broad-street',
+    name: 'Broad Street Financial Group',
+    image: broadStreetImage,
     iconOnly: false,
     sector: 'Financial services',
-    photo: lombardImagePhoto,
+    photo: broadStreetImagePhoto,
     photoAlt: 'Business leaders concluding a financial agreement',
     photoCaption: 'Banking, investment and insurance for growth',
-    lead: 'Lombard brings together banking, capital markets, asset management and insurance for people and businesses.',
+    lead: 'Broad Street Financial Group brings together banking, capital markets, asset management and insurance for people and businesses.',
     operations:
-      'Lombard provides banking, investment and insurance services that support the financial needs of individuals, businesses and institutions across Africa.',
+      'Broad Street provides banking, investment and insurance services that support the financial needs of individuals, businesses and institutions across Africa.',
     impact:
-      'Our financial services investment expands access to capital, savings and risk protection while creating a scalable platform for participation in African growth.',
+      'Danhassan is a significant long-term shareholder in Broad Street Financial Group Plc, holding 18.6% of the independent associate; CIO Kabiru Mohammed serves as its Chairman. The investment gives exposure to access to capital, savings and risk protection; earnings are recognised as associate income, not consolidated revenue.',
     url: 'https://lombardholdco.vercel.app',
-    link: 'Visit Lombard HoldCo',
+    link: 'Visit Broad Street',
   },
   {
     id: 'commons',
@@ -130,7 +130,7 @@ const profiles = [
     operations:
       'Commons provides cloud infrastructure, enterprise software and data services that support the technology needs of African institutions.  ',
     impact:
-      'Our investment in digital infrastructure supports productivity, secure connectivity and scalable enterprise technology across fast-growing African markets.',
+      'Danhassan is a strategic shareholder in Commons, holding 22.00% since the independent technology company\'s 2018 institutional round; CIO Kabiru Mohammed represents Danhassan as a Non-Executive Director on its board. The investment supports productivity, secure connectivity and scalable enterprise technology; earnings are recognised as associate income, not consolidated revenue.',
     url: 'https://foundry-se.vercel.app',
     link: 'Visit Commons',
   },

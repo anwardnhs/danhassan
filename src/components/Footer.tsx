@@ -3,7 +3,7 @@ import { SiteLink, type CorporatePageProps } from './CorporateLayout';
 
 const groups = [
   { title: 'The group', links: [['Corporate profile', 'about'], ['Our leadership', 'leadership#leadership-team'], ['Newsroom', 'newsroom']] },
-  { title: 'Our investments', links: [['Energy', 'portfolio#power'], ['Infrastructure', 'portfolio#engineering'], ['Hospitality & real estate', 'portfolio#property'], ['Trade & logistics', 'portfolio#rim'], ['Financial services', 'portfolio#lombard'], ['Technology', 'portfolio#commons']] },
+  { title: 'Our investments', links: [['Energy', 'portfolio#power'], ['Infrastructure', 'portfolio#engineering'], ['Hospitality & real estate', 'portfolio#property'], ['Trade & logistics', 'portfolio#rim'], ['Financial services', 'portfolio#broad-street'], ['Technology', 'portfolio#commons']] },
   { title: 'Investor centre', links: [['Investor relations', 'investors'], ['Reports and disclosures', 'investors#reports'], ['Contact us', 'contact']] },
 ];
 

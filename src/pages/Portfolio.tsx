@@ -5,8 +5,8 @@ import saeIcon from '../images/sae-icon.svg';
 import ironwoodMark from '../images/ironwood-mark.svg';
 import harborMark from '../images/harbor-mark.svg';
 import commonsIcon from '../images/commons-icon.svg';
-import blacksandIcon from '../images/blacksand-icon.png';
-import lombardImage from '../images/lombard-sector-portfolio.svg';
+import blacksandIcon from '../images/blacksand-mark.png';
+import broadStreetImage from '../images/broad-street-mark.png';
 
 const businesses = [
   {
@@ -20,7 +20,7 @@ const businesses = [
   },
   {
     id: 'blacksand',
-    tier: 'Strategic portfolio',
+    tier: 'Strategic investment',
     sector: 'Oil & gas',
     name: 'Blacksand',
     image: blacksandIcon,
@@ -47,7 +47,7 @@ const businesses = [
   },
   {
     id: 'rim',
-    tier: 'Strategic portfolio',
+    tier: 'Strategic investment',
     sector: 'Shipping & retail',
     name: 'RIM Holdings',
     image: '/rim-mark.png',
@@ -55,17 +55,17 @@ const businesses = [
     alt: 'RIM Holdings icon',
   },
   {
-    id: 'lombard',
-    tier: 'Strategic portfolio',
+    id: 'broad-street',
+    tier: 'Strategic investment',
     sector: 'Financial services',
-    name: 'Lombard HoldCo',
-    image: lombardImage,
-    iconOnly: false,
-    alt: 'Lombard HoldCo mark',
+    name: 'Broad Street',
+    image: broadStreetImage,
+    iconOnly: true,
+    alt: 'Broad Street mark',
   },
   {
     id: 'commons',
-    tier: 'Strategic portfolio',
+    tier: 'Strategic investment',
     sector: 'Technology',
     name: 'Commons',
     image: commonsIcon,
@@ -78,14 +78,14 @@ export default function Portfolio({ onNavigate, section }: CorporatePageProps) {
   const [activeFilter, setActiveFilter] = useState(
     section === 'power' || section === 'blacksand' ? 'power' :
     section === 'engineering' || section === 'property' || section === 'rim' ||
-    section === 'lombard' || section === 'commons' ? section : 'all',
+    section === 'broad-street' || section === 'commons' ? section : 'all',
   );
 
   useEffect(() => {
     setActiveFilter(
       section === 'power' || section === 'blacksand' ? 'power' :
       section === 'engineering' || section === 'property' || section === 'rim' ||
-      section === 'lombard' || section === 'commons' ? section : 'all',
+      section === 'broad-street' || section === 'commons' ? section : 'all',
     );
   }, [section]);
 
@@ -95,7 +95,7 @@ export default function Portfolio({ onNavigate, section }: CorporatePageProps) {
     ['engineering', 'Infrastructure'],
     ['property', 'Hotels & property'],
     ['rim', 'Shipping & retail'],
-    ['lombard', 'Financial services'],
+    ['broad-street', 'Financial services'],
     ['commons', 'Technology'],
   ];
 

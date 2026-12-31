@@ -31,13 +31,17 @@ export const rimAssociateProfitTrillions =
 export const danhassanRimEarningsTrillions =
   rimAssociateProfitTrillions * rimInterests.danhassan;
 
-// Illustrative full-year share of Lombard's ₦360B FY2025 profit.
+// Illustrative full-year share of Broad Street Financial Group's ₦360B FY2025 profit.
 export const blacksandInterest = 0.165;
 export const blacksandNetIncomeTrillions = 6.5 * 1500 / 1000;
 export const danhassanBlacksandEarningsTrillions = blacksandNetIncomeTrillions * blacksandInterest;
-export const lombardInterest = 0.186;
-export const lombardMarketCapTrillions = 6.5;
-export const danhassanLombardEarningsTrillions = 0.360 * lombardInterest;
+export const broadStreetInterest = 0.186;
+export const broadStreetMarketCapTrillions = 6.5;
+export const danhassanBroadStreetEarningsTrillions = 0.360 * broadStreetInterest;
+// Backwards-compatible aliases for any importers still using the former names.
+export const lombardInterest = broadStreetInterest;
+export const lombardMarketCapTrillions = broadStreetMarketCapTrillions;
+export const danhassanLombardEarningsTrillions = danhassanBroadStreetEarningsTrillions;
 // Illustrative Commons contribution, based on FY2025 revenue and an assumed net margin.
 export const commonsInterest = 0.22;
 export const commonsRevenueUSDTrillions = 0.0052;
@@ -54,7 +58,7 @@ const referenceMarketCapTrillions =
 const referenceEarningsMultiple =
   referenceMarketCapTrillions / historicalFinancials.netIncomeTrillions;
 const projectedNetIncomeTrillions =
-  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanLombardEarningsTrillions + danhassanBlacksandEarningsTrillions + danhassanCommonsEarningsTrillions;
+  historicalFinancials.netIncomeTrillions + danhassanRimEarningsTrillions + danhassanBroadStreetEarningsTrillions + danhassanBlacksandEarningsTrillions + danhassanCommonsEarningsTrillions;
 
 export const groupEstimates = {
   revenueTrillions: historicalFinancials.revenueTrillions,

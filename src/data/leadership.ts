@@ -12,6 +12,7 @@ import basseyImage from '../images/bassey.png';
 import adamuImage from '../images/adamu.png';
 import blessingImage from '../images/blessing.png';
 import chinweImage from '../images/chinwe.png';
+import fatimaImage from '../images/fatima.png';
 import rajeshImage from '../images/rajesh.png';
 import bayoImage from '../images/bayo.png';
 import folakeImage from '../images/folake.png';
@@ -24,7 +25,7 @@ export const rimLeader = {
   category: 'Segment CEO',
   image: fataiImage,
   portraitClass: 'portrait-rim-chair',
-  bio: 'Fatai Imrani is Chairman and Chief Executive Officer of RIM Holdings Limited, overseeing its shipping, logistics, and retail businesses. He also serves as a Non-Executive Director of Danhassan & Co., bringing an operating perspective on maritime trade, supply chains, and consumer markets to the board.',
+  bio: 'Fatai Imrani worked in shipping, warehousing and distribution in Lagos before he assembled RIM Holdings between 2018 and 2020. He is Chairman and Chief Executive Officer of RIM Holdings Limited. He is also a Non-Executive Director of Danhassan & Co.',
 };
 
 
@@ -33,74 +34,93 @@ export const rimLeader = {
 export const executiveManagement = [
   {
     name: 'Anwar Alhassan',
-    role: 'Group Chief Executive Officer',
-    bio: 'As Group CEO, he leads corporate strategy, capital allocation, and overall performance of the Group and its operating companies. He has over 20 years of experience in infrastructure investment, project development, and operational management across Africa.  ',
-    category: 'GCEO',
+    role: 'Chief Executive Officer',
+    bio: 'Anwar Alhassan studied economics at Ahmadu Bello University. He joined Danhassan in 2002 as a project appraisal analyst and later worked on the group restructure and the 2008 Broad Street recapitalisation. He is Chief Executive Officer of Danhassan & Co.',
+    category: 'C-Suite',
+    tier: 'C-Suite',
     image: anwarImage
   },
   {
     name: 'Femi Ayodeji',
-    role: 'Group Chief Financial Officer',
-    bio: 'As Group CFO, he oversees financial reporting, treasury, capital markets activity, and balance sheet discipline. He has over 15 years of experience in financial management and investor relations.',
-    category: 'Executive',
+    role: 'Chief Financial Officer',
+    bio: 'Femi Ayodeji studied accounting at the University of Lagos and qualified as a chartered accountant. He worked in audit and treasury before joining Danhassan in 2011. He is Chief Financial Officer and a Non-Executive Director of Blacksand Plc.',
+    category: 'C-Suite',
+    tier: 'C-Suite',
     image: femiImage
   },
   {
     name: 'Kabiru Mohammed',
-    role: 'Group Chief Investment Officer',
-    bio: 'As Group CIO, he directs investment strategy, portfolio construction, and evaluation of new infrastructure opportunities across core sectors. He has over 10 years of experience in infrastructure investment and project finance.',
-    category: 'Executive',
+    role: 'Chief Investment Officer',
+    bio: 'Kabiru Mohammed studied at Ahmadu Bello University and took a masters degree in finance at the London School of Economics. He worked in project finance before joining Danhassan in 2014. He is Chief Investment Officer of Danhassan & Co.',
+    category: 'C-Suite',
+    tier: 'C-Suite',
     image: kabiruImage
   },
   {
+    name: 'Adamu Galadima',
+    role: 'Chief Legal Officer',
+    bio: 'Adamu Galadima read law at Ahmadu Bello University and practised commercial law in Abuja. He joined Danhassan in 2010 and worked on its power sector transactions. He is Chief Legal Officer of Danhassan & Co.',
+    category: 'C-Suite',
+    tier: 'C-Suite',
+    image: adamuImage
+  },
+  {
     name: 'Dr. Rajesh Kumar',
-    role: 'Group Chief Operating Officer',
-    bio: 'As Group COO, he oversees operational excellence, project execution, and performance management across the Group’s infrastructure assets. He has over 15 years of experience in engineering, operations, and project management.  ',
-    category: 'Executive',
+    role: 'Executive Vice President, Operations',
+    bio: 'Dr Rajesh Kumar is a mechanical engineer. He built industrial plants in India and the Gulf before moving to Nigeria. He is Executive Vice President, Operations, at Danhassan & Co. and Chairman of Ironwood Engineering Limited.',
+    category: 'Executive Vice Presidents',
+    tier: 'Executive Vice Presidents',
     image: rajeshImage
   },
   {
     name: 'Mrs. Blessing Adeyemi',
     role: 'Executive Vice President, Strategy & Corporate Development',
-    bio: 'Leads corporate strategy, business development, and market intelligence to drive growth and innovation across the Group’s portfolio. She has over 12 years of experience in strategic planning and corporate development. ',
-    category: 'Senior',
+    bio: 'Mrs Blessing Adeyemi studied economics at the University of Ibadan and took an MBA at Lagos Business School. She worked in corporate planning and joined Danhassan in 2013. She is Executive Vice President, Strategy and Corporate Development.',
+    category: 'Executive Vice Presidents',
+    tier: 'Executive Vice Presidents',
     image: blessingImage
-  },
-  {
-    name: 'Adamu Galadima',
-    role: 'Chief Legal Officer',
-    bio: 'Leads legal affairs, corporate governance, and regulatory compliance across the Group’s operations. He has over 15 years of experience in corporate law and infrastructure project advisory.  ',
-    category: 'Senior',
-    image: adamuImage
   },
   {
     name: 'Chizoma Kalu',
     role: 'Senior Vice President, People & Culture',
-    bio: 'Leads human capital strategy, talent management, and organizational development across the Group. She has over 10 years of experience in HR leadership and workforce planning.',
-    category: 'Senior',
+    bio: 'Chizoma Kalu studied psychology at the University of Lagos. She worked in industrial human resources before joining Danhassan in 2015. She is Senior Vice President, People and Culture, at Danhassan & Co., where the workforce is about 25,200 employees.',
+    category: 'Senior Vice Presidents',
+    tier: 'Senior Vice Presidents',
     image: chinweImage
+  },
+  {
+    name: 'Mrs. Fatima Bello',
+    role: 'Senior Vice President, Corporate Affairs',
+    bio: 'Mrs Fatima Bello studied mass communication at Bayero University, Kano. She worked in Nigerian newspapers for fifteen years and later in government relations. She joined Danhassan in 2019 and is Senior Vice President, Corporate Affairs.',
+    category: 'Senior Vice Presidents',
+    tier: 'Senior Vice Presidents',
+    image: fatimaImage
+  },
+  {
+    name: 'Engr. Dr. Obi Maduka',
+    role: 'Managing Director/CEO, South Atlantic Energy Plc',
+    bio: 'Engr Dr Obi Maduka studied electrical engineering at the University of Nigeria, Nsukka, and holds a doctorate in power systems. He worked in power station operations and joined South Atlantic Energy after 2013. He is its Managing Director and CEO.',
+    category: 'Operating Company Leaders',
+    tier: 'Operating Company Leaders',
+    image: obiImage
   },
   {
     name: 'Engr. Bayo Adetunji',
     role: 'Managing Director/CEO, Ironwood Engineering Limited',
-    bio: 'Leads Ironwood’s engineering, procurement, and construction services, ensuring delivery of high-quality infrastructure projects across the Group’s energy and industrial assets.',
-    category: 'Segment CEO',
+    bio: 'Engr Bayo Adetunji studied civil engineering at Obafemi Awolowo University. He started as a site engineer and later managed industrial and power projects. He is Managing Director and Chief Executive Officer of Ironwood Engineering Limited.',
+    category: 'Operating Company Leaders',
+    tier: 'Operating Company Leaders',
     image: bayoImage
   },
   {
     name: 'Arc. Folake Williams',
     role: 'Managing Director/CEO, Harbor & Hedge Properties Limited',
-    bio: 'Leads Harbor & Hedge’s real estate development and property management operations, focusing on sustainable urban development and value creation across the Group’s real estate portfolio.',
-    category: 'Segment CEO',
+    bio: 'Arc Folake Williams is an architect. She trained at the University of Lagos and worked in development and asset management. She joined Danhassan in 2021 to run Harbor & Hedge and is its Managing Director and CEO.',
+    category: 'Operating Company Leaders',
+    tier: 'Operating Company Leaders',
     image: folakeImage
   },
-  {
-    name: 'Engr. Dr. Obi Maduka',
-    role: 'Group Managing Director/CEO, South Atlantic Energy Plc',
-    bio: 'Leads South Atlantic Energy’s power generation and energy infrastructure operations, driving innovation and operational excellence across the Group’s energy assets.',
-    category: 'Segment CEO',
-    image: obiImage
-  },
+
 ];
 
 export const boardOfDirectors = [
@@ -109,24 +129,24 @@ export const boardOfDirectors = [
       members: [
         {
           name: 'Anwar Alhassan',
-          role: 'Group CEO',
+          role: 'CEO',
           category: 'Executive',
           image: anwarImage,
-          bio: 'Anwar Alhassan is CEO of Danhassan & Co, Plc. He has over 20 years of experience in infrastructure investment, project development, and operational management across Africa. Board Committee: Strategy & Innovation. '
+          bio: 'Anwar Alhassan studied economics at Ahmadu Bello University. He joined Danhassan in 2002 as a project appraisal analyst and later worked on the group restructure and the 2008 Broad Street recapitalisation. He is Chief Executive Officer and an Executive Director.'
         },
         {
           name: 'Femi Ayodeji',
-          role: 'Group CFO',
+          role: 'CFO',
           category: 'Executive',
           image: femiImage,
-          bio: 'Femi Ayodeji is the Group CFO of Danhassan & Co, Plc. He has over 15 years of experience in financial management and capital markets. Board Committee: Finance & Investment.'
+          bio: 'Femi Ayodeji studied accounting at the University of Lagos and qualified as a chartered accountant. He worked in audit and treasury before joining Danhassan in 2011. He is Chief Financial Officer, Executive Director, and a Non-Executive Director of Blacksand Plc.'
         },
         {
           name: 'Kabiru Mohammed',
-          role: 'Group CIO',
+          role: 'CIO',
           category: 'Executive',
           image: kabiruImage,
-          bio: 'Kabiru Mohammed is the Group CIO of Danhassan & Co, Plc. He has over 10 years of experience in investment strategy and portfolio management. Board Committee: Strategy & Innovation.'
+          bio: 'Kabiru Mohammed studied at Ahmadu Bello University and took a masters degree in finance at the London School of Economics. He worked in project finance before joining Danhassan in 2014. He is Chief Investment Officer and an Executive Director.'
         }
       ]
   },
@@ -138,35 +158,35 @@ export const boardOfDirectors = [
           role: 'Chairman',
           category: 'Non-Executive',
           image: abdullahiImage,
-          bio: 'Alhaji Abdullahi Alhassan is the Non-Executive Chairman of Danhassan & Co, Plc. He is a former Managing Director/CEO (1998–2007). Provides board stewardship and continuity of vision across strategy, capital allocation, and succession governance.'
+          bio: 'Alhaji Abdullahi Alhassan, CFR, worked in the Kano trading business that became Danhassan. He was Managing Director and Chief Executive Officer from 1998 to 2007. He has been Non-Executive Chairman of Danhassan & Co. since 2008.'
         },
         {
           name: 'Arjun Mehta',
 
           category: 'Non-Executive',
           image: arjunImage,
-          bio: 'Arjun Mehta is a Non-Executive Director of Danhassan & Co, Plc. He is a seasoned investment banker and infrastructure investor with over 20 years of experience in capital markets and project finance. Serves on the Finance & Investment Committee, advising on capital structure, funding strategy, and risk management.'
+          bio: 'Arjun Mehta studied at the London School of Economics. He worked in investment banking and infrastructure finance in Mumbai and London. He is a Non-Executive Director of Danhassan & Co. and Chairman of South Atlantic Energy Plc.'
         },
         {
           name: 'Ahmed Al-Mansour',
 
           category: 'Non-Executive',
           image: ahmedImage,
-          bio: 'Ahmed Al-Mansour is the Chief Executive Officer of Gulf Energy Holdings (UAE). He brings 15+ years of power sector leadership and serves as Chair of the Audit & Risk Committee, strengthening enterprise risk management and compliance.'
+          bio: 'Ahmed Al-Mansour worked in the Gulf power sector in generation investment and utility operations. He is Chief Executive Officer of Gulf Energy Holdings in the United Arab Emirates. He is a Non-Executive Director of Danhassan & Co.'
         },
         {
           name: 'Mrs. Amina Bala, SAN',
 
           category: 'Non-Executive',
           image: aminaImage,
-          bio: 'Amina Bala is a Senior Advocate of Nigeria and former Attorney General of Kaduna State. She serves on the Audit & Risk Committee, providing legal oversight and governance expertise.'
+          bio: 'Mrs Amina Bala, SAN, read law at Ahmadu Bello University. She served as Attorney General of Kaduna State, then returned to private practice. She is a Non-Executive Director of Danhassan & Co. and Chairman of Harbor & Hedge Properties Limited.'
         },
         {
           name: 'Henry Oboli',
 
           category: 'Non-Executive',
           image: emekaImage,
-          bio: 'Henry Oboli is a Non-Executive Director of Danhassan & Co, Plc. He is a seasoned executive with extensive experience in infrastructure development and project management. Serves on the Strategy & Innovation Committee, driving growth and transformation initiatives.'
+          bio: 'Henry Oboli trained as a civil engineer. He has worked on infrastructure programmes as an engineer, a contractor and a client. He is a Non-Executive Director of Danhassan & Co. and chairs its Strategy and Innovation Committee.'
         },
         { ...rimLeader, role: 'Non-Executive Director', category: 'Non-Executive' }
       ]
@@ -179,21 +199,21 @@ export const boardOfDirectors = [
 
           category: 'Independent',
           image: mansurImage,
-          bio: 'Dr. Mansur Bature is an independent director of Danhassan & Co, Plc. He is a former Director-General of the Nigerian Investment Promotion Commission and brings extensive experience in investment promotion, policy development, and economic strategy. Serves on the Finance & Investment Committee, advising on investment strategy and capital allocation.'
+          bio: 'Dr Mansur Bature is an economist. He served as Director-General of the Nigerian Investment Promotion Commission, where he worked on investment policy. He is an Independent Director of Danhassan & Co. and a member of its Finance and Investment Committee.'
         },
         {
           name: 'Ms. Sarah Adebanjo',
 
           category: 'Independent',
           image: sarahImage,
-          bio: 'Ms. Sarah Adebanjo is an independent director of Danhassan & Co, Plc. She is a former executive in the energy sector and brings expertise in corporate governance, sustainability, and stakeholder engagement. Serves on the Audit & Risk Committee, providing oversight on risk management and compliance. '
+          bio: 'Ms Sarah Adebanjo worked in the energy sector in corporate affairs, sustainability reporting and host community agreements. She is an Independent Director of Danhassan & Co. and chairs its Audit and Risk Committee.'
         },
         {
           name: 'Engr. Bassey Effiong',
 
           category: 'Independent',
           image: basseyImage,
-          bio: 'Engr. Bassey Effiong is an independent director of Danhassan & Co, Plc. He is a seasoned engineer with extensive experience in power systems and infrastructure development. Serves on the Technical & Operations Committee, advising on asset reliability and performance.'
+          bio: 'Engr Bassey Effiong is a power systems engineer. He has worked in network planning, transmission and the operation of large electricity assets. He is an Independent Director of Danhassan & Co. and chairs its Technical and Operations Committee.'
         }
       ]
     }

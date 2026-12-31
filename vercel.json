@@ -32,6 +32,8 @@
     { "source": "/company", "destination": "/index.html" },
     { "source": "/company/:path*", "destination": "/index.html" },
     { "source": "/investors/:path*", "destination": "/index.html" },
+    { "source": "/investment/:path*", "destination": "/index.html" },
+    { "source": "/newsroom/:path*", "destination": "/index.html" },
     {
       "source": "/about",
       "destination": "/index.html"

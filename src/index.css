@@ -336,9 +336,10 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-.leader-dialog { display: grid; grid-template-columns: .85fr 1.15fr; width: min(900px, calc(100% - 32px)); max-width: 900px; padding: 0; gap: 0; border: 0; border-radius: 0 !important; max-height: 85svh; overflow-y: auto; }
-.leader-dialog-image { min-height: 440px; background: #f0f2f5; }
-.leader-dialog-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.leader-dialog { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); width: min(920px, calc(100% - 32px)); max-width: 920px; padding: 0; gap: 0; border: 0; border-radius: 0 !important; max-height: min(88svh, 780px); overflow: hidden; }
+.leader-dialog-image { align-self: start; width: 100%; height: auto; min-height: 0; aspect-ratio: 3 / 4; max-height: min(88svh, 780px); overflow: hidden; background: #e7e9e5; }
+.leader-dialog-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.leader-dialog-copy { overflow-y: auto; min-height: 0; max-height: min(88svh, 780px); }
 .leader-dialog-copy { padding: 65px 42px 48px; }
 .leader-dialog-copy h2 { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 400; font-size: 33px; line-height: 1.35; margin: 22px 0; letter-spacing: -.04em; }
 .leader-dialog-copy p:last-child { color: var(--body); font-size: 16px; line-height: 1.95; }
@@ -349,5 +350,5 @@ main:focus { outline: none; }
 .page-newsroom .content-section:nth-of-type(3) .grid > div { border-width: 1px 0 0; padding-inline: 0; }
 .page-newsroom .content-section:nth-of-type(3) .grid h4 { line-height: 1.5; }
 
-@media (max-width: 640px) { .leader-dialog { grid-template-columns: 1fr; max-height: 90svh; } .leader-dialog-image { min-height: 0; height: 280px; } .leader-dialog-copy { padding: 30px 24px; } .leader-dialog-copy h2 { font-size: 28px; } .story-dialog { padding: 40px 24px; } .story-dialog h2 { font-size: 25px; }   }
+@media (max-width: 640px) { .leader-dialog { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); max-height: 92svh; } .leader-dialog-image { min-height: 0; height: auto; aspect-ratio: 4 / 3; max-height: 300px; } .leader-dialog-copy { max-height: none; } .leader-dialog-copy { padding: 30px 24px; } .leader-dialog-copy h2 { font-size: 28px; } .story-dialog { padding: 40px 24px; } .story-dialog h2 { font-size: 25px; }   }
 

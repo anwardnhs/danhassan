@@ -66,7 +66,7 @@ export const saeOperations = [
     summary:
       "High-efficiency gas-fired generation anchoring industrial estates, commercial corridors, and grid stability around the clock.",
     description:
-      "Modern African economies run on predictable frequency and uninterrupted voltage. Our combined-cycle gas plants convert domestic fuel into dependable baseload power at lower heat rates than legacy open-cycle stations—providing the spinning reserve that makes wider renewable integration possible.",
+      "Modern African economies run on predictable frequency and uninterrupted voltage. Our combined-cycle gas plants convert domestic fuel into dependable baseload power at lower heat rates than legacy open-cycle stations, providing the spinning reserve that makes wider renewable integration possible.",
     specs: [
       ["Grid role", "Baseload & fast-ramping peak"],
       ["Technology", "Combined-cycle gas turbines (CCGT)"],
@@ -123,7 +123,7 @@ export const saeOperations = [
     summary:
       "Coastal and highland wind assessment paired with battery energy storage systems to smooth variability and extend clean supply.",
     description:
-      "A modern utility does not bet on a single resource. Our development pipeline evaluates wind corridors alongside utility-scale lithium-iron-phosphate battery storage—shifting clean daytime and evening generation directly into peak demand windows.",
+      "A modern utility does not bet on a single resource. Our development pipeline evaluates wind corridors alongside utility-scale lithium-iron-phosphate battery storage, shifting clean daytime and evening generation directly into peak demand windows.",
     specs: [
       ["Grid role", "Frequency response & peak shifting"],
       ["Pipeline focus", "Hybrid wind-solar-storage corridors"],
@@ -181,7 +181,7 @@ export const saeTimeline = [
   [
     "2026",
     "Integrated transition platform",
-    "Operating as a Danhassan & Co. company across thermal, hydro, solar, storage, and grid networks—focused on affordable, bankable, lower-carbon power.",
+    "Operating as a Danhassan & Co. company across thermal, hydro, solar, storage, and grid networks, focused on affordable, bankable, lower-carbon power.",
   ],
 ];
 
@@ -198,7 +198,7 @@ export const saeArticles = [
       "Adding megawatts of solar is only half the engineering challenge. Keeping frequency steady when clouds roll over an industrial estate is the other half.",
     paragraphs: [
       "Across West Africa, public conversation around electricity often frames thermal and renewable generation as rival camps. In a real control room, they solve different problems. Solar delivers low-cost energy during daylight hours; hydropower provides renewable inertia; high-efficiency combined-cycle gas turbines absorb sudden swings in load after sundown.",
-      "South Atlantic Energy invests across the full stack because our customers—manufacturers, hospitals, cold chains, and urban utilities—measure performance by uptime, not announcements. Every megawatt of solar we bring online performs better when backed by fast-ramping capacity and disciplined substation protection.",
+      "South Atlantic Energy invests across the full stack because our customers, manufacturers, hospitals, cold chains, and urban utilities, measure performance by uptime, not announcements. Every megawatt of solar we bring online performs better when backed by fast-ramping capacity and disciplined substation protection.",
       "Over the next decade, falling battery storage costs will allow hybrid solar-plus-storage sites to carry a larger share of evening demand. Until then, pairing pragmatic gas-fired reliability with aggressive clean-generation buildout remains the fastest, most affordable path to industrial growth.",
     ],
   },
@@ -214,7 +214,7 @@ export const saeArticles = [
       "Before building the next greenfield plant, strengthening transformers, protection relays, and evacuation corridors unlocks power already paid for.",
     paragraphs: [
       "A generation station operating at 98% mechanical availability can still under-deliver if the switchyard connecting it to load is congested or poorly protected. Technical losses, tripped feeders, and transformer derating quietly erode the return on every naira invested in turbines and panels.",
-      "Our engineering teams treat interconnection infrastructure as a first-class asset—not an afterthought. Regular dissolved-gas analysis on power transformers, automated fault-clearing schemes, and coordinated outage windows keep megawatts flowing efficiently from generator busbar to customer substation.",
+      "Our engineering teams treat interconnection infrastructure as a first-class asset, not an afterthought. Regular dissolved-gas analysis on power transformers, automated fault-clearing schemes, and coordinated outage windows keep megawatts flowing efficiently from generator busbar to customer substation.",
       "Working alongside Ironwood Engineering Limited, we build grid upgrades designed to survive harsh coastal humidity, peak seasonal heat, and rapid urban expansion.",
     ],
   },
@@ -230,7 +230,7 @@ export const saeArticles = [
       "Bankable energy infrastructure starts with realistic tariffs, aligned incentives, and transparent operational reporting.",
     paragraphs: [
       "Electricity projects are multi-decade commitments. A power purchase agreement that looks attractive in a spreadsheet fails quickly if it ignores currency volatility, seasonal hydrology, fuel-supply logistics, or maintenance reserves.",
-      "At South Atlantic Energy, commercial structuring happens alongside engineering due diligence. We match asset technology to real customer load profiles—pairing steady hydro and thermal baseload with daytime solar—so off-takers achieve lower blended energy costs than self-generation.",
+      "At South Atlantic Energy, commercial structuring happens alongside engineering due diligence. We match asset technology to real customer load profiles, pairing steady hydro and thermal baseload with daytime solar, so off-takers achieve lower blended energy costs than self-generation.",
       "As a Danhassan & Co. company, we take the long view on capital stewardship: protecting asset integrity through market cycles and earning customer trust one billing period at a time.",
     ],
   },
@@ -263,7 +263,7 @@ export const saeCommitments = [
     summary:
       "As a Danhassan & Co. company, our board balances technical engineering judgement with independent audit, risk, and compliance oversight.",
     policy:
-      "Financial controls, procurement tendering, and environmental monitoring follow clear delegated authorities reviewed by the Board Audit & Risk Committee. Related-party transactions—including EPC contracts with sister company Ironwood Engineering Limited—are conducted on arm’s-length commercial terms.",
+      "Financial controls, procurement tendering, and environmental monitoring follow clear delegated authorities reviewed by the Board Audit & Risk Committee. Related-party transactions, including EPC contracts with sister company Ironwood Engineering Limited, are conducted on arm’s-length commercial terms.",
   },
 ];
 

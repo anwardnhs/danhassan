@@ -629,7 +629,7 @@ function Governance() {
         <div>
           <p>
             Danhassan &amp; Co. holds 36% of RIM Holdings and is its largest
-            shareholder. RIM Holdings also has its own board and operating
+            shareholder, not its parent or owner. RIM Holdings is independent, with its own board and operating
             leadership.
           </p>
           <p>
@@ -807,7 +807,7 @@ function Contact() {
       rimBusinesses.find((item) => item.id === topic)?.name ||
       "General enquiry";
     const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nOrganisation: ${data.get("organisation")}\nTopic: ${selectedTopic}\n\n${data.get("message")}`;
-    window.location.href = `mailto:hello@rimholdco.com?subject=${encodeURIComponent(`${selectedTopic} — ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hello@rimholdco.com?subject=${encodeURIComponent(`${selectedTopic}: ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
     setStatus(
       "Review and send the draft in your email app to complete your enquiry. If no app opened, email hello@rimholdco.com directly.",
     );
@@ -1101,12 +1101,12 @@ export default function RimSite() {
                 Perspectives <ArrowUpRight size={16} />
               </Link>
               <a href="/portfolio#rim">
-                Danhassan & Co. <ArrowUpRight size={16} />
+                Danhassan &amp; Co., largest shareholder <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited. A Danhassan company.</p>
+            <p>© {new Date().getFullYear()} RIM Holdings Limited. An independent company; Danhassan &amp; Co. is its largest shareholder.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />

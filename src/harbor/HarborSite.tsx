@@ -12,6 +12,7 @@ import {
   type HarborProperty,
 } from "./content";
 import "./harbor.css";
+import UniverseRibbon from "../components/UniverseRibbon";
 
 const base = "/harbor";
 const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base);
@@ -1159,6 +1160,7 @@ export default function HarborSite() {
 
   return (
     <div className={`harbor-site ${!section ? "hh-home" : "hh-inner"} ${hasImageHero ? "hh-image-hero-page" : ""}`}>
+      <UniverseRibbon current="harbor" />
       <header className={`hh-header ${scrolled ? "hh-header-scrolled" : ""}`}>
         <div className="hh-wrap">
           <Brand />
