@@ -36,8 +36,8 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
     appointments: 'Managing Director & CEO of Ironwood Engineering Limited.',
   },
   'Arc. Folake Williams': {
-    background: 'Williams trained as an architect at the University of Lagos and registered with the Architects Registration Council of Nigeria. She worked in mixed-use development and asset management for fifteen years. She joined Danhassan in 2021, when Harbor & Hedge was formed from its hotels and property businesses. She is Managing Director and Chief Executive Officer of Harbor & Hedge Properties Limited.',
-    appointments: 'Managing Director & CEO of Harbor & Hedge Properties Limited.',
+    background: 'Williams trained as an architect at the University of Lagos and registered with the Architects Registration Council of Nigeria. She worked in mixed-use development and asset management for fifteen years. She joined Danhassan in 2021, when Harbor & Hedge was formed from its hotels and property businesses. She is Managing Director and Chief Executive Officer of Harbor & Hedge Limited.',
+    appointments: 'Managing Director & CEO of Harbor & Hedge Limited.',
   },
   'Engr. Dr. Obi Maduka': {
     background: 'Maduka studied electrical engineering at the University of Nigeria, Nsukka. He later took a doctorate in power systems while working in power station operations. He managed plant operations and generation expansion for a regional generation business. He joined South Atlantic Energy after the 2013 power sector privatisation. He is Managing Director and Chief Executive Officer of South Atlantic Energy Plc.',
@@ -56,8 +56,8 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
     appointments: 'Non-Executive Director of Danhassan & Co. Member of the Audit & Risk Committee.',
   },
   'Mrs. Amina Bala, SAN': {
-    background: 'Bala read law at Ahmadu Bello University and was called to the Nigerian Bar. She worked in public and commercial law and served as Attorney General of Kaduna State. She was later elevated to Senior Advocate of Nigeria and returned to private practice. She is a Non-Executive Director of Danhassan & Co. and Chairman of Harbor & Hedge Properties Limited.',
-    appointments: 'Non-Executive Director of Danhassan & Co. Member of the Audit & Risk Committee. Chairman of Harbor & Hedge Properties Limited.',
+    background: 'Bala read law at Ahmadu Bello University and was called to the Nigerian Bar. She worked in public and commercial law and served as Attorney General of Kaduna State. She was later elevated to Senior Advocate of Nigeria and returned to private practice. She is a Non-Executive Director of Danhassan & Co. and Chair of Harbor & Hedge Limited.',
+    appointments: 'Non-Executive Director of Danhassan & Co. Member of the Audit & Risk Committee. Chair of Harbor & Hedge Limited.',
   },
   'Henry Oboli': {
     background: 'Oboli trained as a civil engineer. He has worked on infrastructure programmes in three roles: as an engineer, as a contractor and as the client. His work has covered design, construction and commissioning of roads, bridges and industrial facilities in Nigeria. He is a Non-Executive Director of Danhassan & Co. He chairs its Strategy and Innovation Committee.',

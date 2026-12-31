@@ -300,16 +300,19 @@ export default function Investors({ onNavigate }: CorporatePageProps) {
           <h2>Investing across the value chain.</h2>
         </div>
         <p>
-          Our interests in shipping, logistics, and retail extend the portfolio into the movement and distribution of goods. RIM Holdings is an independent company led by its own management team; Danhassan is its largest shareholder, with board representation rather than control.
+          Our interests in shipping, logistics, and retail extend the portfolio
+          into the movement and distribution of goods. Established management
+          teams lead the businesses, with long-term investment and board
+          oversight supporting their development.
         </p>
         <PageLink page="portfolio#rim" onNavigate={onNavigate}>
           Explore shipping & logistics
         </PageLink>
-        <p>Blacksand Plc, an independent listed company in which Danhassan holds a strategic stake, operates across exploration, refining, gas and international energy markets.</p>
+        <p>Blacksand Plc operates across exploration, refining, gas and international energy markets.</p>
         <PageLink page="portfolio#blacksand" onNavigate={onNavigate}>Explore Blacksand</PageLink>
         <p>Our financial services investment gives the group exposure to banking, capital markets, asset management and insurance through Broad Street Financial Group Plc, a long-term associate investment.</p>
         <PageLink page="portfolio#broad-street" onNavigate={onNavigate}>Explore financial services</PageLink>
-        <p>Our strategic stake in Commons, an independent technology company, supports the digital systems behind banking, public services and enterprise operations, from cloud hosting to the software that manages critical workflows.</p>
+        <p>Our technology investments support the digital systems behind banking, public services and enterprise operations, from cloud hosting to the software that manages critical workflows.</p>
         <PageLink page="portfolio#commons" onNavigate={onNavigate}>Explore technology & digital services</PageLink>
       </section>
 

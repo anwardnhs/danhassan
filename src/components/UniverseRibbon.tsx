@@ -22,7 +22,7 @@ const parentBase =
 const companies: { id: string; name: string; href: string }[] = [
   { id: "sae", name: "South Atlantic Energy", href: `${parentBase}/sae` },
   { id: "ironwood", name: "Ironwood Engineering", href: `${parentBase}/investment/engineering` },
-  { id: "harbor", name: "Harbor & Hedge", href: `${parentBase}/harbor` },
+  { id: "harbor", name: "Harbor & Hedge", href: parentBase ? "/" : "/harbor" },
   { id: "blacksand", name: "Blacksand (investment)", href: `${parentBase}/investment/blacksand` },
   { id: "rim", name: "RIM Holdings (investment)", href: `${parentBase}/rim` },
   { id: "broad-street", name: "Broad Street Financial Group (investment)", href: `${parentBase}/investment/broad-street` },

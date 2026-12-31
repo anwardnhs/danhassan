@@ -2094,3 +2094,11 @@
 .hh-highlight-list li:last-child {
   border-bottom: 1px solid var(--hh-line);
 }
+
+/* Home header sits below the 38px universe ribbon until scrolled */
+.hh-home .hh-header { top: 38px; transition: top 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.hh-home .hh-header.hh-header-scrolled { top: 0; }
+.hh-person-photo { display: block; width: 96px; aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 16px; }
+.hh-person-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.hh-bio-photo { width: 150px; aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 22px; }
+.hh-bio-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }

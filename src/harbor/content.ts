@@ -1,4 +1,5 @@
 import folakePortrait from "../images/folake.png";
+import aminaPortrait from "../images/amina.png";
 
 export type HarborProperty = {
   id: string;
@@ -31,6 +32,7 @@ export type HarborProperty = {
 
 export const harborMedia = {
   folakePortrait,
+  aminaPortrait,
   src: (name: string) => `/harbor-assets/${name}-1920.jpg`,
   srcSet: (name: string) =>
     `/harbor-assets/${name}-960.jpg 960w, /harbor-assets/${name}-1920.jpg 1920w`,
@@ -930,16 +932,17 @@ export const developmentStages = [
   ],
 ];
 
-export const harborBoard = [
+export const harborBoard: { name: string; role: string; bio: string; image?: string }[] = [
   {
-    name: "Alhaji Abdullahi Alhassan, CFR",
-    role: "Chairman of the Board",
-    bio: "As board chair, Alhaji Abdullahi Alhassan guides the company’s long-term direction and governance. He oversees the board’s work on strategy, accountability and durable growth across hospitality and real estate.",
+    name: "Mrs. Amina Bala, SAN",
+    role: "Chair",
+    image: aminaPortrait,
+    bio: "Mrs Amina Bala, SAN, read law at Ahmadu Bello University and served as Attorney General of Kaduna State before returning to private practice. She is a Non-Executive Director of Danhassan & Co., a member of its Audit & Risk Committee, and Chair of Harbor & Hedge Limited.",
   },
   {
     name: "Arc. Folake Williams",
     role: "Managing Director & CEO",
-    bio: "Arc. Folake Williams spent many years with Danhassan & Co. and led its real estate division before that business was carved out to form Harbor & Hedge. As Managing Director & CEO, she oversees the company’s hotel, residential and commercial businesses, from development and investment decisions to the teams responsible for each property.",
+    bio: "Arc. Folake Williams spent many years with Danhassan & Co. and led its real estate division before that business was carved out in 2021 to form Harbor & Hedge. As Managing Director & CEO, she oversees the company’s hotel, residential and commercial businesses, from development and investment decisions to the teams responsible for each property.",
   },
   {
     name: "Femi Ayodeji",

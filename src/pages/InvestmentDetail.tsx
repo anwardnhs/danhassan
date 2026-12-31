@@ -79,7 +79,7 @@ const profiles = [
     operations:
       'RIM Holdings provides shipping, logistics and retail services that connect African producers to regional and international markets.',
     impact:
-      'Danhassan is the largest shareholder in RIM Holdings, an independent company it neither founded nor controls, with board representation. The stake gives exposure to essential consumption, regional trade and the infrastructure that connects supply to demand; earnings are recognised as associate income, not consolidated revenue.',
+      'Our investment in logistics and retail gives Danhassan exposure to essential consumption, regional trade and the infrastructure that connects supply to demand.',
     url: '/rim',
     link: 'Visit RIM Holdings',
   },
@@ -96,7 +96,7 @@ const profiles = [
     operations:
       'Blacksand manages oil and gas exploration, production, refining and trading operations across Nigeria and international markets.',
     impact:
-      'Danhassan holds a strategic minority stake in Blacksand Plc, an independent listed company founded in Kano in 1952 and led by its own chief executive, represented on its board by CFO Femi Ayodeji as shareholder-representative Non-Executive Director. The investment provides exposure to essential commodities and long-duration cash-flow potential; earnings are recognised as associate income, not consolidated revenue.',
+      'Our investment in energy production and trading provides exposure to essential commodities, integrated operating capabilities and long-duration cash-flow potential.',
     url: 'https://blacksand.vercel.app',
     link: 'Visit Blacksand',
   },
@@ -113,7 +113,7 @@ const profiles = [
     operations:
       'Broad Street provides banking, investment and insurance services that support the financial needs of individuals, businesses and institutions across Africa.',
     impact:
-      'Danhassan is a significant long-term shareholder in Broad Street Financial Group Plc, holding 18.6% of the independent associate; CIO Kabiru Mohammed serves as its Chairman. The investment gives exposure to access to capital, savings and risk protection; earnings are recognised as associate income, not consolidated revenue.',
+      'Our financial services investment expands access to capital, savings and risk protection while creating a scalable platform for participation in African growth.',
     url: 'https://lombardholdco.vercel.app',
     link: 'Visit Broad Street',
   },
@@ -130,7 +130,7 @@ const profiles = [
     operations:
       'Commons provides cloud infrastructure, enterprise software and data services that support the technology needs of African institutions.  ',
     impact:
-      'Danhassan is a strategic shareholder in Commons, holding 22.00% since the independent technology company\'s 2018 institutional round; CIO Kabiru Mohammed represents Danhassan as a Non-Executive Director on its board. The investment supports productivity, secure connectivity and scalable enterprise technology; earnings are recognised as associate income, not consolidated revenue.',
+      'Our investment in digital infrastructure supports productivity, secure connectivity and scalable enterprise technology across fast-growing African markets.',
     url: 'https://foundry-se.vercel.app',
     link: 'Visit Commons',
   },

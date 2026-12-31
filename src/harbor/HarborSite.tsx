@@ -14,8 +14,9 @@ import {
 import "./harbor.css";
 import UniverseRibbon from "../components/UniverseRibbon";
 
-const base = "/harbor";
-const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base);
+const isHarborDomain = window.location.hostname === "harborhedge.vercel.app";
+const base = isHarborDomain ? "" : "/harbor";
+const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base || "/");
 const danhassanUrl =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? `${window.location.origin}/portfolio#property`
@@ -30,7 +31,7 @@ const navItems = [
 
 function Brand() {
   return (
-    <a className="hh-brand" href={base} aria-label="Harbor & Hedge home">
+    <a className="hh-brand" href={href()} aria-label="Harbor & Hedge home">
       <svg className="hh-brand-crest" viewBox="8 12 84 83" fill="currentColor" aria-hidden="true">
         <path d="M12 29 30 17v29l20-13v20L30 66v18L12 72z" />
         <path d="m53 16 18 11v31l17-11v22L53 91V59l-15 10V49l15-10z" />
@@ -224,7 +225,7 @@ const services = [
   { title: "Hotels & resorts", image: "abuja-new", label: "Hospitality", route: "stay", action: "Explore hotels",
     copy: "Choose a city base for work or a few nights away, or take the slower route to the coast and lake." },
   { title: "Residential properties", image: "estate-new", label: "Residential", route: "live", action: "Explore properties",
-    copy: "Find a home in Abuja or Casablanca, with an on-site team to look after the shared spaces and everyday details." },
+    copy: "Find a home in Ikoyi, Abuja or Casablanca, with an on-site team to look after the shared spaces and everyday details." },
   { title: "Commercial real estate", image: "commercial-new", label: "Workspaces", route: "property/commercial", action: "Explore commercial",
     copy: "Bring your business to bright, flexible offices with cafés, shaded plazas and building support close by." },
   { title: "Land & development", image: "development", label: "Development", route: "developments", action: "Explore developments",
@@ -310,7 +311,7 @@ function Home({ onNav }: { onNav: (to: string) => void }) {
             <div className="hh-story-copy">
               <p className="hh-eyebrow hh-eyebrow-light">HH Residences</p>
               <h2 id="hh-residence-title">Residences for considered living.</h2>
-              <p>Managed homes in Abuja, Casablanca, Tunis and Johannesburg, supported by established estate teams and integrated resident services.</p>
+              <p>Managed homes in Ikoyi, Abuja, Casablanca, Tunis and Johannesburg, supported by established estate teams and integrated resident services.</p>
               <NavLink className="hh-btn hh-btn-light" to="live" onNav={onNav}>Find a home <ArrowUpRight size={16} /></NavLink>
             </div>
           </div>
@@ -328,7 +329,7 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
   const [query, setQuery] = useState("");
   const today = new Date().toISOString().split("T")[0];
   const regionOf = (place: string) => /South Africa|Angola/.test(place) ? "south" : /Morocco|Egypt/.test(place) ? "north" : /Rwanda|Ethiopia|Kenya/.test(place) ? "east" : "west";
-  const visible = stayProperties.filter(p => (filter === "all" || p.filter === filter) && (region === "all" || regionOf(p.place) === region) && p.name.toLowerCase().includes(query.toLowerCase()));
+  const visible = stayProperties.filter(p => (filter === "all" || p.filter === filter) && (region === "all" || regionOf(p.place) === region) && [p.name, p.place, p.subtitle, p.type].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return <div className="hh-directory">
     <section className="hh-directory-hero">
       <Img name="palace-estate" alt="The Harbor Palace on Lagos Lagoon" priority />
@@ -349,7 +350,7 @@ function Stay({ onNav, search = "" }: { onNav: (to: string) => void; search?: st
             <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
           {([ ["west","West Africa"],["east","East Africa"],["north","North Africa"],["south","Southern Africa"] ] as const).map(([id,label]) => <button key={id} type="button" aria-pressed={region === id} onClick={() => setRegion(region === id ? "all" : id)}>{label}</button>)}
         </div>
-        <input className="hh-stay-search" aria-label="Search hotels" placeholder="Find a hotel" value={query} onChange={e => setQuery(e.target.value)} />
+        <input className="hh-stay-search" aria-label="Search hotels" placeholder="Find a hotel or city" value={query} onChange={e => setQuery(e.target.value)} />
       </div>
       <section className="hh-stay-offers"><p className="hh-eyebrow">Make more of your trip</p><h2>Stay a little longer.</h2><p>Need a longer booking, a private gathering or help planning Kigali and Lake Kivu together? Our concierge can help shape the stay.</p><NavLink className="hh-link" to="contact?category=Experiences+%26+offers" onNav={onNav}>Plan it with our concierge <ArrowUpRight size={15}/></NavLink></section>
       {visible.length ? <div className="hh-directory-grid">{visible.map(p => <PropertyCard key={p.id} property={p} onNav={onNav}/>)}</div> : <div className="hh-empty-state" role="status"><p>No stays match those filters.</p><button type="button" onClick={() => { setQuery(""); setFilter("all"); setRegion("all"); }}>Show all stays</button></div>}
@@ -363,7 +364,7 @@ function Live({ onNav }: { onNav: (to: string) => void }) {
   const visible = liveProperties.filter(p => filter === "All" || (filter === "Residential" ? p.filter === "residential" : p.filter === "commercial"));
   return <div className="hh-wrap hh-editorial-page">
     <section className="hh-editorial-intro"><div><h1>Homes &amp; <em>offices.</em></h1></div>
-      <p>Looking for a home or a place to work? Explore residences in Abuja, Casablanca, Tunis and Johannesburg, or Lagos offices, then arrange a visit with the local team.</p></section>
+      <p>Looking for a home or a place to work? Explore residences in Ikoyi, Abuja, Casablanca, Tunis and Johannesburg, or offices in Lagos and Kano, then arrange a visit with the local team.</p></section>
     <div className="hh-filter-pills hh-live-filters">{["All","Residential","Commercial"].map(label=><button key={label} type="button" aria-pressed={filter===label} onClick={()=>setFilter(label)}>{label}</button>)}</div>
     <div className="hh-property-rows">{visible.map((p,i) =>
       <article className="hh-property-row" key={p.id}>
@@ -402,7 +403,7 @@ function Investments({ onNav }: { onNav: (to: string) => void }) {
       <Img name="commercial-new" alt="HH Commercial District offices" priority/>
     </section>
     <section className="hh-wrap hh-invest-areas"><h2>What the portfolio holds</h2>
-      <div>{[["Hotels & resorts","Places to stay, from city hotels to the shores of Lake Kivu and the Atlantic.","stay"],["Workspaces","Lagos offices with flexible floors, everyday services and on-site facilities support.","property/commercial"],["Homes","Residential communities in Abuja, Casablanca, Tunis and Johannesburg, cared for by local teams.","property/residences"]].map(([title,copy,route],i) =>
+      <div>{[["Hotels & resorts","Places to stay, from city hotels to the shores of Lake Kivu and the Atlantic.","stay"],["Workspaces","Offices in Lagos and Kano with flexible floors, everyday services and on-site facilities support.","property/commercial"],["Homes","Residential communities in Ikoyi, Abuja, Casablanca, Tunis and Johannesburg, cared for by local teams.","property/residences"]].map(([title,copy,route],i) =>
         <article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p><NavLink className="hh-link" to={route} onNav={onNav}>See the properties <ArrowUpRight size={15}/></NavLink></article>)}</div>
     </section>
   </div>;
@@ -771,7 +772,7 @@ function About({ onNav }: { onNav: (to: string) => void }) {
       </section>
       <section className="hh-wrap hh-group-story">
         <div><p className="hh-eyebrow">A Danhassan &amp; Co. company</p><h2>From first plans<br/>to the welcome at the door.</h2></div>
-        <div className="hh-about-story-copy"><p>Harbor &amp; Hedge Limited is a hospitality and real estate company operating across Africa. Formed from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations.</p>
+        <div className="hh-about-story-copy"><p>Harbor &amp; Hedge Limited is a hospitality and real estate company operating across Africa. Formed in 2021 from Danhassan &amp; Co.’s real estate division, it develops, owns and operates hotels and resorts, residential communities, commercial property and mixed-use destinations.</p>
           <p>Its businesses include Harbor Hotels &amp; Resorts, HH Residences, HH Commercial and HH Properties. Harbor &amp; Hedge REIT is the company’s investment platform for selected income-producing assets.</p>
           <NavLink className="hh-link" to="leadership" onNav={onNav}>Meet the people behind it <ArrowUpRight size={15} /></NavLink>
         </div>
@@ -788,7 +789,7 @@ function About({ onNav }: { onNav: (to: string) => void }) {
 
 function Leadership() {
   const [activeTab, setActiveTab] = useState<"executive" | "board">("executive");
-  const [bioPerson, setBioPerson] = useState<{ name: string; role: string; bio: string } | null>(null);
+  const [bioPerson, setBioPerson] = useState<{ name: string; role: string; bio: string; image?: string } | null>(null);
   return (
     <div className="hh-wrap hh-leadership-page">
       <section className="hh-leadership-heading">
@@ -814,6 +815,7 @@ function Leadership() {
         </section>
       </section> : <section id="hh-panel-board" role="tabpanel" aria-labelledby="hh-tab-board" className="hh-board-section">
         <div className="hh-board-grid">{harborBoard.map(member => <button type="button" className="hh-person-card hh-board-card" key={member.name} onClick={() => setBioPerson(member)}>
+          {member.image && <span className="hh-person-photo"><img src={member.image} alt={member.name} loading="lazy" /></span>}
           <span className="hh-eyebrow">{member.role}</span><h3>{member.name}</h3>
           <span className="hh-link hh-bio-link">Read bio <ArrowUpRight size={13}/></span>
         </button>)}</div>
@@ -823,7 +825,7 @@ function Leadership() {
   );
 }
 
-function BiographyDialog({ person, onClose }: { person: { name: string; role: string; bio: string }; onClose: () => void }) {
+function BiographyDialog({ person, onClose }: { person: { name: string; role: string; bio: string; image?: string }; onClose: () => void }) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKeyDown);
@@ -832,7 +834,7 @@ function BiographyDialog({ person, onClose }: { person: { name: string; role: st
   return createPortal(<div className="hh-bio-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <section className="hh-bio-dialog" role="dialog" aria-modal="true" aria-labelledby="hh-bio-name">
       <button className="hh-bio-close" type="button" aria-label="Close biography" onClick={onClose}><X size={19}/></button>
-      <p className="hh-eyebrow">{person.role}</p><h2 id="hh-bio-name">{person.name}</h2><p>{person.bio}</p>
+      {person.image && <div className="hh-bio-photo"><img src={person.image} alt={person.name} /></div>}<p className="hh-eyebrow">{person.role}</p><h2 id="hh-bio-name">{person.name}</h2><p>{person.bio}</p>
     </section>
   </div>, document.body);
 }
@@ -1092,7 +1094,7 @@ export default function HarborSite() {
     const title = prop ? `${prop.name} | Harbor & Hedge` : titles[section] || "Harbor & Hedge";
     const description = prop?.summary || descriptions[section] || descriptions[""];
     const image = `https://harborhedge.vercel.app${prop ? harborMedia.src(prop.heroImage) : "/harbor-assets/lagos-1920.jpg"}`;
-    const canonical = `https://harborhedge.vercel.app/harbor${section ? `/${cleanPath}` : ""}`;
+    const canonical = `https://harborhedge.vercel.app${section ? `/${cleanPath}` : "/"}`;
     document.title = title;
 
     const setMeta = (key: string, value: string, property = false) => {
@@ -1231,7 +1233,7 @@ export default function HarborSite() {
             </nav>
           </div>
           <div className="hh-footer-bottom">
-            <p>© {new Date().getFullYear()} Harbor &amp; Hedge Properties Limited</p>
+            <p>© {new Date().getFullYear()} Harbor &amp; Hedge Limited</p>
             <GuestPreferences />
             <button type="button" onClick={() => window.scrollTo({top: 0, behavior: "smooth"})}>Back to top ↑</button>
           </div>

@@ -114,7 +114,7 @@ export const executiveManagement = [
   },
   {
     name: 'Arc. Folake Williams',
-    role: 'Managing Director/CEO, Harbor & Hedge Properties Limited',
+    role: 'Managing Director/CEO, Harbor & Hedge Limited',
     bio: 'Arc Folake Williams is an architect. She trained at the University of Lagos and worked in development and asset management. She joined Danhassan in 2021 to run Harbor & Hedge and is its Managing Director and CEO.',
     category: 'Operating Company Leaders',
     tier: 'Operating Company Leaders',
@@ -179,7 +179,7 @@ export const boardOfDirectors = [
 
           category: 'Non-Executive',
           image: aminaImage,
-          bio: 'Mrs Amina Bala, SAN, read law at Ahmadu Bello University. She served as Attorney General of Kaduna State, then returned to private practice. She is a Non-Executive Director of Danhassan & Co. and Chairman of Harbor & Hedge Properties Limited.'
+          bio: 'Mrs Amina Bala, SAN, read law at Ahmadu Bello University. She served as Attorney General of Kaduna State, then returned to private practice. She is a Non-Executive Director of Danhassan & Co. and Chair of Harbor & Hedge Limited.'
         },
         {
           name: 'Henry Oboli',
