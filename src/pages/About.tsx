@@ -12,7 +12,6 @@ const history = [
   ['2003–2010', 'A new group structure', 'Restructured as a diversified investment holding company. Participation in Broad Street Financial Group’s 2008 recapitalisation and the subsequent banking integration established a long-term financial services interest.'],
   ['2011–2017', 'Investing in power', 'Grew our position in the Nigerian power sector through strategic investment and project development.'],
   ['2018', 'A digital investment', 'A strategic investment in Commons extended the portfolio into cloud infrastructure, enterprise software and data services.'],
-  ['2018–2020', 'Connecting infrastructure and trade', 'Entered shipping, logistics, and retail through an investment in RIM Holdings, broadening the portfolio beyond power, engineering, and property.'],
   ['2021', 'A new real estate platform', 'Harbor & Hedge was formed from Danhassan & Co.’s real estate division, bringing hotels, residences and commercial property into a dedicated operating company.'],
   ['2021–2026', 'A broader African ambition', 'Expanded across African markets while developing the businesses and partnerships behind energy supply, trade, and everyday commerce.'],
 ];

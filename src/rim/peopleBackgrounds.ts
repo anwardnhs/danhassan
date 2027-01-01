@@ -1,5 +1,5 @@
 export const rimPeopleBackgrounds: Record<string, string> = {
-  "Fatai Imrani": "Imrani built his career in maritime commerce and retail distribution, leading the development of RIM’s shipping and consumer businesses. He serves as a Non-Executive Director of Danhassan & Co.",
+  "Fatai Imrani": "Imrani built his career in maritime commerce and retail distribution, leading the development of RIM’s shipping and consumer businesses.",
   "Ovie Ejere": "Ejere previously managed port and freight operations, with responsibility for terminal development and inland cargo connections. His experience informs the board’s review of maritime investments.",
   "Tope Majeakunmi": "Majeakunmi’s career began in wholesale distribution before moving into retail operations and supplier development. He advises the board on customer markets and retail expansion.",
   "Dr. Teni Akinwale": "Akinwale has held senior financial oversight roles in infrastructure and commercial enterprises. She chairs RIM’s Audit & Risk Committee.",

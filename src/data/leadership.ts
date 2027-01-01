@@ -25,7 +25,7 @@ export const rimLeader = {
   category: 'Segment CEO',
   image: fataiImage,
   portraitClass: 'portrait-rim-chair',
-  bio: 'Fatai Imrani worked in shipping, warehousing and distribution in Lagos before he assembled RIM Holdings between 2018 and 2020. He is Chairman and Chief Executive Officer of RIM Holdings Limited. He is also a Non-Executive Director of Danhassan & Co.',
+  bio: 'Fatai Imrani worked in shipping, warehousing and distribution in Lagos before he assembled RIM Holdings between 2018 and 2020. He is Chairman and Chief Executive Officer of RIM Holdings Limited.',
 };
 
 

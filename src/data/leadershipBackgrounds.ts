@@ -64,8 +64,8 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
     appointments: 'Non-Executive Director of Danhassan & Co. Chair of the Strategy & Innovation Committee.',
   },
   'Fatai Imrani': {
-    background: 'Imrani worked in shipping, port operations, warehousing and distribution in Lagos. His work covered cargo movement from Apapa and Tin Can Island to other parts of Nigeria. Between 2018 and 2020 he assembled RIM Holdings from shipping, logistics and retail distribution businesses. He is Chairman and Chief Executive Officer of RIM Holdings Limited and a Non-Executive Director of Danhassan & Co.',
-    appointments: 'Chairman & CEO of RIM Holdings Limited. Non-Executive Director of Danhassan & Co.',
+    background: 'Imrani worked in shipping, port operations, warehousing and distribution in Lagos. His work covered cargo movement from Apapa and Tin Can Island to other parts of Nigeria. Between 2018 and 2020 he assembled RIM Holdings from shipping, logistics and retail distribution businesses. He is Chairman and Chief Executive Officer of RIM Holdings Limited.',
+    appointments: 'Chairman & CEO of RIM Holdings Limited.',
   },
   'Dr. Mansur Bature': {
     background: 'Bature is an economist. He served as Director-General of the Nigerian Investment Promotion Commission. In that role he worked on investment policy, incentives, land, licences and profit repatriation for foreign investors in Nigeria. He has not worked for Danhassan or its operating companies. He is an Independent Director of Danhassan & Co. and a member of its Finance and Investment Committee.',

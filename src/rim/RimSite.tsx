@@ -37,9 +37,6 @@ import "./rim.css";
 const isRimDomain = window.location.hostname === "rimholdco.vercel.app";
 const base = isRimDomain ? "" : "/rim";
 const href = (page = "") => (page ? `${base}/${page}` : base || "/");
-const danhassanHref = isRimDomain
-  ? "https://danhassan.vercel.app/portfolio#rim"
-  : "/portfolio#rim";
 const NavigateContext = createContext<(url: string) => void>(() => {});
 const navigation = [
   ["about", "The group"],
@@ -638,8 +635,8 @@ function Governance() {
   return (
     <>
       <PageIntro
-        title="Ownership and governance."
-        copy="RIM Holdings is independently managed, with Danhassan as a strategic shareholder."
+        title="Company structure."
+        copy="RIM Holdings is organised around shipping, logistics, retail and investment businesses."
       />
       <section className="rim-wrap rim-section rim-split">
         <div>
@@ -655,21 +652,14 @@ function Governance() {
         </div>
         <div>
           <p>
-            Danhassan &amp; Co. holds 36% of RIM Holdings. RIM Holdings has
-            its own board and executive leadership.
+            RIM Holdings Limited oversees the group’s strategy and investments.
           </p>
           <p>
-            We participate in shipping and retail through established businesses
-            with their own management teams. Property and investment activities
-            complement the wider portfolio.
+            RIMCO Limited operates the group’s shipping and logistics businesses.
           </p>
           <p>
-            RIM Holdings reports through its board and management structure.
+            RIM Plc operates retail businesses and is listed on the Nigerian Exchange.
           </p>
-          <a className="rim-action" href={danhassanHref}>
-            Explore the portfolio
-            <ArrowUpRight size={20} />
-          </a>
         </div>
       </section>
       <section className="rim-governance-board rim-wrap">
@@ -1183,13 +1173,10 @@ export default function RimSite() {
               <Link page="perspectives">
                 Perspectives <ArrowUpRight size={16} />
               </Link>
-              <a href={danhassanHref}>
-                Danhassan &amp; Co. <ArrowUpRight size={16} />
-              </a>
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited. Danhassan &amp; Co. holds 36%.</p>
+            <p>© {new Date().getFullYear()} RIM Holdings Limited.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />
