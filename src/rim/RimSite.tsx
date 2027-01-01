@@ -638,8 +638,8 @@ function Governance() {
   return (
     <>
       <PageIntro
-        title="A clear view. A considered approach."
-        copy="Defined responsibilities, thoughtful investment decisions, and accountability to the people who place their trust in us."
+        title="Ownership and governance."
+        copy="RIM Holdings is independently managed, with Danhassan as a strategic shareholder."
       />
       <section className="rim-wrap rim-section rim-split">
         <div>
@@ -655,9 +655,8 @@ function Governance() {
         </div>
         <div>
           <p>
-            Danhassan &amp; Co. holds 36% of RIM Holdings and is its largest
-            shareholder, not its parent or owner. RIM Holdings is independent, with its own board and operating
-            leadership.
+            Danhassan &amp; Co. holds 36% of RIM Holdings. RIM Holdings has
+            its own board and executive leadership.
           </p>
           <p>
             We participate in shipping and retail through established businesses
@@ -665,8 +664,7 @@ function Governance() {
             complement the wider portfolio.
           </p>
           <p>
-            Each company has its own operating leadership, with board oversight
-            and reporting appropriate to its business.
+            RIM Holdings reports through its board and management structure.
           </p>
           <a className="rim-action" href={danhassanHref}>
             Explore the portfolio
@@ -677,7 +675,7 @@ function Governance() {
       <section className="rim-governance-board rim-wrap">
         <div>
           <h2>
-            Independent thinking.
+            Board oversight.
             <br />
             <em>Shared responsibility.</em>
           </h2>
@@ -1186,12 +1184,12 @@ export default function RimSite() {
                 Perspectives <ArrowUpRight size={16} />
               </Link>
               <a href={danhassanHref}>
-                Danhassan &amp; Co., largest shareholder <ArrowUpRight size={16} />
+                Danhassan &amp; Co. <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited. An independent company; Danhassan &amp; Co. is its largest shareholder.</p>
+            <p>© {new Date().getFullYear()} RIM Holdings Limited. Danhassan &amp; Co. holds 36%.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />

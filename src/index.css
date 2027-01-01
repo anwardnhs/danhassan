@@ -352,3 +352,14 @@ main:focus { outline: none; }
 
 @media (max-width: 640px) { .leader-dialog { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); max-height: 92svh; } .leader-dialog-image { min-height: 0; height: auto; aspect-ratio: 4 / 3; max-height: 300px; } .leader-dialog-copy { max-height: none; } .leader-dialog-copy { padding: 30px 24px; } .leader-dialog-copy h2 { font-size: 28px; } .story-dialog { padding: 40px 24px; } .story-dialog h2 { font-size: 25px; }   }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

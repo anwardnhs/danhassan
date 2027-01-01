@@ -2141,3 +2141,14 @@ body { margin: 0; }
   .rim-showcase-art { aspect-ratio: 2 / 1; }
   .rim-showcase-copy { padding: 22px; }
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
