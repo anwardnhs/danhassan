@@ -7,7 +7,7 @@ import heroImage from '../images/home-city-sunrise.jpg';
 import energyImage from '../images/sae-sector-portfolio.svg';
 import rimImage from '../images/rim-sector-portfolio.svg';
 import broadStreetImage from '../images/broad-street-logo.png';
-import blacksandImage from '../images/blacksand-mark-light.png';
+import blacksandImage from '../images/blacksand-mark.png';
 import commonsImage from '../images/commons-sector-portfolio.svg';
 import engineeringImage from '../images/ironwood-sector-portfolio.svg';
 import propertyImage from '../images/harbor-sector-portfolio.svg';
@@ -58,7 +58,6 @@ export default function Home({ onNavigate }: CorporatePageProps) {
           <div className={`company-overview-image sector-art-${company.id}`}><img src={company.image} alt={company.title} /></div>
           <div className="company-overview-copy">
             {company.sector && <p className="company-overview-sector">{company.sector}</p>}
-            <h3 className="company-overview-title">{company.title}</h3>
             <p>{company.detail}</p>
             <SiteLink className="text-link" page={`investment/${company.id}`} onNavigate={onNavigate}>Explore company <ArrowUpRight size={18} /></SiteLink>
           </div>

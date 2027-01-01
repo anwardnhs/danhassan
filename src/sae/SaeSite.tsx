@@ -20,7 +20,6 @@ import {
   saeExecutives,
 } from "./content";
 import "./sae.css";
-import UniverseRibbon from "../components/UniverseRibbon";
 import PowerNetwork from "./PowerNetwork";
 import atlanticBrand from "../images/atlantic-generation-sae-brand.svg";
 import satcoBrand from "../images/satco-sae-brand.svg";
@@ -864,7 +863,6 @@ export default function SaeSite() {
       <a className="sae-skip" href="#sae-main">
         Skip to content
       </a>
-      <UniverseRibbon current="sae" />
       <header className={`sae-header ${scrolled ? "sae-header-scrolled" : ""}`}>
         <div className="sae-wrap">
           <Brand />

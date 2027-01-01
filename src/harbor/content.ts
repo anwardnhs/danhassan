@@ -1,5 +1,4 @@
 import folakePortrait from "../images/folake.png";
-import aminaPortrait from "../images/amina.png";
 
 export type HarborProperty = {
   id: string;
@@ -32,7 +31,6 @@ export type HarborProperty = {
 
 export const harborMedia = {
   folakePortrait,
-  aminaPortrait,
   src: (name: string) => `/harbor-assets/${name}-1920.jpg`,
   srcSet: (name: string) =>
     `/harbor-assets/${name}-960.jpg 960w, /harbor-assets/${name}-1920.jpg 1920w`,
@@ -936,7 +934,6 @@ export const harborBoard: { name: string; role: string; bio: string; image?: str
   {
     name: "Mrs. Amina Bala, SAN",
     role: "Chair",
-    image: aminaPortrait,
     bio: "Mrs Amina Bala, SAN, read law at Ahmadu Bello University and served as Attorney General of Kaduna State before returning to private practice. She is a Non-Executive Director of Danhassan & Co., a member of its Audit & Risk Committee, and Chair of Harbor & Hedge Limited.",
   },
   {

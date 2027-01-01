@@ -12,8 +12,6 @@ import {
   type HarborProperty,
 } from "./content";
 import "./harbor.css";
-import UniverseRibbon from "../components/UniverseRibbon";
-
 const isHarborDomain = window.location.hostname === "harborhedge.vercel.app";
 const base = isHarborDomain ? "" : "/harbor";
 const href = (path = "") => (path ? `${base}/${path.replace(/^\//, "")}` : base || "/");
@@ -1024,7 +1022,9 @@ export default function HarborSite() {
   const [scrolled, setScrolled] = useState(false);
 
   const [rawPath, rawSearch = ""] = loc.split("?");
-  const cleanPath = rawPath.replace(/^\/harbor\/?/, "").replace(/\/$/, "");
+  const cleanPath = rawPath
+    .replace(/^\/harbor\/?/, "")
+    .replace(/^\/+|\/+$/g, "");
   const [section, detail] = cleanPath.split("/");
   const hasImageHero = section === "stay" || section === "developments" || section === "about" || section === "property";
 
@@ -1162,7 +1162,6 @@ export default function HarborSite() {
 
   return (
     <div className={`harbor-site ${!section ? "hh-home" : "hh-inner"} ${hasImageHero ? "hh-image-hero-page" : ""}`}>
-      <UniverseRibbon current="harbor" />
       <header className={`hh-header ${scrolled ? "hh-header-scrolled" : ""}`}>
         <div className="hh-wrap">
           <Brand />

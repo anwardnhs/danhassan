@@ -11,7 +11,7 @@ const executiveTiers = ['C-Suite', 'Executive Vice Presidents', 'Senior Vice Pre
 
 function Portrait({ leader, onSelect }: { leader: Leader; onSelect: (leader: Leader) => void }) {
   return <button className="portrait-card" onClick={() => onSelect(leader)} aria-label={`Read biography of ${leader.name}`}>
-    <span className={`portrait-image ${leader.portraitClass || ''}`}><img src={leader.image} alt="" loading="lazy" /><span className="portrait-open"><ArrowUpRight size={23} aria-hidden="true" /></span></span>
+    {leader.image && <span className={`portrait-image ${leader.portraitClass || ''}`}><img src={leader.image} alt="" loading="lazy" /><span className="portrait-open"><ArrowUpRight size={23} aria-hidden="true" /></span></span>}
     <span className="portrait-name">{leader.name}</span>
     <span className="portrait-role">{leader.role || `${leader.category} Director`}</span>
   </button>;
@@ -23,7 +23,7 @@ function Biography({ leader }: { leader: Leader }) {
   const appointments = (details?.appointments.split(/(?<=\.)\s+/).filter(Boolean) ?? [])
     .filter((_, index) => !managementMember || index > 0);
   return <>
-    <div className="leader-dialog-image"><img src={leader.image} alt="" /></div>
+    {leader.image && <div className="leader-dialog-image"><img src={leader.image} alt="" /></div>}
     <div className="leader-dialog-copy">
       <span className="bio-eyebrow">Danhassan &amp; Co. · Leadership</span>
       <DialogTitle>{leader.name}</DialogTitle>
@@ -54,7 +54,7 @@ export default function Leadership({ onNavigate }: CorporatePageProps) {
           <p className="ceo-eyebrow">Group leadership</p>
           <h2>{ceo.name}</h2>
           <p className="ceo-title">{ceo.role}</p>
-          <p className="ceo-editorial">Anwar Alhassan joined Danhassan in 2002 as a project appraisal analyst, when it was still closer to a contracting group than a holding company. He worked on the restructure that followed, the recapitalisation of Broad Street in 2008, the entry into power, the formation of its property business, and its investments in trade, finance and software. As Chief Executive Officer he decides where the group’s capital goes, and answers to the board when it earns less than promised.</p>
+          <p className="ceo-editorial">Anwar Alhassan leads Danhassan’s executive management and is responsible for the group’s strategy, capital allocation and operating performance. He works with the board and company leaders to set priorities, appoint senior management and oversee disciplined execution across the portfolio.</p>
           <button className="action-link" onClick={() => setSelected(ceo)}>Read biography <ArrowUpRight size={19} /></button>
         </div>
       </div>

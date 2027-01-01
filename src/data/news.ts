@@ -17,9 +17,9 @@ export const featuredStory: NewsStory = {
   id: "broader-outlook-african-commerce",
   category: "Corporate",
   date: "Nov 16, 2026",
-  title: "Power, ports and shelves: a broader outlook for African commerce",
+  title: "Power, ports and retail: an integrated view of African commerce",
   summary:
-    "From Kano trading roots to power stations, Lekki and shop shelves, Danhassan argues its businesses belong in one conversation, with gas supply, port queues and the naira named in it.",
+    "From Kano to West Africa’s industrial corridors, Danhassan’s businesses span power, infrastructure, property, logistics and financial services.",
   readTime: "3 min read",
   body: [
     "Danhassan & Co. has set out a broader outlook for African commerce, and the phrase is meant literally. The group that began as SB Trading in Kano in 1967 now owns operating businesses that generate electricity, build infrastructure and run hotels, and holds strategic stakes in independent companies that move containers, produce oil and gas, lend money and write software. The public question is whether they add up to more than a list.",
@@ -35,10 +35,10 @@ export const allUpdates: NewsStory[] = [
     category: "Investor Update",
     date: "Nov 16, 2026",
     id: "fy2026-financial-outlook",
-    title: "FY2026 outlook, with the assumptions left in",
+    title: "FY2026 financial outlook",
     href: "/investors#financial-results",
     linkLabel: "View the financial outlook",
-    summary: `The outlook estimates net income of ₦${groupEstimates.netIncomeTrillions.toFixed(2)} trillion and an equity valuation of ₦${groupEstimates.marketCapTrillions.toFixed(1)} trillion. The investor centre includes the model and its assumptions.`,
+    summary: `The outlook estimates net income of ₦${groupEstimates.netIncomeTrillions.toFixed(2)} trillion and an equity valuation of ₦${groupEstimates.marketCapTrillions.toFixed(1)} trillion. The investor centre provides the underlying model and assumptions.`,
     type: "Financials",
     body: [
       `Danhassan & Co. has published its financial outlook for the 2026 financial year, estimating net income of ₦${groupEstimates.netIncomeTrillions.toFixed(2)} trillion and an equity valuation of ₦${groupEstimates.marketCapTrillions.toFixed(1)} trillion.`,
@@ -51,11 +51,11 @@ export const allUpdates: NewsStory[] = [
     category: "Corporate",
     date: "Nov 16, 2026",
     id: "rim-holdings-website",
-    title: "RIM Holdings puts its trade network online",
+    title: "RIM Holdings launches its new corporate website",
     href: "/rim",
     linkLabel: "Visit RIM Holdings",
     summary:
-      "RIM’s new site maps the route from coastal shipping and terminals to warehousing, inland freight, wholesale and retail, where delays, and margins, happen.",
+      "The new website presents RIM’s shipping, logistics, warehousing and retail operations and explains how goods move from port to customer.",
     type: "News",
     body: [
       "RIM Holdings has introduced a new corporate website. Alone, that is not news. It matters because RIM has rarely explained itself in one place: shipping, terminals, warehousing, freight, wholesale and retail were each described in their own language.",
@@ -68,9 +68,9 @@ export const allUpdates: NewsStory[] = [
     category: "Corporate",
     date: "Nov 12, 2026",
     id: "fatai-imrani-board",
-    title: "Fatai Imrani joins the board",
+    title: "Fatai Imrani appointed to the board",
     summary:
-      "The chairman of RIM Holdings, an independent company in which Danhassan is the largest shareholder, becomes a Non-Executive Director, a declared cross-directorship, bringing the port, warehouse and shop floor into the boardroom.",
+      "Fatai Imrani, Chairman of RIM Holdings and Danhassan’s largest shareholder, joins the Danhassan board as a Non-Executive Director.",
     type: "News",
     body: [
       "Danhassan & Co. has appointed Fatai Imrani as a Non-Executive Director. He remains Chairman and Chief Executive Officer of RIM Holdings Limited, the independent shipping, logistics and retail company in which Danhassan became the largest shareholder between 2018 and 2020. The seat is a declared cross-directorship: he recuses himself from Danhassan decisions on its RIM stake.",
@@ -83,9 +83,9 @@ export const allUpdates: NewsStory[] = [
     category: "Press Release",
     date: "Feb 12, 2026",
     id: "lekki-logistics-hub",
-    title: "At Lekki, Harbor & Hedge builds for the port queue",
+    title: "Harbor & Hedge announces Lekki logistics hub",
     summary:
-      "Warehousing for tenants who lose money when containers wait: flexible space, dependable power, and room to expand without moving again.",
+      "The project will provide flexible, power-supported warehousing for businesses operating in the Lekki port area.",
     type: "News",
     body: [
       "Harbor & Hedge is advancing its Lekki Port logistics hub, warehousing for industrial customers in the port’s hinterland east of Lagos. The logic is unromantic: cargo that clears slowly needs somewhere dry and powered to sit, close enough that the truck leg is not a second delay.",
@@ -98,9 +98,9 @@ export const allUpdates: NewsStory[] = [
     category: "Investor Update",
     date: "Jan 24, 2026",
     id: "fy2025-audited-results",
-    title: "FY2025 audited results: cash held up, costs did not",
+    title: "FY2025 audited results published",
     summary:
-      "Cash flow from power, engineering and property carried the year, with associate earnings behind it, and higher rates and a weaker naira in the footnotes.",
+      "The audited results cover operating performance across power, engineering and property, as well as associate earnings.",
     type: "Financials",
     body: [
       "Danhassan & Co. has released its audited results for 2025. Audited is the operative word: numbers after the arguments with the auditors, not estimates published ahead of them.",
@@ -113,9 +113,9 @@ export const allUpdates: NewsStory[] = [
     category: "ESG",
     date: "Jan 15, 2026",
     id: "green-horizon-impact-report",
-    title: "Project Green Horizon: progress, and the slower parts",
+    title: "Project Green Horizon publishes 2025 impact report",
     summary:
-      "The 2025 report covers emissions intensity, community investment and training, including where efficiency and local hiring moved slower than planned.",
+      "The report sets out progress on emissions, energy efficiency, community investment and local employment.",
     type: "Report",
     body: [
       "Danhassan & Co. has published the 2025 impact report for Project Green Horizon, its programme for cutting environmental footprint while widening local contribution. Such reports are easy to write badly. This one reports against last year’s measures, so it can be checked.",
@@ -128,9 +128,9 @@ export const allUpdates: NewsStory[] = [
     category: "Corporate",
     date: "Dec 12, 2025",
     id: "gas-to-power-partnership",
-    title: "Sahara Meridian Energy gas-to-power partnership targets 400 MW",
+    title: "400 MW gas-to-power partnership announced",
     summary:
-      "A joint venture with Sahara Meridian Energy, an independent West African gas producer, targets 400 MW, and, more to the point, gas that arrives when turbines need it.",
+      "South Atlantic Energy and Blacksand will work with Sahara Meridian Energy on new generation capacity and dependable gas supply.",
     type: "News",
     body: [
       "South Atlantic Energy and Blacksand have announced a gas-to-power joint venture with Sahara Meridian Energy, an independent West African gas producer with upstream and midstream interests in the Niger Delta and Gulf of Guinea, targeting 400 MW of new capacity and steadier gas supply in Nigeria. Capacity is the headline; supply is the story. Plants here have had turbines ready and no gas, nameplate megawatts, actual darkness.",
@@ -143,9 +143,9 @@ export const allUpdates: NewsStory[] = [
     category: "Press Release",
     date: "Sep 20, 2025",
     id: "rwanda-grid-solutions",
-    title: "Rwanda grid stake completed, losses first on the list",
+    title: "Danhassan completes Rwanda Grid Solutions investment",
     summary:
-      "The investment covers Kigali and four provinces, where metering, fault detection and cutting losses matter more than new generation.",
+      "The investment supports grid modernisation across Kigali and four provinces through improved metering and fault detection.",
     type: "News",
     body: [
       "A strategic stake in Rwanda Grid Solutions has been completed, supporting grid modernisation across Kigali and four provinces. Danhassan learned distribution in Nigeria, where losses between generation and meter, the ATC&C problem, can swallow a network’s economics.",
@@ -158,9 +158,9 @@ export const allUpdates: NewsStory[] = [
     category: "Investor Update",
     date: "Jun 30, 2025",
     id: "eurobond-issuance",
-    title: "$500M Eurobond priced, at a price",
+    title: "Danhassan prices $500 million Eurobond",
     summary:
-      "The $500M issuance funds expansion and rehabilitation, and leaves dollar debt to service from largely naira earnings. That is the part to watch.",
+      "The issuance will fund asset expansion and rehabilitation across the group.",
     type: "Financials",
     body: [
       "Danhassan & Co. has priced a $500 million Eurobond. Priced means investors agreed to lend at a stated yield, not that it was cheap: African issuers still pay heavily for currency risk.",
@@ -175,7 +175,7 @@ export const allUpdates: NewsStory[] = [
     id: "southern-nigeria-thermal-plant",
     title: "200 MW thermal plant awarded in southern Nigeria",
     summary:
-      "Baseload capacity for a south where factories still budget for diesel, provided gas, transmission and payment keep pace with construction.",
+      "The project will add baseload power for industrial and commercial customers in southern Nigeria.",
     type: "News",
     body: [
       "A 200 MW thermal plant in southern Nigeria has been awarded, adding baseload to the regional grid: the steady floor a system rests on, which lets a factory plan a shift without pricing in a generator.",
