@@ -8,7 +8,7 @@ export const rimPeopleBackgrounds: Record<string, string> = {
   "Julius Danquah": "Danquah has managed regional terminal operations and cross-border freight networks. His work has included port capacity planning and commercial partnerships.",
   "Prof. Sani Mohammed": "Mohammed has worked in economic research and capital-market advisory. He chairs the Investment Committee, reviewing portfolio opportunities and capital allocation.",
   "Sadiq Abubakar": "Abubakar began in maritime operations and later managed terminal and inland freight teams. He now leads RIMCO’s shipping and logistics businesses.",
-  "Funke Adeyemi": "Adeyemi developed her career in retail merchandising and distribution. At RIM Plc she oversees supermarket operations, wholesale and digital retail.",
+  "Funke Adeyemi": "Adeyemi developed her career in retail merchandising and distribution. At RIM Retail Plc she oversees supermarket operations, wholesale and digital retail.",
   "Hauwa Musa": "Musa worked in commercial property development and warehouse operations before leading Overland. Her responsibilities include logistics facilities and distribution corridors.",
   "Damilola Ogunleye": "Ogunleye began in investment analysis and moved into portfolio development. He leads RIM Capital’s investment evaluation and allocation work.",
   "Nneka Eze": "Eze’s background includes treasury, financial planning and reporting across operating businesses. She oversees holding-company finance and capital discipline.",

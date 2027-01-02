@@ -21,11 +21,11 @@ import fataiImage from '../images/fatai-imrani.jpeg';
 
 export const rimLeader = {
   name: 'Fatai Imrani',
-  role: 'Chairman & CEO, RIM Holdings Limited',
+  role: 'Chairman & CEO, RIM Group',
   category: 'Segment CEO',
   image: fataiImage,
   portraitClass: 'portrait-rim-chair',
-  bio: 'Fatai Imrani worked in shipping, warehousing and distribution in Lagos before he assembled RIM Holdings between 2018 and 2020. He is Chairman and Chief Executive Officer of RIM Holdings Limited.',
+  bio: 'Fatai Imrani worked in shipping, warehousing and distribution in Lagos before he assembled RIM Group between 2018 and 2020. He is Chairman and Chief Executive Officer of RIM Group.',
 };
 
 

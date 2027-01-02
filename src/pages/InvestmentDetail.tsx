@@ -68,20 +68,20 @@ const profiles = [
   },
   {
     id: 'rim',
-    name: 'RIM Holdings',
+    name: 'RIM Group',
     image: '/rim-mark.png',
     iconOnly: true,
     sector: 'Shipping and retail',
     photo: rimImage,
     photoAlt: 'Container port and shipping infrastructure',
     photoCaption: 'Shipping, logistics and retail for African trade',
-    lead: 'RIM Holdings runs shipping, warehousing, wholesale and retail businesses across the region.',
+    lead: 'RIM Group runs shipping, warehousing, wholesale and retail businesses across the region.',
     operations:
-      'RIM Holdings provides shipping, logistics and retail services that connect African producers to regional and international markets.',
+      'RIM Group provides shipping, logistics and retail services that connect African producers to regional and international markets.',
     impact:
       'Our investment in logistics and retail gives Danhassan exposure to essential consumption, regional trade and the infrastructure that connects supply to demand.',
     url: '/rim',
-    link: 'Visit RIM Holdings',
+    link: 'Visit RIM Group',
   },
   {
     id: 'blacksand',

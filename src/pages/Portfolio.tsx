@@ -49,10 +49,10 @@ const businesses = [
     id: 'rim',
     tier: 'Strategic investment',
     sector: 'Shipping & retail',
-    name: 'RIM Holdings',
+    name: 'RIM Group',
     image: '/rim-mark.png',
     iconOnly: true,
-    alt: 'RIM Holdings icon',
+    alt: 'RIM Group icon',
   },
   {
     id: 'broad-street',

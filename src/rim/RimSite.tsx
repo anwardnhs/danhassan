@@ -245,7 +245,7 @@ function Home() {
         <a
           className="rim-hero-scroll"
           href="#rim-introduction"
-          aria-label="Discover RIM Holdings"
+          aria-label="Discover RIM Group"
         >
           <ArrowDown size={20} />
         </a>
@@ -366,9 +366,9 @@ function About() {
             the spaces that support them.
           </p>
           <p>
-            Established in 2013, RIM Holdings gives that wider perspective a
+            Established in 2013, RIM Group gives that wider perspective a
             dedicated investment platform. Today, its portfolio comprises
-            interests in RIMCO and RIM Plc, alongside Overland and RIM Capital.
+            interests in RIMCO and RIM Retail Plc, alongside Overland and RIM Capital.
           </p>
           <p>
             RIM pairs its commercial heritage with a long-term investment
@@ -555,7 +555,7 @@ function Leadership({ hash = "" }: { hash?: string }) {
       <section className="rim-wrap rim-section" id="board">
         <div className="rim-people-heading">
           <div>
-            <p className="rim-people-kicker">RIM HOLDINGS / LEADERSHIP</p>
+            <p className="rim-people-kicker">RIM GROUP / LEADERSHIP</p>
             <h2>{tab === "board" ? <>Experience around<br /><em>the table.</em></> : <>Leadership across<br /><em>the portfolio.</em></>}</h2>
             <p className="rim-people-deck">
               {tab === "board"
@@ -636,7 +636,7 @@ function Governance() {
     <>
       <PageIntro
         title="Company structure."
-        copy="RIM Holdings is organised around shipping, logistics, retail and investment businesses."
+        copy="RIM Group is organised around shipping, logistics, retail and investment businesses."
       />
       <section className="rim-wrap rim-section rim-split">
         <div>
@@ -646,19 +646,19 @@ function Governance() {
             <em>structure.</em>
           </h2>
           <p className="rim-ownership-note">
-            RIM Holdings Limited and RIMCO Limited are privately held; RIM Plc
+            River, Inland & Marine Limited and RIMCO Limited are privately held; RIM Retail Plc
             is listed on the Nigerian Exchange.
           </p>
         </div>
         <div>
           <p>
-            RIM Holdings Limited oversees the group’s strategy and investments.
+            River, Inland & Marine Limited oversees the group’s strategy and investments.
           </p>
           <p>
             RIMCO Limited operates the group’s shipping and logistics businesses.
           </p>
           <p>
-            RIM Plc operates retail businesses and is listed on the Nigerian Exchange.
+            RIM Retail Plc operates retail businesses and is listed on the Nigerian Exchange.
           </p>
         </div>
       </section>
@@ -822,9 +822,9 @@ function Contact() {
       rimBusinesses.find((item) => item.id === topic)?.name ||
       "General enquiry";
     const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nOrganisation: ${data.get("organisation")}\nTopic: ${selectedTopic}\n\n${data.get("message")}`;
-    window.location.href = `mailto:hello@rimholdco.com?subject=${encodeURIComponent(`${selectedTopic}: ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hello@rimgroup.com?subject=${encodeURIComponent(`${selectedTopic}: ${data.get("name")}`)}&body=${encodeURIComponent(body)}`;
     setStatus(
-      "Review and send the draft in your email app to complete your enquiry. If no app opened, email hello@rimholdco.com directly.",
+      "Review and send the draft in your email app to complete your enquiry. If no app opened, email hello@rimgroup.com directly.",
     );
   };
   return (
@@ -846,9 +846,9 @@ function Contact() {
             <br />
             Marina, Lagos, Nigeria
           </p>
-          <a className="rim-contact-email" href="mailto:hello@rimholdco.com">
+          <a className="rim-contact-email" href="mailto:hello@rimgroup.com">
             <Mail size={20} />
-            hello@rimholdco.com
+            hello@rimgroup.com
           </a>
           <p className="rim-fine-print">
             For a specific portfolio company, select the relevant business in
@@ -916,7 +916,7 @@ function NotFound() {
     <section className="rim-wrap rim-section">
       <h1>A different route.</h1>
       <p>This page could not be found.</p>
-      <Action page="">Return to RIM Holdings</Action>
+      <Action page="">Return to RIM Group</Action>
     </section>
   );
 }
@@ -986,11 +986,11 @@ export default function RimSite() {
     const article = rimArticles.find(
       (item) => page === "perspectives" && item.id === detail,
     );
-    document.title = `${business?.name || article?.title || titles[page] || "Page not found"} | RIM Holdings`;
+    document.title = `${business?.name || article?.title || titles[page] || "Page not found"} | RIM Group`;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      "RIM Holdings is based in Lagos, with interests across shipping, logistics, retail, property, and capital.",
+      "RIM Group is based in Lagos, with interests across shipping, logistics, retail, property, and capital.",
     );
     document
       .querySelector('meta[name="theme-color"]')
@@ -1151,7 +1151,7 @@ export default function RimSite() {
                 <br />
                 Marina, Lagos, Nigeria
               </p>
-              <a href="mailto:hello@rimholdco.com">hello@rimholdco.com</a>
+              <a href="mailto:hello@rimgroup.com">hello@rimgroup.com</a>
             </div>
             <nav aria-label="RIM company links">
               <p>The group</p>
@@ -1176,7 +1176,7 @@ export default function RimSite() {
             </div>
           </div>
           <div className="rim-footer-bottom">
-            <p>© {new Date().getFullYear()} RIM Holdings Limited.</p>
+            <p>© {new Date().getFullYear()} River, Inland & Marine Limited. Trading as RIM Group.</p>
 
             <a href="#rim-top">
               Back to top <ArrowUpRight size={16} />

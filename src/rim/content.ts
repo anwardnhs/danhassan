@@ -29,16 +29,16 @@ export const rimBusinesses = [
   },
   {
     id: "rim-plc",
-    name: "RIM Plc",
-    legalName: "RIM Plc",
+    name: "RIM Retail Plc",
+    legalName: "RIM Retail Plc",
     category: "Retail & distribution",
     line: "Closer to everyday life.",
     image: retailBrand,
-    alt: "RIM Plc wordmark on pale green",
+    alt: "RIM Retail Plc wordmark on pale green",
     summary:
       "Supermarkets, cash-and-carry wholesale, and digital retail built around the needs of everyday customers.",
     description:
-      "RIM Plc serves households, independent retailers, and small businesses through a connected retail and distribution platform. Its combination of neighbourhood stores, wholesale formats, and e-commerce makes everyday goods more accessible.",
+      "RIM Retail Plc serves households, independent retailers, and small businesses through a connected retail and distribution platform. Its combination of neighbourhood stores, wholesale formats, and e-commerce makes everyday goods more accessible.",
     capabilities: [
       "RIM Supermarkets · Everyday essentials",
       "RIM Cash & Carry · Business and wholesale",
@@ -46,7 +46,7 @@ export const rimBusinesses = [
       "Supplier development · Local sourcing",
     ],
     approach:
-      "A good retail business earns trust one basket at a time. RIM Plc prioritises consistent availability, straightforward value, and relationships with the local producers and suppliers behind its shelves.",
+      "A good retail business earns trust one basket at a time. RIM Retail Plc prioritises consistent availability, straightforward value, and relationships with the local producers and suppliers behind its shelves.",
   },
   {
     id: "overland",
@@ -96,7 +96,7 @@ export const rimHistory = [
   [
     "1974",
     "A business built around trade.",
-    "RIMCO begins in Lagos as a freight-forwarding and ship-agency business, helping manufacturers move materials between the coast and the Nigerian interior.",
+    "River, Inland & Marine Limited, now trading as RIM Group, begins in Lagos as a freight-forwarding and ship-agency business, helping manufacturers move materials between the coast and the Nigerian interior.",
   ],
   [
     "1996",
@@ -111,17 +111,17 @@ export const rimHistory = [
   [
     "2013",
     "A platform for the long view.",
-    "RIM Holdings is established as a separate investment company. Overland and RIM Capital give the portfolio dedicated property and investment capabilities.",
+    "RIM Group is established as a separate investment company. Overland and RIM Capital give the portfolio dedicated property and investment capabilities.",
   ],
   [
     "2018",
     "A new long-term shareholder.",
-    "A long-term investor joins the shareholder base, supporting the next stage of RIM Holdings’ development across trade and everyday commerce.",
+    "A long-term investor joins the shareholder base, supporting the next stage of RIM Group’ development across trade and everyday commerce.",
   ],
   [
     "2026",
     "One perspective. Many possibilities.",
-    "RIM Holdings continues to develop its investments across shipping, logistics, retail, property, and capital, with Fatai Imrani as Chairman & CEO.",
+    "RIM Group continues to develop its investments across shipping, logistics, retail, property, and capital, with Fatai Imrani as Chairman & CEO.",
   ],
 ];
 
@@ -226,8 +226,8 @@ export const rimExecutives = [
   },
   {
     name: "Funke Adeyemi",
-    role: "Chief Executive Officer, RIM Plc",
-    bio: "Oversees RIM Plc’s supermarket, cash-and-carry wholesale, digital retail, and local supplier network.",
+    role: "Chief Executive Officer, RIM Retail Plc",
+    bio: "Oversees RIM Retail Plc’s supermarket, cash-and-carry wholesale, digital retail, and local supplier network.",
   },
   {
     name: "Hauwa Musa",

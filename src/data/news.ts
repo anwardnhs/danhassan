@@ -23,7 +23,7 @@ export const featuredStory: NewsStory = {
   readTime: "3 min read",
   body: [
     "Danhassan & Co. has set out a broader outlook for African commerce, and the phrase is meant literally. The group that began as SB Trading in Kano in 1967 now owns operating businesses that generate electricity, build infrastructure and run hotels, and holds strategic stakes in independent companies that move containers, produce oil and gas, lend money and write software. The public question is whether they add up to more than a list.",
-    "On paper the chain is tidy: South Atlantic Energy and Blacksand on energy supply, Ironwood Engineering building plant, Harbor & Hedge owning places to stay and work, RIM Holdings moving goods from port to shelf, Broad Street Financial Group in banking, capital markets and insurance, Commons supplying cloud and data services. In practice the links leak. A gas interruption becomes a Lagos factory on diesel; port congestion becomes empty shelves inland; a weaker naira reprices turbine parts and dollar loans at once.",
+    "On paper the chain is tidy: South Atlantic Energy and Blacksand on energy supply, Ironwood Engineering building plant, Harbor & Hedge owning places to stay and work, RIM Group moving goods from port to shelf, Broad Street Financial Group in banking, capital markets and insurance, Commons supplying cloud and data services. In practice the links leak. A gas interruption becomes a Lagos factory on diesel; port congestion becomes empty shelves inland; a weaker naira reprices turbine parts and dollar loans at once.",
     "“People think diversification means you are protected,” said Anwar Alhassan, Chief Executive. “It doesn’t. It means when one part of the economy coughs, you hear it in three businesses instead of one. The advantage is you hear it early.”",
     "That is the honest version of the essentials of progress. These are unglamorous services whose margins are set by regulators, fuel prices and interest rates as much as by management. What Danhassan can control is narrower: maintenance on schedule, warehouses where trucks queue, credit written against cash flow, not connections.",
     "Breadth still has to earn its keep. If power steadies, goods move faster and borrowing cheapens for firms around its assets, the structure works. If not, it is overhead with better stationery.",
@@ -51,16 +51,16 @@ export const allUpdates: NewsStory[] = [
     category: "Corporate",
     date: "Nov 16, 2026",
     id: "rim-holdings-website",
-    title: "RIM Holdings launches its new corporate website",
+    title: "RIM Group launches its new corporate website",
     href: "/rim",
-    linkLabel: "Visit RIM Holdings",
+    linkLabel: "Visit RIM Group",
     summary:
       "The new website presents RIM’s shipping, logistics, warehousing and retail operations and explains how goods move from port to customer.",
     type: "News",
     body: [
-      "RIM Holdings has introduced a new corporate website. Alone, that is not news. It matters because RIM has rarely explained itself in one place: shipping, terminals, warehousing, freight, wholesale and retail were each described in their own language.",
+      "RIM Group has introduced a new corporate website. Alone, that is not news. It matters because RIM has rarely explained itself in one place: shipping, terminals, warehousing, freight, wholesale and retail were each described in their own language.",
       "The site follows a consignment instead. A container leaves a coastal vessel, waits for clearance and a truck, breaks bulk in a warehouse, and ends as shop stock. Each stage names the business responsible and where cost is added. Port congestion and bad roads are not footnotes; on a bad week, they are the chain.",
-      "“A trader in Onitsha does not care about our structure,” said Fatai Imrani, Chairman and Chief Executive of RIM Holdings. “He cares whether goods arrive before his money runs out. If the site doesn’t help him judge that, it is a brochure with a search box.”",
+      "“A trader in Onitsha does not care about our structure,” said Fatai Imrani, Chairman and Chief Executive of RIM Group. “He cares whether goods arrive before his money runs out. If the site doesn’t help him judge that, it is a brochure with a search box.”",
       "Leadership, ownership, governance and perspectives on African trade are there too. RIM has now published how it says goods move. Customers will know whether they do.",
     ],
   },
@@ -70,10 +70,10 @@ export const allUpdates: NewsStory[] = [
     id: "fatai-imrani-board",
     title: "Fatai Imrani appointed to the board",
     summary:
-      "Fatai Imrani, Chairman of RIM Holdings and Danhassan’s largest shareholder, joins the Danhassan board as a Non-Executive Director.",
+      "Fatai Imrani, Chairman of RIM Group and Danhassan’s largest shareholder, joins the Danhassan board as a Non-Executive Director.",
     type: "News",
     body: [
-      "Danhassan & Co. has appointed Fatai Imrani as a Non-Executive Director. He remains Chairman and Chief Executive Officer of RIM Holdings Limited, the independent shipping, logistics and retail company in which Danhassan became the largest shareholder between 2018 and 2020. The seat is a declared cross-directorship: he recuses himself from Danhassan decisions on its RIM stake.",
+      "Danhassan & Co. has appointed Fatai Imrani as a Non-Executive Director. He remains Chairman and Chief Executive Officer of RIM Group, the independent shipping, logistics and retail company in which Danhassan became the largest shareholder between 2018 and 2020. The seat is a declared cross-directorship: he recuses himself from Danhassan decisions on its RIM stake.",
       "Boards collect the experience they already have, here, energy, infrastructure, property, finance and technology. What was thinner was the unglamorous end of commerce: clearing goods, financing stock, deciding what not to order when the naira has moved again. That is Mr Imrani’s career.",
       "“I will probably be the person asking what a decision does to a truck queue,” he said. “That sounds small until you have paid for a warehouse of goods that cannot move.”",
       "The appointment puts trade at the centre of the group’s outlook, not last in the associate list, without pretending RIM is a subsidiary. Whether it changes anything will show in where capital goes.",

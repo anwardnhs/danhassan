@@ -8,7 +8,7 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
     appointments: 'Chief Financial Officer of Danhassan & Co. Member of the Finance & Investment Committee. Non-Executive Director of Blacksand Plc.',
   },
   'Kabiru Mohammed': {
-    background: 'Mohammed studied at Ahmadu Bello University and took a masters degree in finance at the London School of Economics. He worked in project finance, arranging debt for infrastructure projects. He joined Danhassan in 2014 as an investment manager. He worked on the investment in RIM Holdings between 2018 and 2020 and on the formation of Harbor & Hedge in 2021. He is Chief Investment Officer.',
+    background: 'Mohammed studied at Ahmadu Bello University and took a masters degree in finance at the London School of Economics. He worked in project finance, arranging debt for infrastructure projects. He joined Danhassan in 2014 as an investment manager. He worked on the investment in RIM Group between 2018 and 2020 and on the formation of Harbor & Hedge in 2021. He is Chief Investment Officer.',
     appointments: 'Chief Investment Officer of Danhassan & Co. Member of the Strategy & Innovation Committee. Chairman of Broad Street Financial Group Plc. Non-Executive Director of Commons.',
   },
   'Dr. Rajesh Kumar': {
@@ -64,8 +64,8 @@ export const leadershipBackgrounds: Record<string, { background: string; appoint
     appointments: 'Non-Executive Director of Danhassan & Co. Chair of the Strategy & Innovation Committee.',
   },
   'Fatai Imrani': {
-    background: 'Imrani worked in shipping, port operations, warehousing and distribution in Lagos. His work covered cargo movement from Apapa and Tin Can Island to other parts of Nigeria. Between 2018 and 2020 he assembled RIM Holdings from shipping, logistics and retail distribution businesses. He is Chairman and Chief Executive Officer of RIM Holdings Limited.',
-    appointments: 'Chairman & CEO of RIM Holdings Limited.',
+    background: 'Imrani worked in shipping, port operations, warehousing and distribution in Lagos. His work covered cargo movement from Apapa and Tin Can Island to other parts of Nigeria. Between 2018 and 2020 he assembled RIM Group from shipping, logistics and retail distribution businesses. He is Chairman and Chief Executive Officer of RIM Group.',
+    appointments: 'Chairman & CEO of RIM Group.',
   },
   'Dr. Mansur Bature': {
     background: 'Bature is an economist. He served as Director-General of the Nigerian Investment Promotion Commission. In that role he worked on investment policy, incentives, land, licences and profit repatriation for foreign investors in Nigeria. He has not worked for Danhassan or its operating companies. He is an Independent Director of Danhassan & Co. and a member of its Finance and Investment Committee.',

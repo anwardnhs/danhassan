@@ -26,7 +26,7 @@ parentStyles.then(() => {
         ) : isSaeSite ? (
           <SaeSite />
         ) : isRimSite ? (
-          <Suspense fallback={<div role="status" style={{ padding: 40 }}>Loading RIM Holdings…</div>}>
+          <Suspense fallback={<div role="status" style={{ padding: 40 }}>Loading RIM Group…</div>}>
             <RimSite />
           </Suspense>
         ) : (
